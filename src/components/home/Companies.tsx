@@ -37,7 +37,7 @@ const Companies = () => (
           const { figure, links } = cast[role.org];
           return (
             <li key={role.org} className="group">
-              <div className="relative flex h-[24rem] justify-center [overflow-y:clip] md:h-[27rem]">
+              <div className="relative flex h-[24rem] justify-center [clip-path:inset(-6rem_-50vw_0)] md:h-[27rem]">
                 <div className="penumbra absolute inset-0 flex justify-center">
                   <Figure name={figure} className="h-full" />
                 </div>
