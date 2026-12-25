@@ -7,7 +7,7 @@ const workforceTotals = getWorkforceTotals();
 
 export const profile = {
   name: "Ikhwanul Husna",
-  tagline: "One human running a multi-billion-dollar company",
+  tagline: "Building AI products end to end, from idea to launch",
   thesis: "Scale with agents, not headcount",
   location: "Indonesia",
   workforce: {
@@ -39,7 +39,7 @@ export const profile = {
     },
   ],
   summary: [
-    "I run a multi-billion-dollar company with agents. One human directing, products that research, ship, earn, and execute.",
+    "I build AI products end to end, from idea to launch, with a small team of agents. One human directing, products that research, ship, earn, and execute.",
     "Headcount: one. Scale: agents.",
   ],
   agents: [
