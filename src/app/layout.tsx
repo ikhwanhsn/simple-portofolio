@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import Provider from "./provider";
+import { Alegreya_Sans, Grenze } from "next/font/google";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import Sway from "@/components/Sway";
 import { SITE_URL, profile } from "@/data/profile";
 
-const title =
-  "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
+const display = Grenze({
+  subsets: ["latin"],
+  weight: "900",
+  variable: "--font-display",
+});
+const sans = Alegreya_Sans({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-sans",
+});
+
+const title = "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
 const description =
   "Building AI products end to end, from idea to launch. Founder of Syra AI and Agentrail. CTO of S3Labs. Scale with agents, not headcount.";
 const ogImageAlt = `${profile.name} · ${profile.tagline}`;
@@ -72,11 +83,7 @@ const jsonLd = {
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}/og.png`,
-  jobTitle: [
-    "Founder of Syra AI",
-    "Founder of Agentrail",
-    "CTO of S3Labs",
-  ],
+  jobTitle: ["Founder of Syra AI", "Founder of Agentrail", "CTO of S3Labs"],
   description: profile.tagline,
   email: profile.contact.email,
   address: {
@@ -89,14 +96,7 @@ const jsonLd = {
     profile.contact.telegram,
     profile.contact.instagram,
   ],
-  knowsAbout: [
-    "AI Agents",
-    "Solana",
-    "x402",
-    "Web3",
-    "Syra AI",
-    "S3Labs",
-  ],
+  knowsAbout: ["AI Agents", "Solana", "x402", "Web3", "Syra AI", "S3Labs"],
 };
 
 export default function RootLayout({
@@ -107,7 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${display.variable} ${sans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -134,11 +134,20 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${GeistSans.className} antialiased min-h-screen bg-background text-text`}
-      >
-        <Provider>{children}</Provider>
-        <Analytics />
+      <body className="relative flex min-h-screen flex-col bg-background font-sans text-text antialiased">
+        <a
+          href="#content"
+          className="absolute left-4 top-0 z-50 -translate-y-[200%] bg-ink px-4 py-3 font-bold text-cloth focus:translate-y-4"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <div id="content" tabIndex={-1} className="grow outline-none">
+          {children}
+        </div>
+        <Footer />
+        <Sway />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

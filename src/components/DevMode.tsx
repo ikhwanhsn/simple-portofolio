@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import BrandMark from "@/components/BrandMark";
 import { profile } from "@/data/profile";
 
@@ -85,18 +79,19 @@ const toneClass = (tone?: Line["tone"]) => {
     case "warn":
       return "text-amber-400";
     case "accent":
-      return "text-text";
+      return "text-[#f3ebd9]";
     case "input":
-      return "text-text";
+      return "text-[#f3ebd9]";
     case "muted":
     default:
-      return "text-greyText";
+      return "text-[#b9a9a2]";
   }
 };
 
 const DevMode = ({ open, onClose }: DevModeProps) => {
   const titleId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState("");
@@ -135,11 +130,14 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
       finishBoot();
     } else {
       BOOT_LINES.forEach((line, index) => {
-        const timer = window.setTimeout(() => {
-          if (cancelled) return;
-          setLines((prev) => [...prev, makeLine(line.text, line.tone)]);
-          if (index === BOOT_LINES.length - 1) finishBoot();
-        }, 90 + index * 140);
+        const timer = window.setTimeout(
+          () => {
+            if (cancelled) return;
+            setLines((prev) => [...prev, makeLine(line.text, line.tone)]);
+            if (index === BOOT_LINES.length - 1) finishBoot();
+          },
+          90 + index * 140,
+        );
         timers.push(timer);
       });
     }
@@ -164,6 +162,20 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+      }
+      if (event.key === "Tab" && panelRef.current) {
+        const stops =
+          panelRef.current.querySelectorAll<HTMLElement>("button, input");
+        const first = stops[0];
+        const last = stops[stops.length - 1];
+        const leaving = event.shiftKey ? first : last;
+        if (
+          document.activeElement === leaving ||
+          !panelRef.current.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
       }
     };
 
@@ -282,26 +294,26 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
       <button
         type="button"
         aria-label="Close dev mode"
-        className="absolute inset-0 bg-text/40 backdrop-blur-[2px] animate-dev-fade"
+        className="absolute inset-0 bg-black/60 animate-dev-fade"
         onClick={onClose}
       />
 
-      <div className="relative z-[81] w-full max-w-lg sm:rounded-xl overflow-hidden border border-outline bg-[rgb(12_12_14)] text-[#d7d7db] shadow-2xl animate-dev-rise max-h-[100dvh] sm:max-h-[min(72vh,640px)] flex flex-col">
+      <div
+        ref={panelRef}
+        className="relative z-[81] w-full max-w-lg overflow-hidden border border-outline bg-[#140b0e] text-[#f3ebd9] shadow-2xl animate-dev-rise max-h-[100dvh] sm:max-h-[min(72vh,640px)] flex flex-col"
+      >
         <header className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-white/[0.03]">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden />
-          <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden />
-          <span className="size-2.5 rounded-full bg-[#28c840]" aria-hidden />
-          <BrandMark className="ml-1 size-4" title="" variant="light" />
+          <BrandMark className="size-6" title="" />
           <h2
             id={titleId}
-            className="font-mono text-[11px] tracking-wide text-white/55"
+            className="font-mono text-[11px] tracking-wide text-white/70"
           >
             ikhwanhsn · dev-mode
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="ml-auto font-mono text-[11px] text-white/45 hover:text-white/90 px-2 py-1 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+            className="ml-auto font-mono text-[11px] text-white/70 hover:text-white/90 px-2 py-1 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
           >
             esc
           </button>
@@ -310,7 +322,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
         <div className="relative flex-1 min-h-0">
           <div
             ref={scrollerRef}
-            className="h-[min(58vh,480px)] sm:h-[min(56vh,520px)] overflow-y-auto px-4 py-4 font-mono text-[12px] leading-relaxed selection:bg-highlight selection:text-text"
+            className="h-[min(58vh,480px)] sm:h-[min(56vh,520px)] overflow-y-auto px-4 py-4 font-mono text-[12px] leading-relaxed "
           >
             {lines.map((line) => (
               <p
@@ -324,7 +336,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
             {!booting && (
               <form
                 onSubmit={onSubmit}
-                className="mt-1 flex items-center gap-2 text-text"
+                className="mt-1 flex items-center gap-2"
               >
                 <span className="text-highlight shrink-0" aria-hidden>
                   $
@@ -337,7 +349,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
                   autoComplete="off"
                   autoCapitalize="off"
                   aria-label="Dev mode command"
-                  className="flex-1 bg-transparent outline-none text-[#d7d7db] caret-highlight placeholder:text-white/25"
+                  className="flex-1 bg-transparent outline-none text-[#f3ebd9] caret-highlight placeholder:text-white/50"
                   placeholder="type a command…"
                 />
               </form>
@@ -372,7 +384,14 @@ const MatrixRain = ({ onDone }: { onDone: () => void }) => {
     const resize = () => {
       canvas.width = canvas.clientWidth * window.devicePixelRatio;
       canvas.height = canvas.clientHeight * window.devicePixelRatio;
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      ctx.setTransform(
+        window.devicePixelRatio,
+        0,
+        0,
+        window.devicePixelRatio,
+        0,
+        0,
+      );
     };
     resize();
 
@@ -384,7 +403,7 @@ const MatrixRain = ({ onDone }: { onDone: () => void }) => {
 
     const draw = () => {
       if (!running) return;
-      ctx.fillStyle = "rgba(12,12,14,0.18)";
+      ctx.fillStyle = "rgba(20,11,14,0.18)";
       ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
       ctx.fillStyle = "rgb(192,242,127)";
       ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";

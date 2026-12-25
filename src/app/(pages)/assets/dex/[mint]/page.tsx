@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageHead from "@/components/PageHead";
+import PageLinks from "@/components/PageLinks";
 import AssetStats from "@/components/AssetStats";
 import Sparkline from "@/components/Sparkline";
 import TokenMintActions from "@/components/TokenMintActions";
@@ -53,29 +54,16 @@ const DexTokenPage = async ({ params }: PageProps) => {
   ]);
   if (!out.success) {
     return (
-      <main className="mt-12 min-h-screen mb-4">
-        <p className="font-mono text-xs text-greyText">
-          <Link href="/assets?tab=dex" className="hover:border-b hover:border-greyText">
-            Assets
-          </Link>
-          <span className="mx-2">/</span>
-          DEX
-        </p>
-        <h1 className="mt-3 font-medium text-2xl leading-snug tracking-tight">
-          Token
-        </h1>
-        <p className="mt-4 font-medium text-greyText leading-relaxed">
-          Couldn’t load this mint from Syra. It may be new, or the desk is
-          briefly down.
-        </p>
-        <p className="mt-12 font-mono text-xs text-greyText">
-          <Link
-            href="/assets?tab=dex"
-            className="hover:border-b hover:border-greyText"
-          >
-            ← DEX
-          </Link>
-        </p>
+      <main>
+        <PageHead title="Token">
+          <p className="lede mt-6 max-w-[42ch]">
+            Couldn’t load this mint from Syra. It may be new, or the desk is
+            briefly down.
+          </p>
+        </PageHead>
+        <div className="shell">
+          <PageLinks links={[{ href: "/assets?tab=dex", label: "DEX" }]} />
+        </div>
       </main>
     );
   }
@@ -89,77 +77,70 @@ const DexTokenPage = async ({ params }: PageProps) => {
         : truncateMint(mint);
 
   return (
-    <main className="mt-12 min-h-screen mb-4">
-      <p className="font-mono text-xs text-greyText">
-        <Link
-          href="/assets?tab=dex"
-          className="hover:border-b hover:border-greyText"
-        >
-          Assets
-        </Link>
-        <span className="mx-2">/</span>
-        DEX
-      </p>
-      <h1 className="mt-3 font-medium text-2xl leading-snug tracking-tight">
-        {ticker}
-      </h1>
-      {token.name && token.name !== "?" && token.name !== ticker ? (
-        <p className="mt-2 font-medium text-greyText">{token.name}</p>
-      ) : null}
-      <p className="mt-4 font-medium text-xl tracking-tight">
-        {formatUsd(token.priceUsd)}
-        {token.priceChange24hPct != null ? (
-          <span className="ml-3 font-mono text-sm text-greyText">
-            {formatPct(token.priceChange24hPct)}
-          </span>
+    <main>
+      <PageHead
+        title={<span className="break-words">{ticker}</span>}
+        art={
+          closes.length >= 2 ? (
+            <div className="w-[min(86vw,36rem)]">
+              <Sparkline
+                values={closes}
+                label={`${ticker} USD closes, last 7 days`}
+              />
+            </div>
+          ) : null
+        }
+      >
+        {token.name && token.name !== "?" && token.name !== ticker ? (
+          <p className="lede mt-5">{token.name}</p>
         ) : null}
-      </p>
-
-      {closes.length >= 2 ? (
-        <div className="mt-8 border-b border-outline pb-6">
-          <p className="font-mono text-[11px] text-greyText mb-3">
-            7-day close
-          </p>
-          <Sparkline
-            values={closes}
-            label={`${ticker} USD closes, last 7 days`}
-          />
-        </div>
-      ) : (
-        <p className="mt-8 font-medium text-greyText leading-relaxed">
-          Chart candles aren’t available for this mint right now.
+        <p className="display title-lg mt-6">
+          {formatUsd(token.priceUsd)}
+          {token.priceChange24hPct != null ? (
+            <span className="ml-4 font-sans text-2xl font-bold tracking-normal">
+              {formatPct(token.priceChange24hPct)}
+            </span>
+          ) : null}
         </p>
-      )}
-
-      <AssetStats
-        stats={[
-          { label: "Price", value: formatUsd(token.priceUsd) },
-          { label: "24h", value: formatPct(token.priceChange24hPct) },
-          { label: "Market cap", value: formatCompactUsd(token.marketCapUsd) },
-          { label: "Liquidity", value: formatCompactUsd(token.liquidityUsd) },
-          { label: "Volume 24h", value: formatCompactUsd(token.volume24hUsd) },
-          { label: "Mint", value: <TokenMintActions mint={mint} label={ticker} /> },
-        ]}
-      />
-
-      {token.description ? (
-        <p className="mt-8 font-medium text-greyText leading-relaxed">
-          {token.description}
+        <p className="mt-4">
+          {closes.length >= 2
+            ? "7-day close"
+            : "Chart candles aren’t available for this mint right now."}
         </p>
-      ) : null}
+      </PageHead>
 
-      <p className="mt-12 font-mono text-xs text-greyText">
-        <Link
-          href="/assets?tab=dex"
-          className="hover:border-b hover:border-greyText"
-        >
-          ← DEX
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/assets" className="hover:border-b hover:border-greyText">
-          Invest
-        </Link>
-      </p>
+      <div className="shell">
+        <AssetStats
+          stats={[
+            { label: "Price", value: formatUsd(token.priceUsd) },
+            { label: "24h", value: formatPct(token.priceChange24hPct) },
+            {
+              label: "Market cap",
+              value: formatCompactUsd(token.marketCapUsd),
+            },
+            { label: "Liquidity", value: formatCompactUsd(token.liquidityUsd) },
+            {
+              label: "Volume 24h",
+              value: formatCompactUsd(token.volume24hUsd),
+            },
+            {
+              label: "Mint",
+              value: <TokenMintActions mint={mint} label={ticker} />,
+            },
+          ]}
+        />
+
+        {token.description ? (
+          <p className="mt-14 max-w-[60ch]">{token.description}</p>
+        ) : null}
+
+        <PageLinks
+          links={[
+            { href: "/assets?tab=dex", label: "DEX" },
+            { href: "/assets", label: "Invest" },
+          ]}
+        />
+      </div>
     </main>
   );
 };

@@ -8,7 +8,7 @@ Allow: /
 
 # Machine-readable profile for LLMs and agents
 # https://llmstxt.org/
-Llms-Txt: ${SITE_URL}/llms.txt
+# ${SITE_URL}/llms.txt
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
