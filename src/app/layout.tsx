@@ -9,7 +9,7 @@ import { SITE_URL, profile } from "@/data/profile";
 const title =
   "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
 const description =
-  "One human running a multi-billion-dollar company with agents. Founder of Syra AI and Agentrail. CTO of S3Labs. Scale with agents, not headcount.";
+  "Building AI products end to end, from idea to launch. Founder of Syra AI and Agentrail. CTO of S3Labs. Scale with agents, not headcount.";
 const ogImageAlt = `${profile.name} · ${profile.tagline}`;
 const ogImage = {
   url: "/og.png",
