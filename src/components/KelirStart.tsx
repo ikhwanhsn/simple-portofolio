@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
-/** Lights the lamp once the page has loaded and the main thread is idle. */
+const TRIGGERS = ["pointermove", "pointerdown", "scroll"] as const;
+
+/**
+ * Lights the lamp the first time the visitor moves, touches or scrolls while
+ * the hero is on screen. Until then the server-rendered SVG is the hero, so
+ * loading the page costs no rendering work.
+ */
 const KelirStart = () => {
   const label = useRef<HTMLParagraphElement>(null);
 
@@ -16,27 +22,49 @@ const KelirStart = () => {
       return;
     }
 
+    const life = new AbortController();
+    const waiting = new AbortController();
+    const quiet = { signal: life.signal, passive: true } as const;
+    let down = false;
     let stop: (() => void) | undefined;
-    let cancelled = false;
-    const light = async () => {
-      const { startKelir } = await import("@/lib/kelir-scene");
-      if (!cancelled) stop = startKelir(root, label.current);
-    };
-    const whenIdle = () => {
-      if (cancelled) return;
+
+    const load = () => import("@/lib/kelir-scene");
+    const warm = () => {
       if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(() => void light(), { timeout: 2500 });
+        window.requestIdleCallback(() => void load());
       } else {
-        setTimeout(() => void light(), 300);
+        setTimeout(() => void load(), 300);
       }
     };
+    if (document.readyState === "complete") warm();
+    else window.addEventListener("load", warm, { ...quiet, once: true });
 
-    if (document.readyState === "complete") whenIdle();
-    else window.addEventListener("load", whenIdle, { once: true });
+    const light = async (event: Event) => {
+      if (event.type === "pointerdown") down = true;
+      if (root.getBoundingClientRect().bottom <= 0) return;
+      waiting.abort();
+      const { startKelir } = await load();
+      if (life.signal.aborted) return;
+      stop = startKelir(root, label.current, {
+        event: event instanceof PointerEvent ? event : null,
+        pressed: () => down,
+      });
+    };
+    TRIGGERS.forEach((type) =>
+      window.addEventListener(type, light, {
+        signal: waiting.signal,
+        passive: true,
+      }),
+    );
+    const release = () => {
+      down = false;
+    };
+    window.addEventListener("pointerup", release, quiet);
+    window.addEventListener("pointercancel", release, quiet);
 
     return () => {
-      cancelled = true;
-      window.removeEventListener("load", whenIdle);
+      life.abort();
+      waiting.abort();
       stop?.();
     };
   }, []);
