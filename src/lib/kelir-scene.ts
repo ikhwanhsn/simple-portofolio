@@ -106,7 +106,21 @@ const SLEEP_AFTER = 24_000;
 /** Average frame gap, in ms, past which the scene gets cheaper or steps aside. */
 const TOO_SLOW = 42;
 
-export function startKelir(root: HTMLElement, label: HTMLElement | null) {
+/** Longest slice of startup work, in ms, before the page gets a frame back. */
+const SLICE = 6;
+
+const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve));
+  });
+
+type FirstInput = { event: PointerEvent | null; pressed: () => boolean };
+
+export function startKelir(
+  root: HTMLElement,
+  label: HTMLElement | null,
+  first: FirstInput,
+) {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const gl = canvas.getContext("webgl2", {
@@ -126,9 +140,8 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
   const program = gl.createProgram()!;
   gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
   gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.bindAttribLocation(program, 0, "a");
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return () => {};
-  gl.useProgram(program);
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(
@@ -137,15 +150,7 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
     gl.STATIC_DRAW,
   );
   gl.enableVertexAttribArray(0);
-  gl.bindAttribLocation(program, 0, "a");
-  gl.vertexAttribPointer(
-    gl.getAttribLocation(program, "a"),
-    2,
-    gl.FLOAT,
-    false,
-    0,
-    0,
-  );
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texParameteri(
     gl.TEXTURE_2D,
@@ -155,21 +160,7 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-  const uniform = Object.fromEntries(
-    [
-      "uRes",
-      "uLamp",
-      "uSafe",
-      "uStep",
-      "uTexScale",
-      "uScale",
-      "uTime",
-      "uLift",
-      "uNear",
-      "uDark",
-      "uFlame",
-    ].map((name) => [name, gl.getUniformLocation(program, name)]),
-  );
+  let uniform: Record<string, WebGLUniformLocation | null> = {};
 
   const kayonSvg = root.querySelector<SVGSVGElement>("[data-kayon]")!;
   const text = root.parentElement!.querySelector<HTMLElement>("[data-safe]");
@@ -198,6 +189,9 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
   let touched = performance.now();
   let cuts: Cut[] | null = null;
   let asked = false;
+  let ready = false;
+  let disposed = false;
+  let painting = 0;
 
   const fit = () => {
     const scale = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
@@ -207,12 +201,59 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
     gl.uniform1f(uniform.uScale, scale);
   };
 
-  const paint = () => {
+  /** Waits for the driver without blocking on it, then binds the program. */
+  const link = async () => {
+    const parallel = gl.getExtension("KHR_parallel_shader_compile");
+    do await nextFrame();
+    while (
+      !disposed &&
+      parallel &&
+      !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)
+    );
+    if (disposed || !gl.getProgramParameter(program, gl.LINK_STATUS))
+      return false;
+    gl.useProgram(program);
+    uniform = Object.fromEntries(
+      [
+        "uRes",
+        "uLamp",
+        "uSafe",
+        "uStep",
+        "uTexScale",
+        "uScale",
+        "uTime",
+        "uLift",
+        "uNear",
+        "uDark",
+        "uFlame",
+      ].map((name) => [name, gl.getUniformLocation(program, name)]),
+    );
+    return true;
+  };
+
+  /** Rasterises the puppets in slices. False if a newer paint replaced it. */
+  const paint = async () => {
+    const turn = ++painting;
+    let slice = performance.now();
+    const breathe = async () => {
+      if (performance.now() - slice > SLICE) {
+        await nextFrame();
+        slice = performance.now();
+      }
+      return !disposed && turn === painting;
+    };
     const box = root.getBoundingClientRect();
     width = box.width;
     height = box.height;
     const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-    fit();
+    const k = kayonSvg.getBoundingClientRect();
+    const s = text?.getBoundingClientRect();
+    const heading = text?.querySelector("h1")?.getBoundingClientRect();
+    const copy = Array.from(text?.children ?? [])
+      .slice(1)
+      .map((el) => el.getBoundingClientRect().right - box.left);
+    const top = box.top;
+    const left = box.left;
 
     const sheet = document.createElement("canvas");
     sheet.width = Math.round(width * scale);
@@ -223,32 +264,35 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
     layer.height = sheet.height;
     const pen = layer.getContext("2d")!;
 
-    const depths: [string, string][] = [
+    const depths = [
       [".kayon", "#f00"],
       [".far", "#0f0"],
       [".near", "#00f"],
-    ];
+    ].map(([selector, ink]) => ({
+      ink,
+      puppets: Array.from(
+        root.querySelectorAll<SVGSVGElement>(`${selector} svg`),
+        (svg) => ({ svg, at: svg.getBoundingClientRect() }),
+      ).filter(({ at }) => at.width > 0),
+    }));
     out.fillStyle = "#000";
     out.fillRect(0, 0, sheet.width, sheet.height);
-    for (const [selector, ink] of depths) {
+    for (const { ink, puppets } of depths) {
       pen.setTransform(1, 0, 0, 1, 0, 0);
       pen.clearRect(0, 0, layer.width, layer.height);
-      root.querySelectorAll<SVGSVGElement>(`${selector} svg`).forEach((svg) => {
-        const at = svg.getBoundingClientRect();
-        if (!at.width) return;
+      for (const { svg, at } of puppets) {
         const unit = (at.width / svg.viewBox.baseVal.width) * scale;
         pen.setTransform(
           unit,
           0,
           0,
           unit,
-          (at.left - box.left) * scale,
-          (at.top - box.top) * scale,
+          (at.left - left) * scale,
+          (at.top - top) * scale,
         );
-        svg.querySelectorAll("path").forEach((node) => {
+        for (const node of Array.from(svg.querySelectorAll("path"))) {
           const path = new Path2D(node.getAttribute("d")!);
           const kind = node.classList[0];
-          const style = getComputedStyle(node);
           const isCut = kind === "cut" || kind === "knife";
           pen.globalCompositeOperation = isCut
             ? "destination-out"
@@ -257,23 +301,27 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
           if (kind !== "knife" && kind !== "rod") pen.fill(path);
           if (kind === "knife" || kind === "rod" || kind === "bead") {
             pen.lineCap = "round";
-            pen.lineWidth = parseFloat(style.strokeWidth);
+            pen.lineWidth = parseFloat(getComputedStyle(node).strokeWidth);
             pen.setLineDash(kind === "bead" ? [0, 31] : []);
             pen.stroke(path);
           }
-        });
-      });
+          if (!(await breathe())) return false;
+        }
+      }
       out.globalCompositeOperation = "lighter";
       out.drawImage(layer, 0, 0);
       out.globalCompositeOperation = "source-over";
     }
+    await nextFrame();
+    if (disposed || turn !== painting) return false;
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, sheet);
     gl.generateMipmap(gl.TEXTURE_2D);
+    await nextFrame();
+    if (disposed || turn !== painting) return false;
 
-    const k = kayonSvg.getBoundingClientRect();
-    kayonBox = { x: k.left - box.left, y: k.top - box.top, w: k.width / 1200 };
+    fit();
+    kayonBox = { x: k.left - left, y: k.top - top, w: k.width / 1200 };
     rest = { x: kayonBox.x + k.width / 2, y: kayonBox.y + k.height * 0.42 };
-    const s = text?.getBoundingClientRect();
     gl.uniform4f(
       uniform.uSafe,
       s ? s.left - box.left - 24 : -999,
@@ -281,10 +329,6 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
       s ? s.right - box.left + 24 : -998,
       s ? s.bottom - box.top + 24 : -998,
     );
-    const heading = text?.querySelector("h1")?.getBoundingClientRect();
-    const copy = Array.from(text?.children ?? [])
-      .slice(1)
-      .map((el) => el.getBoundingClientRect().right - box.left);
     gl.uniform2f(
       uniform.uStep,
       Math.max(-998, ...copy) + 16,
@@ -292,6 +336,7 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
     );
     gl.uniform2f(uniform.uRes, width, height);
     gl.uniform1f(uniform.uTexScale, scale);
+    return true;
   };
 
   const name = () => {
@@ -384,7 +429,7 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
 
   const wake = () => {
     touched = performance.now();
-    if (!frame && visible && !stopped && !document.hidden) {
+    if (ready && !frame && visible && !stopped && !document.hidden) {
       last = performance.now();
       slow = 0;
       sampled = -2;
@@ -454,35 +499,48 @@ export function startKelir(root: HTMLElement, label: HTMLElement | null) {
   });
   seen.observe(root);
 
-  let painted = false;
   let queued = 0;
-  const sized = new ResizeObserver(() => {
+  const resized = () => {
     const box = root.getBoundingClientRect();
-    if (!painted || (box.width === width && Math.abs(box.height - height) < 2))
-      return;
+    return box.width !== width || Math.abs(box.height - height) >= 2;
+  };
+  const sized = new ResizeObserver(() => {
+    if (!ready || !resized()) return;
     window.clearTimeout(queued);
     queued = window.setTimeout(() => {
-      paint();
-      wake();
+      void paint().then((done) => done && wake());
     }, 120);
   });
   sized.observe(root);
 
   canvas.addEventListener("webglcontextlost", () => {
     root.removeAttribute("data-live");
-    visible = false;
+    stopped = true;
   });
 
-  paint();
-  painted = true;
-  Object.assign(lamp, rest);
-  Object.assign(target, rest);
-  root.append(canvas);
-  last = performance.now();
-  draw(last);
-  root.dataset.live = "";
+  const lifted = first.event?.pointerType !== "mouse" && !first.pressed();
+  if (first.event && !lifted && stage.contains(first.event.target as Node)) {
+    const onControl = (first.event.target as Element).closest("a, button");
+    held = first.pressed() && !onControl;
+    aim(first.event);
+  }
+
+  const open = async () => {
+    if (!(await link())) return;
+    do if (!(await paint())) return;
+    while (resized());
+    Object.assign(lamp, rest);
+    if (!pointer) Object.assign(target, rest);
+    root.append(canvas);
+    ready = true;
+    touched = last = performance.now();
+    draw(last);
+    root.dataset.live = "";
+  };
+  void open();
 
   return () => {
+    disposed = true;
     cancelAnimationFrame(frame);
     window.clearTimeout(queued);
     listeners.abort();

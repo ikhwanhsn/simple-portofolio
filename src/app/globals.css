@@ -277,10 +277,12 @@
 
 .kelir[data-live] canvas {
   opacity: 1;
+  transition: opacity 0.7s;
 }
 
 .kelir[data-live] .scene {
   visibility: hidden;
+  transition: visibility 0s 0.7s;
 }
 
 .kelir .far .leather,
