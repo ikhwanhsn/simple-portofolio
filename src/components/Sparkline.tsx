@@ -30,7 +30,6 @@ const Sparkline = ({ values, label, className }: SparklineProps) => {
     return {
       points,
       path: points.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" "),
-      up: values[last] >= values[0],
     };
   }, [values]);
 
@@ -59,9 +58,9 @@ const Sparkline = ({ values, label, className }: SparklineProps) => {
       : `${Math.min(88, Math.max(12, (hover.x / WIDTH) * 100))}%`;
 
   return (
-    <figure className={`relative pt-8 ${className ?? ""}`}>
+    <figure className={`relative pt-10 ${className ?? ""}`}>
       <p
-        className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-backgroundCard px-2 py-1 font-mono text-[11px] text-text ring-1 ring-outline transition-opacity duration-100"
+        className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap bg-ink px-3 py-1 font-bold text-cloth transition-opacity duration-100"
         style={{
           left: tipLeft,
           opacity: hover ? 1 : 0,
@@ -75,7 +74,7 @@ const Sparkline = ({ values, label, className }: SparklineProps) => {
         role="img"
         aria-label={label}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="w-full h-auto text-text touch-pan-y cursor-crosshair"
+        className="block h-auto w-full text-ink dark:text-ember touch-pan-y cursor-crosshair"
         onPointerMove={(event) => {
           setActive(nearestIndex(event.clientX, event.currentTarget));
         }}
@@ -92,14 +91,17 @@ const Sparkline = ({ values, label, className }: SparklineProps) => {
           }
         }}
       >
+        <polygon
+          className="fill-ink dark:fill-ember"
+          points={`${PAD},${HEIGHT} ${chart.path} ${WIDTH - PAD},${HEIGHT}`}
+        />
         <polyline
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.5"
           strokeLinejoin="round"
           strokeLinecap="round"
           points={chart.path}
-          opacity={chart.up ? 1 : 0.75}
         />
 
         {hover ? (
@@ -107,17 +109,15 @@ const Sparkline = ({ values, label, className }: SparklineProps) => {
             <line
               x1={hover.x}
               x2={hover.x}
-              y1={PAD}
+              y1={0}
               y2={HEIGHT - PAD}
               stroke="currentColor"
-              strokeWidth="1"
-              strokeDasharray="3 3"
-              opacity={0.35}
+              strokeWidth="0.6"
             />
             <circle
               cx={hover.x}
               cy={hover.y}
-              r="4"
+              r="3"
               fill="rgb(var(--background))"
               stroke="currentColor"
               strokeWidth="2"

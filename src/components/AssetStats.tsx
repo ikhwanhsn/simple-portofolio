@@ -7,11 +7,11 @@ type Stat = {
 
 const AssetStats = ({ stats }: { stats: Stat[] }) => {
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5">
+    <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-3">
       {stats.map((stat) => (
         <div key={stat.label}>
-          <dt className="font-mono text-[11px] text-greyText">{stat.label}</dt>
-          <dd className="mt-1 font-medium">{stat.value}</dd>
+          <dt className="text-greyText">{stat.label}</dt>
+          <dd className="display title-md mt-1 py-1">{stat.value}</dd>
         </div>
       ))}
     </dl>

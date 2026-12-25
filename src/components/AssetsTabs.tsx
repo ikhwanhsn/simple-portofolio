@@ -40,14 +40,12 @@ const AssetsTabs = () => {
 
   const [investRows, setInvestRows] = useState<InvestSummary[] | null>(null);
   const [investError, setInvestError] = useState<string | null>(null);
-  const [dexTokens, setDexTokens] = useState<
-    Array<
-      DeskToken & {
-        pair?: string;
-        quoteSymbol?: string;
-      }
-    > | null
-  >(null);
+  const [dexTokens, setDexTokens] = useState<Array<
+    DeskToken & {
+      pair?: string;
+      quoteSymbol?: string;
+    }
+  > | null>(null);
   const [dexError, setDexError] = useState<string | null>(null);
   const [dexLoading, setDexLoading] = useState(false);
 
@@ -62,7 +60,7 @@ const AssetsTabs = () => {
     const anyPrice = out.rows.some((row) => row.priceUsd != null);
     setInvestRows(out.rows);
     setInvestError(
-      anyPrice ? null : "Prices from Syra are delayed. Tickers still open."
+      anyPrice ? null : "Prices from Syra are delayed. Tickers still open.",
     );
   }, []);
 
@@ -120,67 +118,61 @@ const AssetsTabs = () => {
   };
 
   return (
-    <section className="mt-12">
-      <nav
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-greyText border-b border-outline pb-3"
-        role="tablist"
-        aria-label="Asset sections"
-      >
-        {tabs.map((tab, index) => {
+    <section className="mt-16 md:mt-24">
+      <div className="flex gap-8" role="tablist" aria-label="Asset sections">
+        {tabs.map((tab) => {
           const selected = active === tab.id;
-
           return (
-            <span key={tab.id} className="inline-flex items-center gap-2">
-              <button
-                type="button"
-                role="tab"
-                id={`${baseId}-${tab.id}`}
-                aria-selected={selected}
-                aria-controls={`${baseId}-panel-${tab.id}`}
-                onClick={() => setTab(tab.id)}
-                className={`cursor-pointer underline-offset-4 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text ${
-                  selected
-                    ? "font-bold text-text border-b border-text"
-                    : "hover:text-text hover:border-b hover:border-greyText"
-                }`}
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              id={`${baseId}-${tab.id}`}
+              aria-selected={selected}
+              aria-controls={`${baseId}-panel`}
+              onClick={() => setTab(tab.id)}
+              className={`display title-lg ${selected ? "" : "text-greyText"}`}
+            >
+              <span
+                className="slit slit-quiet"
+                style={selected ? { backgroundSize: "100% 4px" } : undefined}
               >
                 {tab.label}
-              </button>
-              {index < tabs.length - 1 && <span aria-hidden>/</span>}
-            </span>
+              </span>
+            </button>
           );
         })}
-      </nav>
+      </div>
 
       <div
         role="tabpanel"
-        id={`${baseId}-panel-${active}`}
+        id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-${active}`}
-        className="mt-6"
+        className="mt-8 min-h-[17rem]"
       >
         {active === "invest" ? (
           investRows == null && investError ? (
-            <p className="font-medium text-greyText">
+            <p className="text-greyText">
               {investError}{" "}
               <button
                 type="button"
                 onClick={() => void loadInvest()}
-                className="text-text hover:border-b hover:border-greyText"
+                className="slit font-bold text-text"
               >
                 Retry
               </button>
             </p>
           ) : investRows == null ? (
-            <p className="font-mono text-xs text-greyText">Loading prices…</p>
+            <p className="text-greyText">Loading prices…</p>
           ) : (
             <>
               {investError ? (
-                <p className="mb-4 font-medium text-greyText">
+                <p className="mb-4 text-greyText">
                   {investError}{" "}
                   <button
                     type="button"
                     onClick={() => void loadInvest()}
-                    className="text-text hover:border-b hover:border-greyText"
+                    className="slit font-bold text-text"
                   >
                     Retry
                   </button>
@@ -188,21 +180,21 @@ const AssetsTabs = () => {
               ) : null}
               <ul>
                 {investRows.map((row) => (
-                  <li key={row.id} className="border-b border-outline">
+                  <li key={row.id}>
                     <Link
                       href={`/assets/invest/${row.id}`}
-                      className="flex items-baseline justify-between gap-3 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+                      className="flex items-baseline justify-between gap-4 py-3"
                     >
                       <span>
-                        <span className="font-medium">{row.ticker}</span>
-                        <span className="ml-2 font-mono text-[11px] text-greyText">
-                          {row.name}
+                        <span className="display title-md slit slit-quiet">
+                          {row.ticker}
                         </span>
+                        <span className="ml-3 text-greyText">{row.name}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-xs text-greyText">
+                      <span className="shrink-0 text-right text-[1.3125rem] font-bold tabular-nums">
                         {formatUsd(row.priceUsd)}
                         {row.priceChange24hPct != null ? (
-                          <span className="ml-2">
+                          <span className="ml-3 font-normal text-greyText">
                             {formatPct(row.priceChange24hPct)}
                           </span>
                         ) : null}
@@ -214,7 +206,7 @@ const AssetsTabs = () => {
             </>
           )
         ) : dexError ? (
-          <p className="font-medium text-greyText">
+          <p className="text-greyText">
             {dexError}{" "}
             <button
               type="button"
@@ -222,32 +214,34 @@ const AssetsTabs = () => {
                 setDexError(null);
                 void loadDex();
               }}
-              className="text-text hover:border-b hover:border-greyText"
+              className="slit font-bold text-text"
             >
               Retry
             </button>
           </p>
         ) : dexLoading || dexTokens == null ? (
-          <p className="font-mono text-xs text-greyText">Loading tokens…</p>
+          <p className="text-greyText">Loading tokens…</p>
         ) : dexTokens.length === 0 ? (
-          <p className="font-medium text-greyText">
+          <p className="text-greyText">
             No open Meteora DLMM positions right now.
           </p>
         ) : (
           <ul>
             {dexTokens.map((token, index) => (
-              <li key={`${token.mint}-${index}`} className="border-b border-outline">
+              <li key={`${token.mint}-${index}`}>
                 <Link
                   href={`/assets/dex/${token.mint}`}
-                  className="flex items-baseline justify-between gap-3 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+                  className="flex items-baseline justify-between gap-4 py-3"
                 >
                   <span>
-                    <span className="font-medium">{dexLabel(token)}</span>
+                    <span className="display title-md slit slit-quiet">
+                      {dexLabel(token)}
+                    </span>
                   </span>
-                  <span className="shrink-0 font-mono text-xs text-greyText">
+                  <span className="shrink-0 text-right text-[1.3125rem] font-bold tabular-nums">
                     {formatUsd(token.priceUsd)}
                     {token.priceChange24hPct != null ? (
-                      <span className="ml-2">
+                      <span className="ml-3 font-normal text-greyText">
                         {formatPct(token.priceChange24hPct)}
                       </span>
                     ) : null}

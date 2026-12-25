@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import PageLinks from "@/components/PageLinks";
+import { Figure, type FigureName } from "@/components/art/Puppet";
 import { now } from "@/data/now";
 import { SITE_URL, profile } from "@/data/profile";
 
@@ -14,66 +16,74 @@ export const metadata: Metadata = {
   },
 };
 
-const NowPage = () => {
-  return (
-    <main className="mt-12 min-h-screen mb-4">
-      <p className="font-mono text-xs text-greyText">Now</p>
-      <h1 className="mt-3 font-medium text-2xl leading-snug tracking-tight">
-        What I&apos;m on right now
-      </h1>
-      <p className="mt-2 font-mono text-[11px] text-greyText">
-        Updated {now.displayDate}
-      </p>
-      <p className="mt-5 font-medium text-greyText leading-relaxed">
-        {now.focus}
-      </p>
+const figures: FigureName[] = ["syra", "agentrail", "s3labs"];
 
-      <section className="mt-12">
-        <p className="font-mono text-xs text-greyText">Building</p>
-        <ul className="mt-4 space-y-5">
+const NowPage = () => (
+  <main>
+    <PageHead
+      title="What I'm on right now"
+      art={
+        <div className="flex h-56 items-end md:h-72">
+          {figures.map((name) => (
+            <Figure
+              key={name}
+              name={name}
+              className="-mx-5 -mb-2 h-full md:-mx-10"
+            />
+          ))}
+        </div>
+      }
+    >
+      <p className="mt-6">Updated {now.displayDate}</p>
+    </PageHead>
+
+    <div className="shell">
+      <p className="lede mt-16 max-w-[56ch] md:mt-24">{now.focus}</p>
+
+      <section className="mt-20">
+        <h2 className="display title-lg">Building</h2>
+        <ul className="mt-8 grid gap-10 md:grid-cols-3">
           {now.building.map((item) => (
             <li key={item.title}>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium hover:border-b hover:border-greyText hover:text-greyText"
-              >
-                {item.title}
-              </a>
-              <p className="mt-1 font-medium text-greyText leading-relaxed">
-                {item.detail}
-              </p>
+              <h3 className="display title-md">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="slit"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p className="mt-3">{item.detail}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-12">
-        <p className="font-mono text-xs text-greyText">Thinking about</p>
-        <ul className="mt-4 space-y-2 font-medium text-greyText">
-          {now.reading.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
+      <div className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2">
+        <section>
+          <h2 className="display title-md">Thinking about</h2>
+          <ul className="mt-4 space-y-2">
+            {now.reading.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="display title-md">Open to</h2>
+          <p className="mt-4">{now.openTo}</p>
+        </section>
+      </div>
 
-      <section className="mt-12">
-        <p className="font-mono text-xs text-greyText">Open to</p>
-        <p className="mt-4 font-medium leading-relaxed">{now.openTo}</p>
-      </section>
-
-      <p className="mt-12 font-mono text-xs text-greyText">
-        <Link href="/" className="hover:border-b hover:border-greyText">
-          ← Work
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/about" className="hover:border-b hover:border-greyText">
-          About
-        </Link>
-      </p>
-    </main>
-  );
-};
+      <PageLinks
+        links={[
+          { href: "/", label: "Work" },
+          { href: "/about", label: "About" },
+        ]}
+      />
+    </div>
+  </main>
+);
 
 export default NowPage;

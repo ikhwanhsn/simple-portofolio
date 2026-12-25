@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllPosts, type BlogPost } from "@/data/blog";
+import PageHead from "@/components/PageHead";
+import PageLinks from "@/components/PageLinks";
+import PostLeaf from "@/components/art/PostLeaf";
+import { getAllPosts } from "@/data/blog";
 import { SITE_URL } from "@/data/profile";
+import { readingMinutes } from "@/lib/reading";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -16,127 +20,83 @@ export const metadata: Metadata = {
   },
 };
 
-const readingMinutes = (post: BlogPost) => {
-  const words = post.sections.reduce((total, section) => {
-    const headingWords = section.heading?.split(/\s+/).length ?? 0;
-    const bodyWords = section.paragraphs.join(" ").split(/\s+/).length;
-    return total + headingWords + bodyWords;
-  }, 0);
-  return Math.max(1, Math.round(words / 200));
-};
-
 const BlogPage = () => {
-  const posts = getAllPosts();
-  const [featured, ...rest] = posts;
+  const [featured, ...rest] = getAllPosts();
 
   return (
-    <main className="mt-12 min-h-screen mb-4">
-      <p className="font-mono text-xs text-greyText">Blog</p>
-      <h1 className="mt-3 font-medium text-2xl leading-snug tracking-tight">
-        Notes from the build
-      </h1>
-      <p className="mt-3 font-medium text-greyText leading-relaxed">
-        Agents, machine money, Solana, and running a company without a
-        traditional org chart.
-      </p>
+    <main>
+      <PageHead
+        title="Notes from the build"
+        art={
+          featured ? (
+            <div className="swing w-40 origin-bottom [--reach:5deg] md:w-60">
+              <PostLeaf post={featured} className="-mb-6" />
+            </div>
+          ) : null
+        }
+      >
+        <p className="lede mt-6 max-w-[34ch]">
+          Agents, machine money, Solana, and running a company without a
+          traditional org chart.
+        </p>
+      </PageHead>
 
-      {featured && (
-        <Link
-          href={`/blog/${featured.slug}`}
-          className="mt-10 block group rounded-lg bg-backgroundCard px-4 py-5 transition-colors duration-200 hover:bg-cardHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
-        >
-          <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-greyText">
-            <span className="inline-flex items-center gap-2">
-              <span
-                className="size-1.5 rounded-full bg-highlight"
-                aria-hidden
-              />
-              {featured.label ?? "Latest"}
-            </span>
-            <span>
-              {featured.displayDate} · {readingMinutes(featured)} min
-            </span>
-          </div>
-          <h2 className="mt-3 font-medium text-lg leading-snug tracking-tight group-hover:text-greyText">
-            {featured.title}
-          </h2>
-          <p className="mt-2 font-medium text-greyText leading-relaxed">
-            {featured.summary}
-          </p>
-          <p className="mt-4 font-mono text-xs text-greyText">
-            Read note
-            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-              {" "}
-              →
-            </span>
-          </p>
-        </Link>
-      )}
-
-      {rest.length > 0 && (
-        <section className="mt-12">
-          <div className="flex items-baseline justify-between gap-3 border-b border-outline pb-3">
-            <p className="font-mono text-xs text-greyText">All notes</p>
-            <p className="font-mono text-[11px] text-greyText">
-              {posts.length} posts
+      <div className="shell">
+        {featured ? (
+          <Link
+            href={`/blog/${featured.slug}`}
+            className="mt-16 block max-w-4xl md:mt-24"
+          >
+            <p className="text-greyText">
+              <span className="font-bold text-emberText">
+                {featured.label ?? "Latest"}
+              </span>
+              , {featured.displayDate}, {readingMinutes(featured)} min
             </p>
-          </div>
+            <h2 className="display title-lg mt-3">
+              <span className="slit slit-quiet">{featured.title}</span>
+            </h2>
+            <p className="lede mt-5 max-w-[52ch]">{featured.summary}</p>
+          </Link>
+        ) : null}
 
-          <ul className="mt-2">
-            {rest.map((post, index) => {
-              const number = String(index + 2).padStart(2, "0");
+        <ul className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2" data-sway>
+          {rest.map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="grid grid-cols-[4.5rem_1fr] items-start gap-6 sm:grid-cols-[6rem_1fr]"
+              >
+                <span className="swing block origin-bottom [--reach:7deg]">
+                  <PostLeaf post={post} />
+                </span>
+                <span className="block">
+                  <h2 className="display title-md">
+                    <span className="slit slit-quiet">{post.title}</span>
+                  </h2>
+                  <span className="mt-3 block">{post.summary}</span>
+                  <span className="mt-2 block text-greyText">
+                    {post.label ? `${post.label}, ` : null}
+                    {post.displayDate}, {readingMinutes(post)} min
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-              return (
-                <li key={post.slug} className="border-b border-outline">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="group flex flex-col gap-2 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
-                  >
-                    <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-greyText">
-                      <span className="inline-flex items-center gap-2">
-                        <span aria-hidden>{number}</span>
-                        {post.label ? (
-                          <>
-                            <span aria-hidden>·</span>
-                            <span>{post.label}</span>
-                          </>
-                        ) : null}
-                      </span>
-                      <span className="shrink-0">
-                        {post.displayDate} · {readingMinutes(post)} min
-                      </span>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h2 className="font-medium leading-snug group-hover:text-greyText group-hover:underline group-hover:underline-offset-4 group-hover:decoration-outline">
-                        {post.title}
-                      </h2>
-                      <span
-                        className="shrink-0 font-mono text-xs text-greyText opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                        aria-hidden
-                      >
-                        ↗
-                      </span>
-                    </div>
-                    <p className="font-medium text-greyText leading-relaxed">
-                      {post.summary}
-                    </p>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+        <p className="mt-14 max-w-[52ch] text-greyText">
+          Each note cuts its own leaf: one node per section, one cut per
+          paragraph.
+        </p>
 
-      <p className="mt-12 font-mono text-xs text-greyText">
-        <Link href="/" className="hover:border-b hover:border-greyText">
-          ← Work
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/about" className="hover:border-b hover:border-greyText">
-          About
-        </Link>
-      </p>
+        <PageLinks
+          links={[
+            { href: "/", label: "Work" },
+            { href: "/about", label: "About" },
+          ]}
+        />
+      </div>
     </main>
   );
 };

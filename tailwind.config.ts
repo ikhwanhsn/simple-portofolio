@@ -1,38 +1,32 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{ts,tsx}",
+    "./src/app/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
       colors: {
-        background: "rgb(var(--background) / <alpha-value>)",
-        text: "rgb(var(--text) / <alpha-value>)",
-        outline: "rgb(var(--outline) / <alpha-value>)",
-        cardHover: "rgb(var(--card-hover) / <alpha-value>)",
-        buttonHover: "rgb(var(--button-hover) / <alpha-value>)",
-        backgroundCard: "rgb(var(--background-card) / <alpha-value>)",
-        greyText: "rgb(var(--grey-text) / <alpha-value>)",
-        highlight: "rgb(var(--highlight) / <alpha-value>)",
-        icon: "rgb(var(--icon) / <alpha-value>)",
+        background: token("background"),
+        text: token("text"),
+        outline: token("outline"),
+        cardHover: token("card-hover"),
+        backgroundCard: token("background-card"),
+        greyText: token("grey-text"),
+        highlight: token("highlight"),
+        ember: token("ember"),
+        emberText: token("ember-text"),
+        ink: token("ink"),
+        cloth: token("cloth"),
       },
       fontFamily: {
-        sans: [
-          "var(--font-geist-sans)",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
-        ],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
     },
   },

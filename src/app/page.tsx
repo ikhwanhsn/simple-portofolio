@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Profile from "@/components/Profile";
-import WorkTabs from "@/components/WorkTabs";
+import Companies from "@/components/home/Companies";
+import Hero from "@/components/home/Hero";
+import SelectedWork from "@/components/home/SelectedWork";
+import Thesis from "@/components/home/Thesis";
+import TrackRecord from "@/components/home/TrackRecord";
 import { SITE_URL, profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -15,10 +17,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="mt-12">
-      <Header />
-      <Profile />
-      <WorkTabs />
+    <main>
+      <Hero />
+      <Companies />
+      <SelectedWork />
+      <TrackRecord />
+      <Thesis />
     </main>
   );
 }

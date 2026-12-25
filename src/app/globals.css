@@ -2,63 +2,475 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Two themes, two sides of one wayang screen.
+ * Light: the audience side. Lamp-lit cloth, everything on it is a shadow.
+ * Dark: the dalang's side. A dark room and the painted leather itself.
+ */
 :root {
-  --background: 249 249 249;
-  --text: 21 22 24;
-  --outline: 232 232 232;
-  --card-hover: 232 232 232;
-  --button-hover: 232 232 232;
-  --background-card: 239 239 239;
-  --grey-text: 96 100 111;
+  --background: 226 238 190;
+  --text: 23 17 15;
+  --outline: 160 174 118;
+  --card-hover: 204 220 158;
+  --background-card: 215 230 172;
+  --grey-text: 69 69 48;
   --highlight: 192 242 127;
-  --icon: 71 85 105;
+  --ember: 228 73 43;
+  --ember-text: 158 38 14;
+  --ink: 23 17 15;
+  --cloth: 226 243 172;
+
+  --leather: rgb(23 17 15);
+  --cut: rgb(226 238 190);
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 20.3%,
+    1.077 25%,
+    1.1 29%,
+    1.06 38%,
+    0.995 50%,
+    0.98 58%,
+    1 78%,
+    1
+  );
 }
 
 .dark {
-  --background: 17 17 19;
-  --text: 242 242 243;
-  --outline: 42 42 46;
-  --card-hover: 42 42 46;
-  --button-hover: 42 42 46;
-  --background-card: 28 28 31;
-  --grey-text: 154 154 163;
-  --highlight: 192 242 127;
-  --icon: 161 161 170;
+  --background: 26 15 19;
+  --text: 243 235 217;
+  --outline: 84 56 62;
+  --card-hover: 56 34 40;
+  --background-card: 41 25 30;
+  --grey-text: 200 182 172;
+  --ember-text: 244 104 74;
+
+  --leather: rgb(228 73 43);
+  --cut: rgb(26 15 19);
 }
 
-html,
-body {
-  background-color: rgb(var(--background));
-  color: rgb(var(--text));
+@layer base {
+  html {
+    background-color: rgb(var(--background));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color: rgb(var(--text));
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(var(--ember));
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--ember-text));
+    outline-offset: 4px;
+  }
 }
 
-/* Single root crossfade — avoids per-element color cascade / blink */
-::view-transition-old(root),
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 78rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .title-xl {
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+  }
+
+  .title-lg {
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  }
+
+  .title-md {
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    line-height: 1;
+  }
+
+  .lede {
+    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+
+  /* A knife line that opens into a cut under the pointer. */
+  .slit {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+      no-repeat;
+    transition: background-size 160ms ease-out;
+    padding-bottom: 0.08em;
+  }
+
+  .slit:hover,
+  a:hover > .slit {
+    background-size: 100% 3px;
+  }
+
+  .slit-quiet {
+    background-size: 0 3px;
+  }
+
+  .slit-quiet:hover,
+  a:hover .slit-quiet,
+  .slit-quiet[aria-current="page"] {
+    background-size: 100% 3px;
+  }
+
+  /* Solid tag with the beaded edge of the kayon. */
+  .tag {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.75rem;
+    font-weight: 700;
+    color: var(--tag-text, rgb(var(--background)));
+    transition: transform 420ms var(--spring);
+  }
+
+  .tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--tag-fill, rgb(var(--text)));
+    --bead: radial-gradient(circle at center, #000 5px, transparent 5.6px);
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - 13px) 100% no-repeat,
+      var(--bead) left center / 13px 13px repeat-y,
+      var(--bead) right center / 13px 13px repeat-y;
+  }
+
+  .puppet {
+    display: block;
+    overflow: visible;
+  }
+
+  .tag:hover {
+    transform: rotate(-1.2deg) translateY(-2px);
+  }
+}
+
+/* ---------- Leather ---------- */
+
+.leather,
+.bead {
+  fill: var(--leather);
+}
+
+.bead {
+  stroke: var(--leather);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-dasharray: 0 31;
+}
+
+.cut {
+  fill: var(--cut);
+}
+
+.knife {
+  fill: none;
+  stroke: var(--cut);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.rod {
+  fill: none;
+  stroke: var(--leather);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.puppet .over .leather {
+  stroke: var(--cut);
+  stroke-width: 7;
+  paint-order: stroke;
+}
+
+.joint {
+  transition: transform 900ms var(--spring);
+}
+
+.shoulder-front {
+  transform: rotate(calc(-58deg + var(--sway, 0) * 26deg));
+}
+
+.elbow-front {
+  transform: rotate(calc(-46deg + var(--sway, 0) * 34deg));
+}
+
+.shoulder-back {
+  transform: rotate(calc(36deg + var(--sway, 0) * 14deg));
+}
+
+.elbow-back {
+  transform: rotate(calc(-64deg + var(--sway, 0) * 26deg));
+}
+
+.hang {
+  transform: rotate(calc(104deg + var(--sway, 0) * -60deg));
+}
+
+/* ---------- Hero ---------- */
+
+.lit {
+  background-color: #cfe390;
+  background-image: radial-gradient(
+    circle at 68% 46%,
+    #f3fdcb 0,
+    #e2f2ac 28%,
+    #cbe08a 62%,
+    #a8bf62 100%
+  );
+}
+
+.dark .lit {
+  background-color: #1a0f13;
+  background-image: radial-gradient(
+    circle at 68% 46%,
+    #5b2a1f 0,
+    #3a1b1b 34%,
+    #1f1115 70%,
+    #160c10 100%
+  );
+}
+
+.kelir {
+  --cut: #ecf9bd;
+}
+
+.dark .kelir {
+  --cut: #2a1518;
+}
+
+.kelir canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.kelir[data-live] canvas {
+  opacity: 1;
+}
+
+.kelir[data-live] .scene {
+  visibility: hidden;
+}
+
+.kelir .far .leather,
+.kelir .near .leather {
+  fill: #a32c12;
+}
+
+.kelir .far .rod,
+.kelir .near .rod {
+  stroke: #a32c12;
+}
+
+.dark .kelir .far .leather {
+  fill: #d9b98a;
+}
+
+.dark .kelir .far .rod {
+  stroke: #d9b98a;
+}
+
+.dark .kelir .near .leather {
+  fill: #9fc865;
+}
+
+.dark .kelir .near .rod {
+  stroke: #9fc865;
+}
+
+/* The banana trunk every puppet is planted in. */
+.gedebog {
+  height: 3rem;
+  background-color: rgb(var(--ink));
+  background-image:
+    linear-gradient(rgb(var(--ember)) 0 0),
+    repeating-linear-gradient(
+      91deg,
+      transparent 0 34px,
+      rgb(255 255 255 / 0.09) 34px 35px,
+      transparent 35px 81px
+    ),
+    linear-gradient(rgb(255 255 255 / 0.16), transparent 40%, rgb(0 0 0 / 0.5));
+  background-size:
+    100% 6px,
+    auto,
+    auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+}
+
+.dark .gedebog {
+  background-color: #3d2026;
+}
+
+/* ---------- Work screen ---------- */
+
+.screen {
+  --leather: rgb(23 17 15);
+  --cut: #e9f7b8;
+  background: radial-gradient(
+    circle at calc(50% + var(--sway, 0) * 18%) 42%,
+    #f3fdcb 0,
+    #dff0a6 38%,
+    #a9c163 100%
+  );
+  border-block: 14px solid rgb(var(--ember));
+}
+
+.screen .act svg {
+  position: absolute;
+  inset: 9% 13%;
+  width: 74%;
+  height: 82%;
+}
+
+.screen .act {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: blur(22px);
+  transform: scale(1.9) translateY(6%);
+  transition:
+    transform 620ms cubic-bezier(0.2, 0.7, 0.1, 1),
+    filter 520ms ease-out,
+    opacity 380ms ease-out;
+}
+
+[data-active="0"] .act:nth-child(1),
+[data-active="1"] .act:nth-child(2),
+[data-active="2"] .act:nth-child(3),
+[data-active="3"] .act:nth-child(4),
+[data-active="4"] .act:nth-child(5),
+[data-active="5"] .act:nth-child(6) {
+  opacity: 1;
+  filter: none;
+  transform: rotate(calc(var(--sway, 0) * -4deg));
+  transform-origin: 50% 100%;
+}
+
+@media (max-width: 767px) {
+  .screen .act {
+    filter: none;
+  }
+}
+
+.work-item {
+  opacity: 0.55;
+  transition: opacity 260ms ease-out;
+}
+
+[data-active="0"] .work-item:nth-child(1),
+[data-active="1"] .work-item:nth-child(2),
+[data-active="2"] .work-item:nth-child(3),
+[data-active="3"] .work-item:nth-child(4),
+[data-active="4"] .work-item:nth-child(5),
+[data-active="5"] .work-item:nth-child(6) {
+  opacity: 1;
+}
+
+/* ---------- Brand mark, planted ---------- */
+
+.swing {
+  transform: rotate(calc(var(--sway, 0) * var(--reach, 6deg)));
+  transition: transform 1100ms var(--spring);
+}
+
+.penumbra {
+  filter: blur(9px);
+  opacity: 0.2;
+  transform: translateX(calc(var(--sway, 0) * -34px + 26px)) scale(1.06);
+  transform-origin: 50% 100%;
+  transition: transform 700ms ease-out;
+}
+
+.dark .penumbra {
+  --leather: rgb(0 0 0);
+  --cut: transparent;
+  opacity: 0.5;
+}
+
+/* ---------- Prose ---------- */
+
+.prose-cut p + p {
+  margin-top: 1.1em;
+}
+
+/* ---------- Roster ---------- */
+
+.roster:has([data-org="helix"]:is(:hover, :focus-within))
+  .org-cut:not(.o-helix),
+.roster:has([data-org="coo"]:is(:hover, :focus-within)) .org-cut:not(.o-coo),
+.roster:has([data-org="uof"]:is(:hover, :focus-within)) .org-cut:not(.o-uof),
+.roster:has([data-org="other-group"]:is(:hover, :focus-within))
+  .org-cut:is(.o-helix, .o-coo, .o-uof) {
+  opacity: 0.16;
+}
+
+.org-cut {
+  transition: opacity 220ms ease-out;
+}
+
+/* ---------- Walking around the screen ---------- */
+
+::view-transition {
+  background: rgb(var(--ink));
+}
+
+::view-transition-old(root) {
+  animation: turn-away 360ms cubic-bezier(0.5, 0, 0.9, 0.4) both;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 320ms;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation: turn-toward 520ms 360ms cubic-bezier(0.1, 0.6, 0.2, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  .animate-dev-fade,
-  .animate-dev-rise,
-  .animate-thesis-in,
-  .animate-status-pulse {
-    animation: none !important;
+@keyframes turn-away {
+  to {
+    transform: perspective(1800px) rotateY(-90deg);
   }
 }
+
+@keyframes turn-toward {
+  from {
+    transform: perspective(1800px) rotateY(90deg);
+  }
+}
+
+/* ---------- Dev mode ---------- */
 
 @keyframes dev-fade {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 
@@ -66,10 +478,6 @@ body {
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -81,36 +489,13 @@ body {
   animation: dev-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes thesis-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes status-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-.animate-thesis-in {
-  animation: thesis-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-status-pulse {
-  animation: status-pulse 1.8s ease-out infinite;
 }
