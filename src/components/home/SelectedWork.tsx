@@ -29,22 +29,37 @@ const SelectedWork = () => (
           </div>
         </div>
         <ul className="md:py-[14vh]">
-          {profile.projects.map((project) => (
-            <li key={project.name} className="work-item">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-[34svh] flex-col justify-center py-8 md:min-h-[17rem]"
-              >
+          {profile.projects.map((project) => {
+            const body = (
+              <>
                 <h3 className="display title-lg">
-                  <span className="slit slit-quiet">{project.name}</span>
+                  <span className={project.url ? "slit slit-quiet" : undefined}>
+                    {project.name}
+                  </span>
                 </h3>
                 <p className="mt-4 max-w-[46ch]">{project.description}</p>
                 <p className="mt-3 font-bold text-highlight">{project.year}</p>
-              </a>
-            </li>
-          ))}
+              </>
+            );
+            const box =
+              "group flex min-h-[34svh] flex-col justify-center py-8 md:min-h-[17rem]";
+            return (
+              <li key={project.name} className="work-item">
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={box}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className={box}>{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </WorkStage>
     </div>

@@ -49,7 +49,7 @@ export const profile = {
   ],
   experience: [
     { name: "Wecash", year: "2025", url: "https://wecash.ai/" },
-    { name: "Tabriiz", year: "2025", url: "https://tabriiz.com/" },
+    { name: "Tabriiz", year: "2025", url: null },
     { name: "Nova Capital", year: "2024", url: null },
     { name: "Dry Code", year: "2023", url: null },
   ],
@@ -78,21 +78,21 @@ export const profile = {
     {
       name: "Tabriiz Crowdfunding",
       year: "2025",
-      url: "https://tabriiz.com/",
+      url: null,
       description:
         "Web3 crowdfunding dApp with Next.js, Express, and Ethereum smart contracts. Top 30 of 2,000 at a global hackathon.",
     },
     {
       name: "Nation Trading",
       year: "2025",
-      url: "https://bethenations.vercel.app/",
+      url: null,
       description:
         "On-chain trading dApp for nation-style markets. DeFi UX built for live execution.",
     },
     {
       name: "GoUMKM",
       year: "2024",
-      url: "https://www.goumkm.store/",
+      url: null,
       description:
         "Digital marketplace for local SMEs, funded under Indonesia's PKM-PI program.",
     },
@@ -233,7 +233,7 @@ export function buildLlmsFullTxt() {
     .join("\n");
 
   const projects = profile.projects
-    .map((p) => `- ${p.name} (${p.year}): ${p.description} ${p.url}`)
+    .map((p) => `- ${p.name} (${p.year}): ${p.description}${p.url ? ` ${p.url}` : ""}`)
     .join("\n");
 
   const misc = profile.misc
