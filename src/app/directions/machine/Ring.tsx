@@ -30,8 +30,8 @@ const Ring = ({ alt, className }: { alt: string; className?: string }) => {
     };
     const start = () => {
       waiting.abort();
-      video.src = video.canPlayType('video/webm; codecs="av01.0.05M.08"')
-        ? "/directions/ring.webm"
+      video.src = window.matchMedia("(max-width: 760px)").matches
+        ? "/directions/ring-small.mp4"
         : "/directions/ring.mp4";
       video.playbackRate = 0.7;
       video.addEventListener("playing", () => (video.dataset.live = "true"), { once: true, signal });
