@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/", destination: "/directions", permanent: false }];
+  },
   async headers() {
     return [
       {

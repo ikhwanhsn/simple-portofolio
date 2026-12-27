@@ -1,0 +1,284 @@
+.page {
+  --paper: #e9ece9;
+  --ink: #10251f;
+  --soft: #4a5b55;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--hanken), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+.page ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+.page a {
+  color: inherit;
+  text-decoration: none;
+}
+.page a:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.hero {
+  position: relative;
+  height: max(38rem, 100svh);
+  overflow: hidden;
+}
+.plate,
+.plate picture,
+.plate img,
+.plate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate img {
+  object-fit: cover;
+  object-position: bottom;
+}
+.plate canvas {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.plate canvas[data-live] {
+  opacity: 1;
+}
+
+.nav {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1.1rem, 2.4vw, 2rem);
+  right: var(--edge);
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+  font-size: 0.9375rem;
+}
+.nav a,
+.foot li a {
+  padding-block: 0.4rem;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.35rem) / 0 1px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.nav a:hover,
+.foot li a:hover {
+  background-size: 100% 1px;
+}
+
+.masthead {
+  position: relative;
+  z-index: 1;
+  padding: clamp(4.5rem, 10vh, 7rem) var(--edge) 0;
+}
+.masthead h1 {
+  font-family: var(--caslon), serif;
+  font-weight: 400;
+  font-size: clamp(4.25rem, 14.4vw, 17rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+}
+.masthead p {
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
+  max-width: 24ch;
+  line-height: 1.4;
+}
+.caption {
+  position: absolute;
+  right: var(--edge);
+  bottom: 1.25rem;
+  font-size: 0.8125rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--paper);
+}
+
+.statement {
+  padding: clamp(6rem, 15vw, 14rem) var(--edge) clamp(6rem, 13vw, 12rem);
+}
+.statement p {
+  font-family: var(--caslon), serif;
+  font-size: clamp(2rem, 4.1vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 23em;
+  margin-left: auto;
+  text-wrap: pretty;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+.companies {
+  padding-inline: var(--edge);
+}
+.company {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 5vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid rgb(16 37 31 / 0.22);
+}
+.companies .label {
+  padding-bottom: 1rem;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+}
+.company h3 {
+  font-family: var(--caslon), serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 6.4vw, 6.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.role {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+.about {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  max-width: 42ch;
+}
+.print {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--ink);
+}
+.print img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: luminosity;
+  transition:
+    filter 0.9s ease,
+    transform 1.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.company:hover .print img,
+.company:focus-within .print img {
+  filter: none;
+  mix-blend-mode: normal;
+  transform: scale(1.015);
+}
+
+.register {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  padding: clamp(6rem, 12vw, 11rem) var(--edge) 0;
+}
+.register ul {
+  margin-top: 1.25rem;
+}
+.register li > * {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid rgb(16 37 31 / 0.22);
+}
+.register li a span,
+.letters a h3 {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.register li a:hover span,
+.letters a:hover h3 {
+  transform: translateX(0.6rem);
+}
+.page time {
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.letters {
+  padding: clamp(6rem, 12vw, 11rem) var(--edge);
+}
+.letters ul {
+  margin-top: 1.25rem;
+}
+.letters a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding-block: clamp(1.1rem, 1.8vw, 1.75rem);
+  border-top: 1px solid rgb(16 37 31 / 0.22);
+}
+.letters h3 {
+  font-family: var(--caslon), serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.3vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.foot {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(5rem, 11vw, 10rem) var(--edge) 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+}
+.sign {
+  grid-column: 1 / -1;
+  font-family: var(--caslon), serif;
+  font-size: clamp(3.25rem, 9.6vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  margin-bottom: clamp(3rem, 7vw, 7rem);
+}
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 2.4vw, 2.25rem);
+}
+.foot a:focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .nav {
+    left: var(--edge);
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .masthead h1 {
+    font-size: 25.5vw;
+  }
+  .company,
+  .register {
+    grid-template-columns: 1fr;
+  }
+  .print {
+    order: -1;
+  }
+  .about {
+    padding-top: 1.25rem;
+  }
+  .letters a {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}
