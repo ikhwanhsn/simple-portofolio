@@ -19,7 +19,7 @@ const BrandMark = ({
       cx="512"
       cy="236"
       r="32"
-      className="fill-ember dark:fill-highlight"
+      className="fill-hot"
     />
     <g fill="currentColor">
       <circle cx="512" cy="425" r="40" />

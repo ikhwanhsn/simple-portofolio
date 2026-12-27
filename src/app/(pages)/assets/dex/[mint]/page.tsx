@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AssetHead from "@/components/AssetHead";
 import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import AssetStats from "@/components/AssetStats";
-import Sparkline from "@/components/Sparkline";
+import Still from "@/components/Still";
 import TokenMintActions from "@/components/TokenMintActions";
 import { SITE_URL } from "@/data/profile";
 import { fetchDexUsdCloses } from "@/lib/charts";
@@ -55,7 +56,10 @@ const DexTokenPage = async ({ params }: PageProps) => {
   if (!out.success) {
     return (
       <main>
-        <PageHead title="Token">
+        <PageHead
+          title="Token"
+          art={<Still name="lost" alt="" width={1200} height={1044} priority />}
+        >
           <p className="lede mt-6 max-w-[42ch]">
             Couldn’t load this mint from Syra. It may be new, or the desk is
             briefly down.
@@ -78,36 +82,23 @@ const DexTokenPage = async ({ params }: PageProps) => {
 
   return (
     <main>
-      <PageHead
-        title={<span className="break-words">{ticker}</span>}
-        art={
-          closes.length >= 2 ? (
-            <div className="w-[min(86vw,36rem)]">
-              <Sparkline
-                values={closes}
-                label={`${ticker} USD closes, last 7 days`}
-              />
-            </div>
-          ) : null
+      <AssetHead
+        ticker={ticker}
+        name={
+          token.name && token.name !== "?" && token.name !== ticker
+            ? token.name
+            : null
         }
-      >
-        {token.name && token.name !== "?" && token.name !== ticker ? (
-          <p className="lede mt-5">{token.name}</p>
-        ) : null}
-        <p className="display title-lg mt-6">
-          {formatUsd(token.priceUsd)}
-          {token.priceChange24hPct != null ? (
-            <span className="ml-4 font-sans text-2xl font-bold tracking-normal">
-              {formatPct(token.priceChange24hPct)}
-            </span>
-          ) : null}
-        </p>
-        <p className="mt-4">
-          {closes.length >= 2
+        price={token.priceUsd}
+        change={token.priceChange24hPct}
+        closes={closes}
+        label={`${ticker} USD closes, last 7 days`}
+        note={
+          closes.length >= 2
             ? "7-day close"
-            : "Chart candles aren’t available for this mint right now."}
-        </p>
-      </PageHead>
+            : "Chart candles aren’t available for this mint right now."
+        }
+      />
 
       <div className="shell">
         <AssetStats

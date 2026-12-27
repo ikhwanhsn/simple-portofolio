@@ -1,11 +1,16 @@
 import Link from "next/link";
 import type { BlogPost } from "@/data/blog";
-import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
-import PostLeaf from "@/components/art/PostLeaf";
+import Row from "@/components/Row";
+import Fins, { finHeights } from "@/components/Fins";
+import ReadingRail from "@/components/ReadingRail";
 import { getAllPosts } from "@/data/blog";
 import { profile } from "@/data/profile";
-import { readingMinutes } from "@/lib/reading";
+import {
+  paragraphLengths,
+  readingMinutes,
+  sentenceLengths,
+} from "@/lib/reading";
 
 const linkify = (text: string) => {
   const parts = text.split(/(Syra AI|Agentrail|S3Labs)/g);
@@ -17,7 +22,7 @@ const linkify = (text: string) => {
           href={profile.products.syra.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="slit"
+          className="link"
         >
           Syra AI
         </a>
@@ -30,7 +35,7 @@ const linkify = (text: string) => {
           href={profile.products.agentrail.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="slit"
+          className="link"
         >
           Agentrail
         </a>
@@ -43,7 +48,7 @@ const linkify = (text: string) => {
           href={profile.products.s3labs.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="slit"
+          className="link"
         >
           S3Labs
         </a>
@@ -59,71 +64,65 @@ const BlogArticle = ({ post }: { post: BlogPost }) => {
   const previous = index >= 0 ? posts[index + 1] : undefined;
   const next = index > 0 ? posts[index - 1] : undefined;
 
+  let paragraphCount = 0;
+
   return (
     <main>
-      <PageHead
-        title={<span className="block text-[0.72em]">{post.title}</span>}
-        art={
-          <div className="swing w-32 origin-bottom [--reach:5deg] md:w-56">
-            <PostLeaf post={post} className="-mb-6" />
-          </div>
-        }
-      >
-        <p className="mt-6">
-          <Link href="/blog" className="slit font-bold">
+      <div className="shell pt-32 md:pt-44">
+        <p className="text-soft">
+          <Link href="/blog" className="link text-text">
             Blog
           </Link>
           , {post.label ?? "Note"}, {post.displayDate}, {readingMinutes(post)}{" "}
           min read
         </p>
-      </PageHead>
+        <h1 className="display title-xl mt-6 max-w-[16ch]">{post.title}</h1>
+        <Fins
+          values={sentenceLengths(post)}
+          className="mt-[clamp(3rem,7vw,7rem)] h-[clamp(7rem,20vw,19rem)]"
+        />
+      </div>
 
       <div className="shell">
-        <div className="mx-auto max-w-[41rem] pt-14 md:pt-20">
-          <p className="lede font-bold">{post.summary}</p>
-          <article className="mt-10 text-[1.3125rem] leading-[1.58]">
-            {post.sections.map((section, sectionIndex) => (
-              <section key={sectionIndex} className="prose-cut">
-                {section.heading ? (
-                  <h2 className="display title-md mb-4 mt-14">
-                    {section.heading}
-                  </h2>
-                ) : null}
-                {section.paragraphs.map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex}>{linkify(paragraph)}</p>
-                ))}
-              </section>
-            ))}
-          </article>
+        <div className="grid gap-8 border-t border-line pt-12 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+          <div>
+            <ReadingRail widths={finHeights(paragraphLengths(post))} />
+          </div>
+          <div className="max-w-[43rem]">
+            <p className="title-md font-medium">{post.summary}</p>
+            <article className="mt-10 text-[1.1875rem] leading-[1.62]">
+              {post.sections.map((section, sectionIndex) => (
+                <section key={sectionIndex} className="space-y-[1.1em]">
+                  {section.heading ? (
+                    <h2 className="display title-md !mb-5 !mt-14 !leading-[1.1]">
+                      {section.heading}
+                    </h2>
+                  ) : null}
+                  {section.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex} data-paragraph={paragraphCount++}>
+                      {linkify(paragraph)}
+                    </p>
+                  ))}
+                </section>
+              ))}
+            </article>
+          </div>
         </div>
 
-        <nav
-          className="mt-24 grid gap-x-16 gap-y-10 md:grid-cols-2"
-          aria-label="More notes"
-          data-sway
-        >
-          {[
-            { label: "Previous", item: previous },
-            { label: "Next", item: next },
-          ].map(({ label, item }) =>
-            item ? (
-              <Link
-                key={label}
-                href={`/blog/${item.slug}`}
-                className="grid grid-cols-[4.5rem_1fr] items-end gap-6"
-              >
-                <span className="swing block origin-bottom [--reach:7deg]">
-                  <PostLeaf post={item} />
-                </span>
-                <span className="block pb-4">
-                  <span className="block text-greyText">{label}</span>
-                  <span className="display title-md mt-1 block">
-                    <span className="slit slit-quiet">{item.title}</span>
-                  </span>
-                </span>
-              </Link>
-            ) : null,
-          )}
+        <nav className="split" aria-label="More notes">
+          <h2>More notes</h2>
+          <ul className="rows">
+            {previous ? (
+              <Row
+                name={previous.title}
+                note="Previous"
+                href={`/blog/${previous.slug}`}
+              />
+            ) : null}
+            {next ? (
+              <Row name={next.title} note="Next" href={`/blog/${next.slug}`} />
+            ) : null}
+          </ul>
         </nav>
         <PageLinks links={[{ href: "/blog", label: "All notes" }]} />
       </div>

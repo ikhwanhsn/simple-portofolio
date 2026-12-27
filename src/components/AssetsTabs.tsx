@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Fins from "@/components/Fins";
 import {
   fetchInvestSummaries,
   formatPct,
@@ -31,7 +32,7 @@ function dexLabel(token: DeskToken & { pair?: string }) {
   return `${token.mint.slice(0, 4)}…${token.mint.slice(-4)}`;
 }
 
-const AssetsTabs = () => {
+const AssetsTabs = ({ charts }: { charts: Record<string, number[]> }) => {
   const baseId = useId();
   const router = useRouter();
   const pathname = usePathname();
@@ -118,7 +119,7 @@ const AssetsTabs = () => {
   };
 
   return (
-    <section className="mt-16 md:mt-24">
+    <section className="mt-14 md:mt-20">
       <div className="flex gap-8" role="tablist" aria-label="Asset sections">
         {tabs.map((tab) => {
           const selected = active === tab.id;
@@ -131,14 +132,9 @@ const AssetsTabs = () => {
               aria-selected={selected}
               aria-controls={`${baseId}-panel`}
               onClick={() => setTab(tab.id)}
-              className={`display title-lg ${selected ? "" : "text-greyText"}`}
+              className={`title-md hover-hot font-medium ${selected ? "" : "text-soft"}`}
             >
-              <span
-                className="slit slit-quiet"
-                style={selected ? { backgroundSize: "100% 4px" } : undefined}
-              >
-                {tab.label}
-              </span>
+              {tab.label}
             </button>
           );
         })}
@@ -148,53 +144,64 @@ const AssetsTabs = () => {
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-${active}`}
-        className="mt-8 min-h-[17rem]"
+        className="mt-6 min-h-[34rem]"
       >
         {active === "invest" ? (
           investRows == null && investError ? (
-            <p className="text-greyText">
+            <p className="text-soft">
               {investError}{" "}
               <button
                 type="button"
                 onClick={() => void loadInvest()}
-                className="slit font-bold text-text"
+                className="link font-medium text-text"
               >
                 Retry
               </button>
             </p>
           ) : investRows == null ? (
-            <p className="text-greyText">Loading prices…</p>
+            <p className="text-soft">Loading prices…</p>
           ) : (
             <>
               {investError ? (
-                <p className="mb-4 text-greyText">
+                <p className="mb-4 text-soft">
                   {investError}{" "}
                   <button
                     type="button"
                     onClick={() => void loadInvest()}
-                    className="slit font-bold text-text"
+                    className="link font-medium text-text"
                   >
                     Retry
                   </button>
                 </p>
               ) : null}
-              <ul>
+              <ul className="rows">
                 {investRows.map((row) => (
                   <li key={row.id}>
                     <Link
                       href={`/assets/invest/${row.id}`}
-                      className="flex items-baseline justify-between gap-4 py-3"
+                      className="grid grid-cols-2 items-end gap-x-8 gap-y-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]"
                     >
                       <span>
-                        <span className="display title-md slit slit-quiet">
+                        <span className="display title-lg hover-hot block">
                           {row.ticker}
                         </span>
-                        <span className="ml-3 text-greyText">{row.name}</span>
+                        <span className="mt-2 block text-soft">{row.name}</span>
                       </span>
-                      <span className="shrink-0 text-right text-[1.3125rem] font-bold tabular-nums">
-                        {formatUsd(row.priceUsd)}
+                      {charts[row.id]?.length >= 2 ? (
+                        <Fins
+                          values={charts[row.id]}
+                          last
+                          className="order-3 col-span-2 h-24 md:order-none md:col-span-1 md:h-32"
+                        />
+                      ) : (
+                        <span className="hidden md:block" />
+                      )}
+                      <span className="text-right tabular-nums">
+                        <span className="title-md block font-medium">
+                          {formatUsd(row.priceUsd)}
+                        </span>
                         {row.priceChange24hPct != null ? (
-                          <span className="ml-3 font-normal text-greyText">
+                          <span className="mt-2 block text-soft">
                             {formatPct(row.priceChange24hPct)}
                           </span>
                         ) : null}
@@ -206,7 +213,7 @@ const AssetsTabs = () => {
             </>
           )
         ) : dexError ? (
-          <p className="text-greyText">
+          <p className="text-soft">
             {dexError}{" "}
             <button
               type="button"
@@ -214,34 +221,32 @@ const AssetsTabs = () => {
                 setDexError(null);
                 void loadDex();
               }}
-              className="slit font-bold text-text"
+              className="link font-medium text-text"
             >
               Retry
             </button>
           </p>
         ) : dexLoading || dexTokens == null ? (
-          <p className="text-greyText">Loading tokens…</p>
+          <p className="text-soft">Loading tokens…</p>
         ) : dexTokens.length === 0 ? (
-          <p className="text-greyText">
-            No open Meteora DLMM positions right now.
-          </p>
+          <p className="text-soft">No open Meteora DLMM positions right now.</p>
         ) : (
-          <ul>
+          <ul className="rows">
             {dexTokens.map((token, index) => (
               <li key={`${token.mint}-${index}`}>
                 <Link
                   href={`/assets/dex/${token.mint}`}
-                  className="flex items-baseline justify-between gap-4 py-3"
+                  className="flex items-baseline justify-between gap-4 py-[1.05rem]"
                 >
                   <span>
-                    <span className="display title-md slit slit-quiet">
+                    <span className="title-md hover-hot font-medium">
                       {dexLabel(token)}
                     </span>
                   </span>
-                  <span className="shrink-0 text-right text-[1.3125rem] font-bold tabular-nums">
+                  <span className="shrink-0 text-right title-md font-medium tabular-nums">
                     {formatUsd(token.priceUsd)}
                     {token.priceChange24hPct != null ? (
-                      <span className="ml-3 font-normal text-greyText">
+                      <span className="ml-3 font-normal text-soft">
                         {formatPct(token.priceChange24hPct)}
                       </span>
                     ) : null}

@@ -101,7 +101,7 @@ export const profile = {
     {
       title: "Colosseum Agent Hackathon (Syra)",
       year: "2026",
-      url: "https://colosseum.com/agent-hackathon/projects/ai-solana-trading-assistant",
+      url: null,
     },
     {
       title: "Winner Espresso Hackathon",
@@ -237,7 +237,7 @@ export function buildLlmsFullTxt() {
     .join("\n");
 
   const misc = profile.misc
-    .map((m) => `- ${m.title} (${m.year}): ${m.url}`)
+    .map((m) => `- ${m.title} (${m.year})${m.url ? `: ${m.url}` : ""}`)
     .join("\n");
 
   const blog = getBlogSummaries()

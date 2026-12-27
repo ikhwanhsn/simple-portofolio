@@ -23,7 +23,7 @@ const Contact = ({ className = "" }: { className?: string }) => (
             rel={external ? "noopener noreferrer" : undefined}
             className="inline-block py-1.5"
           >
-            <span className="slit">{label}</span>
+            <span className="link">{label}</span>
           </a>
         </li>
       );

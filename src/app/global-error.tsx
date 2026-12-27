@@ -1,6 +1,7 @@
 "use client";
 
 import "./globals.css";
+import { sans } from "@/app/fonts";
 
 export default function GlobalError({
   reset,
@@ -9,8 +10,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-ink font-sans text-cloth antialiased">
+    <html lang="en" className={sans.variable}>
+      <body className="min-h-screen bg-background font-sans text-text antialiased">
         <main className="shell pt-32">
           <h1 className="display title-xl">
             Something went wrong at the root.
@@ -19,7 +20,7 @@ export default function GlobalError({
             A critical render failed before the app shell loaded. Retry, or
             reload the page.
           </p>
-          <button type="button" onClick={reset} className="slit mt-8 font-bold">
+          <button type="button" onClick={reset} className="button mt-8">
             Try again
           </button>
         </main>

@@ -75,16 +75,16 @@ const makeLine = (text: string, tone?: Line["tone"]): Line => ({
 const toneClass = (tone?: Line["tone"]) => {
   switch (tone) {
     case "ok":
-      return "text-highlight";
+      return "text-hot";
     case "warn":
       return "text-amber-400";
     case "accent":
-      return "text-[#f3ebd9]";
+      return "text-text";
     case "input":
-      return "text-[#f3ebd9]";
+      return "text-text";
     case "muted":
     default:
-      return "text-[#b9a9a2]";
+      return "text-soft";
   }
 };
 
@@ -300,7 +300,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
 
       <div
         ref={panelRef}
-        className="relative z-[81] w-full max-w-lg overflow-hidden border border-outline bg-[#140b0e] text-[#f3ebd9] shadow-2xl animate-dev-rise max-h-[100dvh] sm:max-h-[min(72vh,640px)] flex flex-col"
+        className="relative z-[81] w-full max-w-lg overflow-hidden border border-line bg-black text-text shadow-2xl animate-dev-rise max-h-[100dvh] sm:max-h-[min(72vh,640px)] flex flex-col"
       >
         <header className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-white/[0.03]">
           <BrandMark className="size-6" title="" />
@@ -313,7 +313,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
           <button
             type="button"
             onClick={onClose}
-            className="ml-auto font-mono text-[11px] text-white/70 hover:text-white/90 px-2 py-1 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+            className="ml-auto font-mono text-[11px] text-white/70 hover:text-white/90 px-2 py-1 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot"
           >
             esc
           </button>
@@ -338,7 +338,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
                 onSubmit={onSubmit}
                 className="mt-1 flex items-center gap-2"
               >
-                <span className="text-highlight shrink-0" aria-hidden>
+                <span className="text-hot shrink-0" aria-hidden>
                   $
                 </span>
                 <input
@@ -349,17 +349,12 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
                   autoComplete="off"
                   autoCapitalize="off"
                   aria-label="Dev mode command"
-                  className="flex-1 bg-transparent outline-none text-[#f3ebd9] caret-highlight placeholder:text-white/50"
+                  className="flex-1 bg-transparent outline-none text-text caret-hot placeholder:text-white/50"
                   placeholder="type a command…"
                 />
               </form>
             )}
           </div>
-
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.08)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] bg-[length:100%_3px,3px_100%] opacity-40"
-            aria-hidden
-          />
 
           {matrix && <MatrixRain onDone={() => setMatrix(false)} />}
         </div>
@@ -403,9 +398,9 @@ const MatrixRain = ({ onDone }: { onDone: () => void }) => {
 
     const draw = () => {
       if (!running) return;
-      ctx.fillStyle = "rgba(20,11,14,0.18)";
+      ctx.fillStyle = "rgba(0,0,0,0.18)";
       ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
-      ctx.fillStyle = "rgb(192,242,127)";
+      ctx.fillStyle = "rgb(255,74,18)";
       ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
 
       for (let i = 0; i < drops.length; i += 1) {
