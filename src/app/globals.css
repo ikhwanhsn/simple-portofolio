@@ -309,13 +309,20 @@
   height: auto;
 }
 
+.foot-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgb(0 0 0 / 0.85) 74%);
+}
+
 @media (max-width: 760px) {
   .foot-ring {
     width: 125vw;
     right: -52vw;
     bottom: auto;
     top: 2rem;
-    opacity: 0.6;
+    opacity: 0.5;
   }
 }
 
