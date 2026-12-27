@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import AssetsTabs from "@/components/AssetsTabs";
-import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
-import { Emblem } from "@/components/art/Puppet";
 import { SITE_URL, profile } from "@/data/profile";
+import { fetchInvestUsdCloses } from "@/lib/charts";
+import { fetchInvestOhlc, INVEST_ASSETS } from "@/lib/syra";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Assets",
@@ -17,37 +19,41 @@ export const metadata: Metadata = {
   },
 };
 
-const AssetsPage = () => (
-  <main>
-    <PageHead
-      title="Invest / DEX"
-      art={
-        <div className="swing h-64 origin-bottom [--reach:3deg] md:h-[24rem]">
-          <Emblem name="nation" className="-mb-4 h-full" />
-        </div>
-      }
-    >
-      <p className="lede mt-6 max-w-[34ch]">
-        Invest coins via Syra. DEX is open Meteora DLMM positions.
-      </p>
-    </PageHead>
+const AssetsPage = async () => {
+  const charts = Object.fromEntries(
+    await Promise.all(
+      INVEST_ASSETS.map(async ({ id }) => {
+        const ohlc = await fetchInvestOhlc(id, "30");
+        const closes = await fetchInvestUsdCloses(
+          id,
+          ohlc.success ? ohlc.data.ohlc : [],
+        );
+        return [id, closes] as const;
+      }),
+    ),
+  );
 
-    <div className="shell">
+  return (
+    <main className="shell pt-32 md:pt-40">
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <h1 className="display title-xl">Invest / DEX</h1>
+        <p className="lede max-w-[34ch] text-soft">
+          Invest coins via Syra. DEX is open Meteora DLMM positions.
+        </p>
+      </div>
       <Suspense
-        fallback={
-          <p className="mt-16 min-h-[24rem] text-greyText md:mt-24">Loading…</p>
-        }
+        fallback={<p className="mt-16 min-h-[40rem] text-soft">Loading…</p>}
       >
-        <AssetsTabs />
+        <AssetsTabs charts={charts} />
       </Suspense>
       <PageLinks
         links={[
-          { href: "/", label: "Work" },
+          { href: "/agents", label: "Agents" },
           { href: "/now", label: "Now" },
         ]}
       />
-    </div>
-  </main>
-);
+    </main>
+  );
+};
 
 export default AssetsPage;

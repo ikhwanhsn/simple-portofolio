@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageHead from "@/components/PageHead";
+import AssetHead from "@/components/AssetHead";
 import PageLinks from "@/components/PageLinks";
 import AssetStats from "@/components/AssetStats";
-import Sparkline from "@/components/Sparkline";
 import { SITE_URL } from "@/data/profile";
 import {
   fetchInvestCoin,
@@ -60,38 +59,23 @@ const InvestAssetPage = async ({ params }: PageProps) => {
 
   return (
     <main>
-      <PageHead
-        title={asset.ticker}
-        art={
-          closes.length >= 2 ? (
-            <div className="w-[min(86vw,36rem)]">
-              <Sparkline
-                values={closes}
-                label={`${asset.ticker} closing prices, last 30 days`}
-              />
-            </div>
-          ) : null
-        }
-      >
-        <p className="lede mt-5">{asset.name}</p>
-        <p className="display title-lg mt-6">
-          {formatUsd(price)}
-          {data?.priceChange24hPct != null ? (
-            <span className="ml-4 font-sans text-2xl font-bold tracking-normal">
-              {formatPct(data.priceChange24hPct)}
-            </span>
-          ) : null}
-        </p>
-        <p className="mt-4">
-          {closes.length >= 2
+      <AssetHead
+        ticker={asset.ticker}
+        name={asset.name}
+        price={price}
+        change={data?.priceChange24hPct}
+        closes={closes}
+        label={`${asset.ticker} closing prices, last 30 days`}
+        note={
+          closes.length >= 2
             ? "30-day close"
-            : "Chart candles aren’t available for this coin right now."}
-        </p>
-      </PageHead>
+            : "Chart candles aren’t available for this coin right now."
+        }
+      />
 
       <div className="shell">
         {!coin.success ? (
-          <p className="mt-16 text-greyText">
+          <p className="mt-16 text-soft">
             Couldn’t load coin stats from Syra.
           </p>
         ) : (

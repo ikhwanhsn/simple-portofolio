@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
-import PostLeaf from "@/components/art/PostLeaf";
+import Fins from "@/components/Fins";
+import Still from "@/components/Still";
 import { getAllPosts } from "@/data/blog";
 import { SITE_URL } from "@/data/profile";
-import { readingMinutes } from "@/lib/reading";
+import { sentenceLengths, readingMinutes } from "@/lib/reading";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -20,85 +21,54 @@ export const metadata: Metadata = {
   },
 };
 
-const BlogPage = () => {
-  const [featured, ...rest] = getAllPosts();
+const BlogPage = () => (
+  <main>
+    <PageHead
+      title="Notes from the build"
+      fit="macro"
+      art={<Still name="blog" alt="" width={1500} height={1000} priority />}
+    >
+      <p className="lede mt-6 max-w-[40ch]">
+        Agents, machine money, Solana, and running a company without a
+        traditional org chart.
+      </p>
+    </PageHead>
 
-  return (
-    <main>
-      <PageHead
-        title="Notes from the build"
-        art={
-          featured ? (
-            <div className="swing w-40 origin-bottom [--reach:5deg] md:w-60">
-              <PostLeaf post={featured} className="-mb-6" />
-            </div>
-          ) : null
-        }
-      >
-        <p className="lede mt-6 max-w-[34ch]">
-          Agents, machine money, Solana, and running a company without a
-          traditional org chart.
-        </p>
-      </PageHead>
-
-      <div className="shell">
-        {featured ? (
-          <Link
-            href={`/blog/${featured.slug}`}
-            className="mt-16 block max-w-4xl md:mt-24"
-          >
-            <p className="text-greyText">
-              <span className="font-bold text-emberText">
-                {featured.label ?? "Latest"}
+    <div className="shell">
+      <ul className="rows mt-16 md:mt-24">
+        {getAllPosts().map((post) => (
+          <li key={post.slug}>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="grid items-end gap-x-[clamp(2rem,5vw,6rem)] gap-y-7 py-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:py-12"
+            >
+              <span className="block">
+                <h2 className="display title-lg !leading-none">
+                  <span className="hover-hot">{post.title}</span>
+                </h2>
+                <span className="mt-5 block max-w-[56ch]">{post.summary}</span>
+                <span className="mt-3 block text-soft">
+                  {post.label ? `${post.label}, ` : null}
+                  {post.displayDate}, {readingMinutes(post)} min
+                </span>
               </span>
-              , {featured.displayDate}, {readingMinutes(featured)} min
-            </p>
-            <h2 className="display title-lg mt-3">
-              <span className="slit slit-quiet">{featured.title}</span>
-            </h2>
-            <p className="lede mt-5 max-w-[52ch]">{featured.summary}</p>
-          </Link>
-        ) : null}
+              <Fins values={sentenceLengths(post)} className="h-20 md:h-32" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="border-t border-line pt-5 text-soft">
+        One blade per sentence. The taller the blade, the longer the sentence.
+      </p>
 
-        <ul className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2" data-sway>
-          {rest.map((post) => (
-            <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="grid grid-cols-[4.5rem_1fr] items-start gap-6 sm:grid-cols-[6rem_1fr]"
-              >
-                <span className="swing block origin-bottom [--reach:7deg]">
-                  <PostLeaf post={post} />
-                </span>
-                <span className="block">
-                  <h2 className="display title-md">
-                    <span className="slit slit-quiet">{post.title}</span>
-                  </h2>
-                  <span className="mt-3 block">{post.summary}</span>
-                  <span className="mt-2 block text-greyText">
-                    {post.label ? `${post.label}, ` : null}
-                    {post.displayDate}, {readingMinutes(post)} min
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-14 max-w-[52ch] text-greyText">
-          Each note cuts its own leaf: one node per section, one cut per
-          paragraph.
-        </p>
-
-        <PageLinks
-          links={[
-            { href: "/", label: "Work" },
-            { href: "/about", label: "About" },
-          ]}
-        />
-      </div>
-    </main>
-  );
-};
+      <PageLinks
+        links={[
+          { href: "/about", label: "About" },
+          { href: "/now", label: "Now" },
+        ]}
+      />
+    </div>
+  </main>
+);
 
 export default BlogPage;

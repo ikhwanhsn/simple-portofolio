@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import FooterStatus from "@/components/FooterStatus";
-import Kayon from "@/components/art/Kayon";
+import Still from "@/components/Still";
 import { profile } from "@/data/profile";
 
 const collabMailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(
@@ -9,45 +9,28 @@ const collabMailto = `mailto:${profile.contact.email}?subject=${encodeURICompone
 )}&body=${encodeURIComponent("Hi Ikhwan,\n\nI'd like to collaborate on...")}`;
 
 const Footer = () => (
-  <footer className="mt-28 bg-ink text-cloth dark:bg-[#0f080b]">
-    <div className="shell relative grid gap-12 pb-10 pt-20 md:grid-cols-[1fr_minmax(0,20rem)]">
-      <div className="flex flex-col items-start">
-        <h2 className="display title-lg max-w-[13ch]">
-          Open to contribute and build together.
-        </h2>
-        <p className="lede mt-5">I can help with agents.</p>
-        <a
-          href={collabMailto}
-          className="tag mt-8"
-          style={
-            {
-              "--tag-fill": "rgb(var(--highlight))",
-              "--tag-text": "rgb(var(--ink))",
-            } as React.CSSProperties
-          }
-        >
-          Let&apos;s build together
+  <footer className="relative isolate overflow-clip pt-[clamp(7rem,15vw,15rem)]">
+    <Still
+      name="steel"
+      alt=""
+      width={1100}
+      height={957}
+      className="foot-ring"
+    />
+    <div className="shell pb-8">
+      <p className="lede text-soft">
+        Open to contribute and build together. I can help with agents.
+      </p>
+      <h2 className="display mt-5 text-[clamp(2.75rem,8.2vw,10rem)] !leading-[0.92]">
+        <a href={collabMailto} className="hover-hot">
+          Build something with me.
         </a>
-        <Contact className="mt-8" />
-      </div>
-
-      <div
-        className="mx-auto w-44 self-end [--cut:rgb(23_17_15)] [--leather:rgb(228_73_43)] md:-mt-36 md:w-full"
-        data-sway
-      >
-        <div className="swing origin-bottom [--reach:3deg]">
-          <Kayon />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-cloth/25 pt-6 text-[1.0625rem] md:col-span-2">
+      </h2>
+      <Contact className="mt-[clamp(3rem,6vw,6rem)] font-medium" />
+      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-line pt-5 text-soft">
         <p>© 2026 Ikhwanul Husna. Built by one human + agents.</p>
-        <p className="max-w-[46ch] text-cloth/80">
-          A kayon opens and closes every wayang show. This one has{" "}
-          {profile.workforce.agents} cuts, one for each agent.
-        </p>
         <FooterStatus>
-          <Link href="/now" className="slit">
+          <Link href="/now" className="link">
             Now
           </Link>
         </FooterStatus>

@@ -1,22 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-import { Alegreya_Sans, Grenze } from "next/font/google";
+import { sans } from "@/app/fonts";
+import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import Sway from "@/components/Sway";
 import { SITE_URL, profile } from "@/data/profile";
 
-const display = Grenze({
-  subsets: ["latin"],
-  weight: "900",
-  variable: "--font-display",
-});
-const sans = Alegreya_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-sans",
-});
+export const viewport: Viewport = { themeColor: "#000000" };
 
 const title = "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
 const description =
@@ -107,8 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable}`}
-      suppressHydrationWarning
+      className={sans.variable}
     >
       <head>
         <link rel="author" type="text/plain" href="/humans.txt" />
@@ -125,11 +115,6 @@ export default function RootLayout({
           href="/profile.json"
         />
         <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var r=t==="light"||t==="dark"?t:(d?"dark":"light");var e=document.documentElement;e.classList.toggle("dark",r==="dark");e.style.colorScheme=r;}catch(e){}})();`,
-          }}
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
@@ -137,16 +122,16 @@ export default function RootLayout({
       <body className="relative flex min-h-screen flex-col bg-background font-sans text-text antialiased">
         <a
           href="#content"
-          className="absolute left-4 top-0 z-50 -translate-y-[200%] bg-ink px-4 py-3 font-bold text-cloth focus:translate-y-4"
+          className="absolute left-4 top-0 z-50 -translate-y-[200%] bg-text px-4 py-3 font-semibold text-background focus:translate-y-4"
         >
           Skip to content
         </a>
+        <FinSteel />
         <Navbar />
         <div id="content" tabIndex={-1} className="grow outline-none">
           {children}
         </div>
         <Footer />
-        <Sway />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>

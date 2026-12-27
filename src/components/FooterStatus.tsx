@@ -112,7 +112,7 @@ const FooterStatus = ({ children }: { children: React.ReactNode }) => {
         type="button"
         ref={opener}
         onClick={() => setDevOpen(true)}
-        className="slit"
+        className="link"
         aria-haspopup="dialog"
         aria-expanded={devOpen}
       >

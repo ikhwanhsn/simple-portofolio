@@ -1,26 +1,23 @@
 import type { ReactNode } from "react";
 
-/** Title block for inner pages: big cut letters, art planted on the right. */
+/** Title block for inner pages: the title low and left, the art behind it. */
 const PageHead = ({
   title,
   children,
   art,
+  fit = "ring",
 }: {
   title: ReactNode;
   children?: ReactNode;
   art?: ReactNode;
+  fit?: "ring" | "macro";
 }) => (
-  <div className="lit overflow-clip" data-sway>
-    <div className="shell grid items-end gap-x-12 gap-y-10 pt-40 sm:pt-44 md:min-h-[32rem] md:grid-cols-[minmax(0,1fr)_auto]">
-      <div className="pb-4 md:pb-20">
-        <h1 className="display title-xl">{title}</h1>
-        {children}
-      </div>
-      {art ? (
-        <div className="justify-self-center md:self-end">{art}</div>
-      ) : null}
+  <div className="head" data-art={art ? "" : undefined}>
+    {art ? <div className={`head-art art-${fit}`}>{art}</div> : null}
+    <div className="head-body shell pb-6">
+      <h1 className="display title-xl max-w-[15ch]">{title}</h1>
+      {children}
     </div>
-    <div className="gedebog relative z-[1]" />
   </div>
 );
 
