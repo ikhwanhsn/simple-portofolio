@@ -72,9 +72,18 @@ const Workforce = ({
   const canvas = useRef<HTMLCanvasElement>(null);
   const blades = useRef<Blades | null>(null);
   const loading = useRef(false);
+  const last = useRef<{ x: number; y: number } | null>(null);
   const [armed, setArmed] = useState(false);
   const [org, setOrg] = useState<string | null>(null);
   const [blade, setBlade] = useState<number | null>(null);
+
+  const pick = ({ x, y }: { x: number; y: number }) => {
+    last.current = { x, y };
+    const ids = blades.current?.ids;
+    if (!ids) return;
+    const i = (Math.floor(y * HEIGHT) * WIDTH + Math.floor(x * WIDTH)) * 4;
+    setBlade(ids[i + 1] > 128 ? ids[i] : null);
+  };
 
   const arm = () => {
     setArmed(true);
@@ -83,6 +92,7 @@ const Workforce = ({
     loadBlades()
       .then((loaded) => {
         blades.current = loaded;
+        if (last.current) pick(last.current);
       })
       .catch(() => {
         loading.current = false;
@@ -108,13 +118,11 @@ const Workforce = ({
 
   const find = (event: PointerEvent<HTMLElement>) => {
     arm();
-    const loaded = blades.current;
-    if (!loaded) return;
     const box = event.currentTarget.getBoundingClientRect();
-    const x = Math.floor(((event.clientX - box.left) / box.width) * WIDTH);
-    const y = Math.floor(((event.clientY - box.top) / box.height) * HEIGHT);
-    const i = (y * WIDTH + x) * 4;
-    setBlade(loaded.ids[i + 1] > 128 ? loaded.ids[i] : null);
+    pick({
+      x: (event.clientX - box.left) / box.width,
+      y: (event.clientY - box.top) / box.height,
+    });
   };
 
   const agent = blade == null ? null : agents[blade];
@@ -159,7 +167,9 @@ const Workforce = ({
           onPointerEnter={arm}
           onPointerDown={find}
           onPointerMove={find}
-          onPointerLeave={() => setBlade(null)}
+          onPointerLeave={(event) => {
+            if (event.pointerType !== "touch") setBlade(null);
+          }}
         >
           <Still
             name="steel"
@@ -209,7 +219,7 @@ const Workforce = ({
           ) : group ? (
             `${group.count} of ${agents.length} agents work on ${group.product}`
           ) : (
-            "Point at a blade to see which agent it is."
+            "Point at or tap a blade to see which agent it is."
           )}
         </p>
       </div>
