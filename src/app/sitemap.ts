@@ -3,7 +3,7 @@ import { SITE_URL } from "@/data/profile";
 import { getAllPosts } from "@/data/blog";
 import { now } from "@/data/now";
 
-const SITE_UPDATED = new Date("2026-08-09");
+const SITE_UPDATED = new Date("2026-12-28");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

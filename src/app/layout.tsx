@@ -9,9 +9,8 @@ import { SITE_URL, profile } from "@/data/profile";
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
-const title = "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
-const description =
-  "Building AI products end to end, from idea to launch. Founder of Syra AI and Agentrail. CTO of S3Labs. Scale with agents, not headcount.";
+const title = `${profile.name} | ${profile.tagline}`;
+const description = `${profile.name} is a founder and influencer in web3 and AI. ${profile.positions}`;
 const ogImageAlt = `${profile.name} · ${profile.tagline}`;
 const ogImage = {
   url: "/og.png",
@@ -34,6 +33,9 @@ export const metadata: Metadata = {
     "Ikhwanul Husna",
     "Syra AI",
     "S3Labs",
+    "Capy AI Ambassador",
+    "web3 influencer",
+    "AI influencer",
     "AI agents",
     "Solana",
     "x402",
@@ -74,8 +76,13 @@ const jsonLd = {
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}/og.png`,
-  jobTitle: ["Founder of Syra AI", "Founder of Agentrail", "CTO of S3Labs"],
-  description: profile.tagline,
+  jobTitle: [
+    "Founder of Syra AI",
+    "CTO of S3Labs",
+    "Capy AI Ambassador",
+    "Founder of Agentrail",
+  ],
+  description,
   email: profile.contact.email,
   address: {
     "@type": "PostalAddress",

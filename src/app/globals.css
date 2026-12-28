@@ -124,7 +124,7 @@
     margin-top: clamp(4.5rem, 9vw, 9rem);
   }
 
-  .split > h2 {
+  .split > :is(h2, h3) {
     color: rgb(var(--soft));
     font-weight: 500;
   }
@@ -139,7 +139,7 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     }
 
-    .split:has(> .rows) > h2 {
+    .split:has(> .rows) > :is(h2, h3) {
       padding-top: 1.05rem;
     }
   }

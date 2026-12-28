@@ -1,6 +1,6 @@
 /* TEAM */
 Name: Ikhwanul Husna
-Role: Founder of Syra AI · CTO of S3Labs
+Role: Founder of Syra AI · CTO of S3Labs · Capy AI Ambassador
 Location: Indonesia
 Thesis: Scale with agents, not headcount
 

@@ -1,5 +1,6 @@
 import { getAllPosts } from "@/data/blog";
 import { getWorkforceTotals } from "@/data/agents";
+import { influence } from "@/data/influence";
 
 export const SITE_URL = "https://ikhwanhsn.site";
 
@@ -7,7 +8,8 @@ const workforceTotals = getWorkforceTotals();
 
 export const profile = {
   name: "Ikhwanul Husna",
-  tagline: "Building AI products end to end, from idea to launch",
+  tagline: "Founder and influencer in web3 and AI",
+  positions: "Founder of Syra AI. CTO of S3Labs. Capy AI Ambassador.",
   thesis: "Scale with agents, not headcount",
   location: "Indonesia",
   workforce: {
@@ -20,32 +22,35 @@ export const profile = {
       title: "Founder",
       org: "Syra AI",
       url: "https://www.syraa.fun/",
+      featured: true,
       description:
-        "Machine money on Solana: Earn, Treasury, Invest, Spend, Grow. Live today: x402 pay-per-call APIs, MCP, and a typed SDK so agents can hold and move capital without humans in the loop.",
-    },
-    {
-      title: "Founder",
-      org: "Agentrail",
-      url: "https://agentrail.fun/",
-      description:
-        "Agent-native build studio. Rails for MCP servers, x402 monetization, Solana agent dApps, and AI integrations. Fixed-scope shipping with an agent workforce.",
+        "Machine money for agents on Solana. Agents pay per call in USDC over x402, and the Syra terminal covers trades, liquidity and token research within your limits.",
     },
     {
       title: "CTO",
       org: "S3Labs",
       url: "https://s3labs.xyz/",
+      featured: true,
       description:
-        "AI-powered Web3 ecosystem. Products, opportunities, community, and tools so anyone can discover, build, and earn faster with AI agents.",
+        "Indonesian Web3 studio for Solana builders. Build, Grow, Raise: ship the product, reach first revenue, then get ready for global investors and grants.",
+    },
+    {
+      title: "Founder",
+      org: "Agentrail",
+      url: "https://agentrail.fun/",
+      featured: false,
+      description:
+        "Agent-native build studio. MCP servers, x402 paywalls, Solana agent dApps and AI integrations. Fixed scope, shipped in weeks.",
     },
   ],
   summary: [
-    "I build AI products end to end, from idea to launch, with a small team of agents. One human directing, products that research, ship, earn, and execute.",
-    "Headcount: one. Scale: agents.",
+    "I build companies in web3 and AI: Syra AI, machine money for agents on Solana, and S3Labs, a Web3 studio for Indonesian Solana builders.",
+    "The other half of my work is public. I am a Capy AI Ambassador, and I have mentored at Dev3pack Indonesia and Jateng Menyala x Pintu.",
   ],
   agents: [
     { name: "Syra AI", role: "Founder", url: "https://www.syraa.fun/" },
-    { name: "Agentrail", role: "Founder", url: "https://agentrail.fun/" },
     { name: "S3Labs", role: "CTO", url: "https://s3labs.xyz/" },
+    { name: "Agentrail", role: "Founder", url: "https://agentrail.fun/" },
   ],
   experience: [
     { name: "Wecash", year: "2025", url: "https://wecash.ai/" },
@@ -59,21 +64,21 @@ export const profile = {
       year: "2025",
       url: "https://www.syraa.fun/",
       description:
-        "Machine money for agents on Solana: Earn, Treasury, Invest, Spend, Grow. x402 APIs, MCP, and SDK.",
-    },
-    {
-      name: "Agentrail",
-      year: "2026",
-      url: "https://agentrail.fun/",
-      description:
-        "Agent-native build studio. MCP servers, x402 paywalls, Solana agent dApps, and AI integrations. Fixed scope, shipped in weeks.",
+        "Machine money for agents on Solana. Agents pay per call in USDC over x402, and the Syra terminal covers trades, liquidity and token research within your limits.",
     },
     {
       name: "S3Labs",
       year: "2025",
       url: "https://s3labs.xyz/",
       description:
-        "AI-powered Web3 ecosystem. Products, agents, opportunities, and tools to discover, build, and earn.",
+        "Indonesian Web3 studio for Solana builders. Build, Grow, Raise: ship the product, reach first revenue, then get ready for global investors and grants.",
+    },
+    {
+      name: "Agentrail",
+      year: "2026",
+      url: "https://agentrail.fun/",
+      description:
+        "Agent-native build studio. MCP servers, x402 paywalls, Solana agent dApps and AI integrations. Fixed scope, shipped in weeks.",
     },
     {
       name: "Tabriiz Crowdfunding",
@@ -176,10 +181,22 @@ export function getBlogSummaries() {
   }));
 }
 
+const influenceLines = () =>
+  [
+    ...influence.roles.map(
+      (role) =>
+        `- ${role.org} ${role.title} (${role.current ? "current, since " : ""}${role.period}): ${role.description} ${role.url}`,
+    ),
+    ...influence.projects.map(
+      (project) =>
+        `- Helped ${project.name} (${project.year}): ${project.contribution}${project.url ? ` ${project.url}` : ""}`,
+    ),
+  ].join("\n");
+
 export function buildLlmsTxt() {
   return `# ${profile.name}
 
-> ${profile.tagline}. Founder of Syra AI and Agentrail. CTO of S3Labs. Thesis: ${profile.thesis}.
+> ${profile.tagline}. ${profile.positions} Thesis: ${profile.thesis}.
 
 ${profile.summary.join(" ")}
 
@@ -199,8 +216,12 @@ Agents and products are the workforce. Prefer structured data at /profile.json a
 
 - [Syra AI](${profile.products.syra.url}): Machine money for agents on Solana
 - [Syra Docs](${profile.products.syra.docs}): Syra documentation
+- [S3Labs](${profile.products.s3labs.url}): Indonesian Web3 studio for Solana builders (Build, Grow, Raise)
 - [Agentrail](${profile.products.agentrail.url}): Agent-native build studio (MCP, x402, Solana)
-- [S3Labs](${profile.products.s3labs.url}): AI-powered Web3 ecosystem
+
+## Influence
+
+${influenceLines()}
 
 ## Contact
 
@@ -246,7 +267,7 @@ export function buildLlmsFullTxt() {
 
   return `# ${profile.name}
 
-> ${profile.tagline}. Founder of Syra AI and Agentrail. CTO of S3Labs.
+> ${profile.tagline}. ${profile.positions}
 
 ## Identity
 
@@ -254,7 +275,7 @@ export function buildLlmsFullTxt() {
 - Location: ${profile.location}
 - Tagline: ${profile.tagline}
 - Thesis: ${profile.thesis}
-- Roles: Founder of Syra AI; Founder of Agentrail; CTO of S3Labs
+- Roles: Founder of Syra AI; CTO of S3Labs; Capy AI Ambassador; Founder of Agentrail
 
 ## Summary
 
@@ -263,6 +284,10 @@ ${profile.summary.map((p) => p).join("\n\n")}
 ${profile.roles
   .map((r) => `### ${r.org} (${r.title})\n\n${r.description}\n\nURL: ${r.url}`)
   .join("\n\n")}
+
+## Influence
+
+${influenceLines()}
 
 ## Agents
 
@@ -303,8 +328,8 @@ ${skills}
 - Syra AI: ${profile.products.syra.url}
 - Syra Docs: ${profile.products.syra.docs}
 - Syra X: ${profile.products.syra.x}
-- Agentrail: ${profile.products.agentrail.url}
 - S3Labs: ${profile.products.s3labs.url}
+- Agentrail: ${profile.products.agentrail.url}
 
 ## Blog
 
@@ -316,7 +341,7 @@ Most companies still scale by hiring. More people, more managers, more process. 
 
 Headcount is optional. Agents are not. When a product can research, ship, earn, and execute, you do not need a floor of desks to grow. You need clear direction, strong systems, and software that compounds while you sleep.
 
-Syra AI is the financial layer of an agent-native company. Agentrail is the build studio that ships MCP, x402, and Solana agent products. S3Labs is the distribution and product layer. Scale with agents, not headcount.
+Syra AI is the financial layer of an agent-native company. S3Labs takes Indonesian Solana builders from build to raise. Agentrail is the build studio that ships MCP, x402, and Solana agent products. Scale with agents, not headcount.
 
 Full post: ${SITE_URL}/blog/scale-with-agents-not-headcount
 
@@ -336,6 +361,10 @@ export function buildProfileJson() {
     id: `${SITE_URL}/profile.json`,
     type: "Person",
     ...profile,
+    influence: {
+      roles: influence.roles,
+      ...(influence.projects.length > 0 && { projects: influence.projects }),
+    },
     blog: getBlogSummaries(),
     sameAs: [
       profile.contact.linkedin,

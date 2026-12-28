@@ -10,9 +10,9 @@ type Chapter = {
   url: string;
   description: string;
   since: string;
-  agents: number | null;
+  agents: number;
   shot: string;
-  ring: "syra" | "steel" | "s3labs";
+  ring: "syra" | "s3labs";
 };
 
 const Chapters = ({
@@ -41,8 +41,6 @@ const Chapters = ({
     return () => seen.disconnect();
   }, []);
 
-  const count = chapters[active].agents;
-
   return (
     <div ref={root} className={s.chapters}>
       <div className={s.stage} aria-hidden>
@@ -54,9 +52,7 @@ const Chapters = ({
           ))}
         </div>
         <p className={s.count}>
-          {count
-            ? `${count} of ${total} agents`
-            : "Shipped by an agent workforce"}
+          {chapters[active].agents} of {total} agents
         </p>
       </div>
       <div className={s.panels}>
