@@ -586,6 +586,10 @@ body:has(.backdrop) > footer {
   animation: none;
   mix-blend-mode: normal;
 }
+/* A slow phone may still be drawing the page: black, not a flash of light. */
+::view-transition-new(root) {
+  background: #000;
+}
 ::view-transition-old(root) {
   animation: recede 0.5s both;
 }
