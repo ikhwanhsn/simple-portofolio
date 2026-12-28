@@ -78,6 +78,11 @@ const jsonLd = {
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}/og.png`,
+  brand: {
+    "@type": "Brand",
+    name: profile.name,
+    logo: `${SITE_URL}/img/ih-logo.png`,
+  },
   jobTitle: [
     "Founder of Syra AI",
     "Founder & CTO of S3Labs",

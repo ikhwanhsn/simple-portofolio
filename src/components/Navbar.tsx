@@ -17,7 +17,7 @@ const Navbar = () => {
           aria-current={pathname === "/" ? "page" : undefined}
           className="hover-hot flex items-center gap-3 py-2 font-medium"
         >
-          <BrandMark className="size-8" title="" />
+          <BrandMark className="size-7" title="" />
           Ikhwanul Husna
         </Link>
         <a

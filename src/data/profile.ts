@@ -352,6 +352,7 @@ export function buildProfileJson() {
     preferredContact: telegram.id,
     sameAs: profileLinks,
     url: SITE_URL,
+    logo: `${SITE_URL}/img/ih-logo.png`,
     machineReadable: {
       llmsTxt: `${SITE_URL}/llms.txt`,
       llmsFullTxt: `${SITE_URL}/llms-full.txt`,

@@ -303,7 +303,7 @@ const DevMode = ({ open, onClose }: DevModeProps) => {
         className="relative z-[81] w-full max-w-lg overflow-hidden border border-line bg-black text-text shadow-2xl animate-dev-rise max-h-[100dvh] sm:max-h-[min(72vh,640px)] flex flex-col"
       >
         <header className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-white/[0.03]">
-          <BrandMark className="size-6" title="" />
+          <BrandMark className="size-5" title="" />
           <h2
             id={titleId}
             className="font-mono text-[11px] tracking-wide text-white/70"
