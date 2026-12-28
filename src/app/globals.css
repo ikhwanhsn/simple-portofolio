@@ -102,6 +102,20 @@
     color: rgb(var(--hot));
   }
 
+  .brand-mark {
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-mark path:first-child {
+      transition: transform 0.4s var(--out);
+    }
+
+    a:is(:hover, :focus-visible) > .brand-mark path:first-child {
+      transform: translateX(-8px);
+    }
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
