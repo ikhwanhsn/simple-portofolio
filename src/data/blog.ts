@@ -13,8 +13,6 @@ export type BlogPost = {
   label?: string;
   /** Set when a published post is corrected; `date` stays the original. */
   updated?: string;
-  /** Shown above the text when a post no longer describes the present. */
-  note?: string;
   sections: BlogSection[];
 };
 
@@ -44,7 +42,7 @@ export const posts: BlogPost[] = [
         heading: "What others published",
         paragraphs: [
           "On 24 August the [x402 Foundation featured Syra](https://x.com/x402/status/2091876046761349483). It described Syra as \u201can intelligence layer for @solana traders, not another bot throwing out random calls.\u201d The foundation is a Linux Foundation project.",
-          "On 7 September [PayAI reported](https://www.linkedin.com/posts/payai-network_shoutout-to-syraagent-a-surging-payai-activity-7502738825941549056-vNJf) 30 days of Syra activity on its network: 33.8K transactions, $1.55K in settled volume, 82 buyers and 34 resources. PayAI worked that out to about $0.05 per call.",
+          "On 7 September [PayAI reported](https://www.linkedin.com/posts/payai-network_shoutout-to-syraagent-a-surging-payai-activity-7502738825941549056-vNJf) 30 days of Syra activity on its network: 33.8K transactions, 82 buyers and 34 resources.",
           "On 25 November [Solana Hub](https://x.com/SolanaHub_/status/2125680932396867836) listed Syra under DeFAI & Trading in its map of Solana AI agent projects. On 28 December Syra was first in the [SAID Protocol directory](https://www.saidprotocol.com/agents) with a score of 97.0 out of 100. That ranking can change.",
         ],
       },
@@ -90,7 +88,7 @@ export const posts: BlogPost[] = [
       {
         heading: "What we do not promise",
         paragraphs: [
-          "We do not promise funding, grants or investor introductions. S3Labs does not have an investor network today, and its site says so.",
+          "We do not promise funding, grants or investor introductions.",
           "I would rather say that before someone applies than after.",
         ],
       },
@@ -189,7 +187,6 @@ export const posts: BlogPost[] = [
       {
         paragraphs: [
           "Syra AI is still the same bet: machine money for agents on Solana. The last stretch was not a rebrand. It was shipping Spend that agents can pay for, Earn that can open and close without lying about state, and cutting desks that were diluting the rail.",
-          "As of September 10, 2026, public metrics on api.syraa.fun show about 55k paid calls in the last seven days across roughly 117 paying wallets, with lifetime settled volume in the low five figures USD. Those numbers move daily. The point is proof of settlement, not a vanity chart.",
         ],
       },
       {
@@ -400,38 +397,6 @@ export const posts: BlogPost[] = [
         paragraphs: [
           "Chain choice is not branding. It is product constraint. If your agent needs to settle USDC, buy outcomes, or rebalance treasury often, the infrastructure has to keep up.",
           "Build where the loop can close. For me, that is Solana.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "s3labs-and-the-builder-ecosystem",
-    title: "S3Labs and the builder ecosystem",
-    date: "2026-04-08",
-    displayDate: "Apr 8, 2026",
-    updated: "2026-12-28",
-    note: "This post describes S3Labs as it was in April 2026. It has changed since. Read [S3Labs is now Build, Grow, Raise](/blog/s3labs-build-grow-raise) for what it does today.",
-    summary:
-      "How I described S3Labs in April 2026, before it became Build, Grow, Raise.",
-    sections: [
-      {
-        paragraphs: [
-          "Builders do not fail only on code. They fail on distribution, timing, and access to the right opportunities. S3Labs is my answer to that gap: an AI-powered Web3 ecosystem, not a single app.",
-          "The goal is simple. Help people discover what to build, launch faster, and find ways to earn inside the ecosystem.",
-        ],
-      },
-      {
-        heading: "What the ecosystem holds",
-        paragraphs: [
-          "AI products and agents for research and execution. Opportunity surfaces for jobs, grants, hackathons, and campaigns. Community and tools that keep momentum after the first ship.",
-          "As founder and CTO, I focus on the technical path from idea to revenue: architecture that can monetize, agent leverage that reduces headcount, and systems that survive after the launch week.",
-        ],
-      },
-      {
-        heading: "Why ecosystems beat isolated tools",
-        paragraphs: [
-          "A lone dashboard does not create a career or a company. A connected stack does. When products, agents, and opportunities share context, builders waste less time switching worlds.",
-          "S3Labs is that connective tissue for Web3 with AI at the center.",
         ],
       },
     ],

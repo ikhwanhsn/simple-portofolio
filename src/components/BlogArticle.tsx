@@ -82,11 +82,6 @@ const BlogArticle = ({ post }: { post: BlogPost }) => {
             <ReadingRail widths={finHeights(paragraphLengths(post))} />
           </div>
           <div className="max-w-[43rem]">
-            {post.note ? (
-              <p className="lede mb-10 border-y border-line py-5">
-                {linkify(post.note)}
-              </p>
-            ) : null}
             <p className="title-md font-medium">{post.summary}</p>
             <article className="mt-10 text-[1.1875rem] leading-[1.62]">
               {post.sections.map((section, sectionIndex) => (
