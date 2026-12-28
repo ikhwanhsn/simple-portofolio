@@ -19,7 +19,7 @@ export const influence: InfluenceEntry[] = [
   {
     org: "Capy AI",
     title: "Ambassador",
-    url: "https://capy.ai/ambassadors",
+    url: "https://x.com/Ikhwanhsn/status/2130251680684073317",
     period: "Dec 2026",
     description:
       "Capy runs coding agents for engineering teams. Its ambassadors build with it and help other developers do the same.",
@@ -37,10 +37,10 @@ export const influence: InfluenceEntry[] = [
   {
     org: "Dev3pack",
     title: "Mentor & Judge",
-    url: "https://x.com/dev3pack/status/2126793130586575171",
+    url: "https://x.com/Ikhwanhsn/status/2126263413924147339",
     period: "Nov 2026",
     description:
-      "Dev3pack Global Hackathon, a worldwide Solana hackathon for university students. I was its only mentor and judge in Indonesia.",
+      "Dev3pack Global Hackathon, a worldwide Solana hackathon for university students, with a build station in Semarang.",
     featured: true,
   },
   {
