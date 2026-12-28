@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Still from "@/components/Still";
 
-const routes = ["Home", "About", "Blog", "Agents", "Now", "Assets"];
+const routes = ["Home", "About", "Influence", "Blog", "Agents", "Now"];
 
 export default function NotFound() {
   return (

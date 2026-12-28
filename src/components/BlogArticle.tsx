@@ -4,59 +4,51 @@ import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Fins, { finHeights } from "@/components/Fins";
 import ReadingRail from "@/components/ReadingRail";
-import { getAllPosts } from "@/data/blog";
+import { getAllPosts, updatedLabel } from "@/data/blog";
 import { profile } from "@/data/profile";
 import {
   paragraphLengths,
   readingMinutes,
   sentenceLengths,
 } from "@/lib/reading";
+import { textParts } from "@/lib/rich-text";
 
-const linkify = (text: string) => {
-  const parts = text.split(/(Syra AI|Agentrail|S3Labs)/g);
-  return parts.map((part, index) => {
-    if (part === "Syra AI") {
-      return (
-        <a
-          key={index}
-          href={profile.products.syra.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link"
-        >
-          Syra AI
-        </a>
-      );
-    }
-    if (part === "Agentrail") {
-      return (
-        <a
-          key={index}
-          href={profile.products.agentrail.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link"
-        >
-          Agentrail
-        </a>
-      );
-    }
-    if (part === "S3Labs") {
-      return (
-        <a
-          key={index}
-          href={profile.products.s3labs.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link"
-        >
-          S3Labs
-        </a>
-      );
-    }
-    return <span key={index}>{part}</span>;
-  });
+const products: Record<string, string> = {
+  "Syra AI": profile.products.syra.url,
+  Agentrail: profile.products.agentrail.url,
+  S3Labs: profile.products.s3labs.url,
 };
+
+const linkify = (text: string) =>
+  textParts(text)
+    .flatMap(({ text, href }) =>
+      href
+        ? [{ text, href }]
+        : text
+            .split(/(Syra AI|Agentrail|S3Labs)/g)
+            .map((part) => ({ text: part, href: products[part] })),
+    )
+    .map(({ text, href }, index) => {
+      if (!href) return <span key={index}>{text}</span>;
+      if (href.startsWith("/")) {
+        return (
+          <Link key={index} href={href} className="link">
+            {text}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={index}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link"
+        >
+          {text}
+        </a>
+      );
+    });
 
 const BlogArticle = ({ post }: { post: BlogPost }) => {
   const posts = getAllPosts();
@@ -73,8 +65,9 @@ const BlogArticle = ({ post }: { post: BlogPost }) => {
           <Link href="/blog" className="link text-text">
             Blog
           </Link>
-          , {post.label ?? "Note"}, {post.displayDate}, {readingMinutes(post)}{" "}
-          min read
+          , {post.label ?? "Note"}, {post.displayDate},{" "}
+          {post.updated ? `${updatedLabel(post.updated)}, ` : null}
+          {readingMinutes(post)} min read
         </p>
         <h1 className="display title-xl mt-6 max-w-[16ch]">{post.title}</h1>
         <Fins

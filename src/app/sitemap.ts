@@ -8,13 +8,13 @@ const SITE_UPDATED = new Date("2026-12-28");
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latestPostDate = posts.reduce((latest, post) => {
-    const d = new Date(post.date);
+    const d = new Date(post.updated ?? post.date);
     return d > latest ? d : latest;
   }, new Date(0));
 
   const blogUrls = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -46,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/agents`,
-      lastModified: new Date("2026-08-15"),
+      lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 0.7,
     },
@@ -54,12 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/now`,
       lastModified: new Date(now.updated),
       changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/assets`,
-      lastModified: new Date("2026-10-05"),
-      changeFrequency: "hourly",
       priority: 0.6,
     },
     ...blogUrls,

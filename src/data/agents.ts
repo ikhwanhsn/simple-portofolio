@@ -35,14 +35,14 @@ export const agentOrgs: AgentOrg[] = [
     product: "Syra AI",
     url: "https://www.syraa.fun/",
     thesis:
-      "Machine money on Solana. Move a north-star paid-call metric every day — activation, settlement, distribution, token loop.",
+      "Machine money for agents on Solana: research an agent pays for per call over x402, and an agent that trades and provides liquidity within limits its owner sets.",
     leads: [
       {
         name: "Spark",
         role: "Activation",
         micros: [
           { name: "Stride", focus: "Quickstart" },
-          { name: "Plug", focus: "MCP + SDK" },
+          { name: "Plug", focus: "Agent setup + MCP" },
           { name: "Echo", focus: "Error DX" },
           { name: "Bridge", focus: "Free → paid" },
         ],
@@ -53,7 +53,7 @@ export const agentOrgs: AgentOrg[] = [
         micros: [
           { name: "Atlas", focus: "Listings" },
           { name: "Scout", focus: "Hackathons" },
-          { name: "Catalog", focus: "npm" },
+          { name: "Catalog", focus: "API marketplace" },
           { name: "Agora", focus: "Community" },
         ],
       },
@@ -143,7 +143,7 @@ export const agentOrgs: AgentOrg[] = [
     product: "S3Labs",
     url: "https://s3labs.xyz/",
     thesis:
-      "Solana builder growth: programs, KOL marketplace, jobs, events. One highest-leverage growth action per day.",
+      "Build, Grow, Raise for Indonesian Solana builders: ship the product, reach first revenue, then get ready for global investors and grants.",
     leads: [
       {
         name: "Meter",
@@ -166,12 +166,12 @@ export const agentOrgs: AgentOrg[] = [
       },
       {
         name: "Clear",
-        role: "KOL marketplace",
+        role: "Grow program",
         micros: [
-          { name: "Campaign", focus: "Campaign clear" },
-          { name: "Supply", focus: "Recruiter" },
-          { name: "Payout", focus: "Payout integrity" },
-          { name: "Take", focus: "Take-rate" },
+          { name: "Campaign", focus: "Go-to-market" },
+          { name: "Supply", focus: "Project intake" },
+          { name: "Payout", focus: "First revenue" },
+          { name: "Take", focus: "Business model" },
         ],
       },
       {
@@ -195,9 +195,9 @@ export const agentOrgs: AgentOrg[] = [
       },
       {
         name: "Signal",
-        role: "Pipeline & signal",
+        role: "Raise prep & events",
         micros: [
-          { name: "Jobs", focus: "Jobs curator" },
+          { name: "Jobs", focus: "Grant & VC list" },
           { name: "Events", focus: "Events" },
           { name: "Hack", focus: "Hackathons" },
         ],
@@ -249,7 +249,7 @@ export const agentOrgs: AgentOrg[] = [
     product: "Up Only Fund",
     url: "https://uponlyfund.com",
     thesis:
-      "Mandate-first Solana allocator backed by Syra. Daily growth on thesis, terminal, $UPONLY sleeve, and honest disclosures — never invented returns.",
+      "Onchain capital on Solana, with its mandate and allocation thesis published.",
     leads: [
       {
         name: "Scribe",
@@ -330,7 +330,8 @@ export const agentOrgs: AgentOrg[] = [
     orchestrator: "Apex",
     product: "Other projects",
     url: null,
-    thesis: "Personal life + revenue growth toward financial freedom. Routes product work out; never rebuilds product orgs.",
+    thesis:
+      "Personal life + revenue growth toward financial freedom. Routes product work out; never rebuilds product orgs.",
     leads: [
       {
         name: "Vince",
@@ -627,7 +628,7 @@ export const agentOrgs: AgentOrg[] = [
         ],
       },
     ],
-  }
+  },
 ];
 
 export function countOrgAgents(org: AgentOrg): number {

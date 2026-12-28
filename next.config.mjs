@@ -1,5 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: "/assets/:path*", destination: "/", permanent: true },
+      {
+        source: "/blog/s3labs-and-the-builder-ecosystem",
+        destination: "/blog/s3labs-build-grow-raise",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

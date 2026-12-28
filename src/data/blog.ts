@@ -1,5 +1,6 @@
 export type BlogSection = {
   heading?: string;
+  /** Plain text; links are written as [label](url). */
   paragraphs: string[];
 };
 
@@ -10,23 +11,182 @@ export type BlogPost = {
   displayDate: string;
   summary: string;
   label?: string;
+  /** Set when a published post is corrected; `date` stays the original. */
+  updated?: string;
   sections: BlogSection[];
 };
 
 export const posts: BlogPost[] = [
   {
+    slug: "syra-december-2026",
+    title: "Syra in December 2026",
+    date: "2026-12-28",
+    displayDate: "Dec 28, 2026",
+    label: "Year-end update",
+    summary:
+      "Syra's public numbers with their dates and sources, what other projects said about it, and how setup changed since September.",
+    sections: [
+      {
+        paragraphs: [
+          "This is where Syra AI stands at the end of 2026. Every number below has a date and a source. Some are Syra's own count and some come from other projects.",
+        ],
+      },
+      {
+        heading: "What Syra reports",
+        paragraphs: [
+          "On 20 December, [Syra published four numbers](https://x.com/syra_agent/status/2134672974532026560): 398 SOL in total volume, 3,044 LP agent accounts, 430 agent tools, and 124 services an agent can pay for per use. The volume includes our own agents.",
+          "The 3,044 accounts are LP agents on Syra. They are separate from the 256 agents on [my agents page](/agents), which are the internal workforce behind my own projects.",
+        ],
+      },
+      {
+        heading: "What others published",
+        paragraphs: [
+          "On 24 August the [x402 Foundation featured Syra](https://x.com/x402/status/2091876046761349483). It described Syra as \u201can intelligence layer for @solana traders, not another bot throwing out random calls.\u201d The foundation is a Linux Foundation project.",
+          "On 7 September [PayAI reported](https://www.linkedin.com/posts/payai-network_shoutout-to-syraagent-a-surging-payai-activity-7502738825941549056-vNJf) 30 days of Syra activity on its network: 33.8K transactions, 82 buyers and 34 resources.",
+          "On 25 November [Solana Hub](https://x.com/SolanaHub_/status/2125680932396867836) listed Syra under DeFAI & Trading in its map of Solana AI agent projects. On 28 December Syra was first in the [SAID Protocol directory](https://www.saidprotocol.com/agents) with a score of 97.0 out of 100. That ranking can change.",
+        ],
+      },
+      {
+        heading: "What changed since September",
+        paragraphs: [
+          "Setup no longer needs a package. You paste [one line](https://docs.syraa.fun/docs/build/agent-setup) into an agent that can send web requests, and it sets itself up for liquidity, trading, practice without real money, or paid research. AI apps that accept MCP links can [connect to a hosted address](https://docs.syraa.fun/docs/build/connect-ai) instead. The older npm packages are [no longer maintained](https://docs.syraa.fun/docs/build/mcp).",
+          "The [changelog for November](https://docs.syraa.fun/docs/changelog) lists two new paid calls. LP Plan checks a Meteora pool and returns a range, a fee yield and a token safety result. Ticker Brief puts headlines, seven days of sentiment, events and the spot price in one answer.",
+          "Of the five modules Syra lists, only [Spend is marked live](https://api.syraa.fun/pillars). Earn and Invest are in beta, Treasury is infrastructure, and Grow is still on the roadmap.",
+        ],
+      },
+      {
+        heading: "Before you try it",
+        paragraphs: [
+          "Trading and providing liquidity can lose money, up to all of it. Syra's own setup guide tells you to start small, and so do I.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "s3labs-build-grow-raise",
+    title: "S3Labs is now Build, Grow, Raise",
+    date: "2026-12-28",
+    displayDate: "Dec 28, 2026",
+    label: "S3Labs",
+    summary:
+      "What S3Labs does today for Indonesian Solana builders, who can apply, and what it does not promise.",
+    sections: [
+      {
+        paragraphs: [
+          "In April I described S3Labs as an AI-powered Web3 ecosystem. That is no longer what it is. S3Labs is a Web3 studio for Indonesian builders, with Solana as the main focus. Destriani Rahayu is founder and CEO, and I am founder and CTO.",
+          "The work has [three parts](https://www.s3labs.xyz/): Build, Grow and Raise.",
+        ],
+      },
+      {
+        heading: "The three parts",
+        paragraphs: [
+          "Build is product development, workshops and hackathon support. Teams outside Web3 can still come to us for [websites, apps and training](https://www.s3labs.xyz/project).",
+          "Grow is for teams that already have an MVP or a hackathon win. We help with go-to-market, distribution and the path to first revenue.",
+          "Raise gets a project ready for global investors and grants. That means a pitch deck, traction data, a business model or tokenomics, and a matched list of grants and VCs to apply to.",
+        ],
+      },
+      {
+        heading: "What we do not promise",
+        paragraphs: [
+          "We do not promise funding, grants or investor introductions.",
+          "I would rather say that before someone applies than after.",
+        ],
+      },
+      {
+        heading: "How to apply",
+        paragraphs: [
+          "You need an MVP on devnet or mainnet, or a product in progress with a solid team. The [application](https://www.s3labs.xyz/apply) takes five to ten minutes. We reply within seven working days, either to book a 30-minute call or to say it is not a fit right now. A decision takes two to four weeks from the day you apply.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "teaching-solana-in-semarang",
+    title: "Teaching Solana in Semarang",
+    date: "2026-12-28",
+    displayDate: "Dec 28, 2026",
+    label: "Community",
+    summary:
+      "A campus class in March, nine classes over one semester, and a three-day build station in November.",
+    sections: [
+      {
+        paragraphs: [
+          "Destriani Rahayu and I both graduated from Universitas Semarang in 2025. In 2026 we went back to teach there, and in November S3Labs hosted a hackathon build station in the same city.",
+        ],
+      },
+      {
+        heading: "March: a Saturday class",
+        paragraphs: [
+          "On 7 March the university hosted [Superteam Campus Weekend Class #4](https://lldikti6.id/2026/03/09/usm-gelar-superteam-campus-weekend-class-4-dorong-mahasiswa-ftik-mengenal-blockchain-dan-ekosistem-web3/). Destriani and I moderated. About 100 students came from USM, Polines and Udinus, and more than 300 joined online.",
+          "The speakers came from Superteam Indonesia and Mancer Network. Steven Wijaya spoke about the psychology of business, Richard led hands-on Solana coding, and Rade covered vibecoding.",
+        ],
+      },
+      {
+        heading: "One semester: nine classes",
+        paragraphs: [
+          "Destriani and I also taught [nine practical classes on blockchain and security](https://www.linkedin.com/posts/s3labs_s3labs-solana-web3-activity-7473246670798114816-fK4s) at USM. We worked with Febrian Wahyu Christanto, who supervises the campus blockchain club, and more than 100 students took part.",
+          "The rule was one student, one real project on Solana. Two projects stood out. Trezalink is a non-custodial payment tool. Certificate Tokenization puts certificates on a blockchain so they are harder to forge. The credit for both belongs to the students who built them.",
+        ],
+      },
+      {
+        heading: "November: three days of building",
+        paragraphs: [
+          "From 27 to 29 November, S3Labs and Syra hosted the Semarang build station of the Dev3pack Global Hackathon, a Solana hackathon for university students. I was also a mentor and judge for the hackathon.",
+          "The [three days](https://www.s3labs.xyz/events/dev3pack-semarang) had a simple shape. Friday was for the briefing and forming teams. Saturday was for building, with mentor check-ins. Sunday was for demos and submissions. Every project had to run on Solana.",
+          "We met at Moment Cafe, and [people came even in the rain](https://x.com/s3labs_/status/2127009881542758841). The [participant kit](https://www.s3labs.xyz/events/dev3pack-semarang/kit), with the setup checklist and commands, is still online for anyone who wants to start.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "warung-agent-startup-village",
+    title: "Warung Agent at Startup Village",
+    date: "2026-12-28",
+    displayDate: "Dec 28, 2026",
+    label: "Build notes",
+    summary:
+      "How a team of four built a shopping agent in Bogor and won the Consumer Apps track.",
+    sections: [
+      {
+        paragraphs: [
+          "Warung Agent is a shopping assistant you talk to. You say what you need for the day, and it helps you find it, buy it and have it delivered, all in one chat. A warung is the small neighbourhood shop found all over Indonesia.",
+          "Four of us built it at [Startup Village Bogor](https://luma.com/343fnlag), which Superteam Indonesia ran from 27 March to 1 April 2026 for 60 selected builders.",
+        ],
+      },
+      {
+        heading: "The team",
+        paragraphs: [
+          "Teams for the Ideathon were [drawn at random](https://usm.ac.id/id/mahasiswa-ftik-usm-tembus-pengembang-blockchain-internasional-di-solana-startup-village-2026/). Mine was Satset Labs: [Zainab Aznur](https://nurulfikri.ac.id/mahasiswa-stt-terpadu-nurul-fikri-raih-juara-1-di-ajang-startup-village-2026-ideathon/) from STT Terpadu Nurul Fikri, Ranaufal Muha from Politeknik Negeri Padang, Maulana from UIN Syarif Hidayatullah Jakarta, and me from Universitas Semarang.",
+        ],
+      },
+      {
+        heading: "What we built",
+        paragraphs: [
+          "The [code is public](https://github.com/ikhwanhsn/warung_agent). It started from Syra's agent interface and API, cut down to Solana only. The first commit is from 29 March. On 31 March we added a Telegram bot, a cart for several items at once, and better product matching.",
+          "It was a prototype. The shop catalogue was sample data, not a live store.",
+        ],
+      },
+      {
+        heading: "The result",
+        paragraphs: [
+          "Demo Day was on 31 March. Warung Agent took first place in the Consumer Apps track, with a $600 prize. Azmi Maulana F, also from Universitas Semarang, won the RWA track with Nusa Harvest.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "syra-ship-log-september-2026",
-    title: "Syra ship log: what is live now",
+    title: "Syra ship log: September 2026",
     date: "2026-09-10",
     displayDate: "Sep 10, 2026",
     label: "Ship log",
+    updated: "2026-12-28",
     summary:
       "An honest product update from Syra: Spend rails that settle, Earn desks that hardened, Trade chrome that got simpler, and surfaces I cut.",
     sections: [
       {
         paragraphs: [
           "Syra AI is still the same bet: machine money for agents on Solana. The last stretch was not a rebrand. It was shipping Spend that agents can pay for, Earn that can open and close without lying about state, and cutting desks that were diluting the rail.",
-          "As of September 10, 2026, public metrics on api.syraa.fun show about 55k paid calls in the last seven days across roughly 117 paying wallets, with lifetime settled volume in the low five figures USD. Those numbers move daily. The point is proof of settlement, not a vanity chart.",
         ],
       },
       {
@@ -40,7 +200,7 @@ export const posts: BlogPost[] = [
       {
         heading: "Why this update",
         paragraphs: [
-          "Public notes should track what actually ships. If you are integrating, start at the marketplace or MCP docs, fund a Solana USDC payer, and make a paid call. If you are watching the thesis, the ship is the rail, not another homepage pillar.",
+          "Public notes should track what actually ships. If you are integrating, start with the [agent setup guide](https://docs.syraa.fun/docs/build/agent-setup) and make a paid call. For newer numbers, read [the December update](/blog/syra-december-2026). If you are watching the thesis, the ship is the rail, not another homepage pillar.",
           "Next proof is external demand on MCP and partners, not more feature theater. Cut desks. Keep the rail.",
         ],
       },
@@ -52,8 +212,9 @@ export const posts: BlogPost[] = [
     date: "2026-09-07",
     displayDate: "Sep 7, 2026",
     label: "Technical",
+    updated: "2026-12-28",
     summary:
-      "How Syra Spend works in practice: 402 at the call site, multi-network accepts, MCP tools, and no free public sandbox.",
+      "How Syra Spend works in practice: 402 at the call site, several payment networks, one-line agent setup, and a hosted MCP link.",
     sections: [
       {
         paragraphs: [
@@ -65,7 +226,7 @@ export const posts: BlogPost[] = [
         heading: "What the client has to do",
         paragraphs: [
           "A machine client reads the 402 accept offers, signs payment, retries with the payment proof, and continues. Humans can use the same surface through the marketplace or the agent chat approval gate when a wallet needs an explicit pay step.",
-          "MCP wraps the same Spend tools for Cursor and Claude-style hosts. The curated profile exposes the high-value set; the full profile codegen maps the larger tool catalog. Auto-pay needs a funded payer keypair. There is no free shared sandbox on production. Self-hosted /dev exists only when you run the API yourself outside production.",
+          "An agent that can send web requests [sets itself up from one line](https://docs.syraa.fun/docs/build/agent-setup). MCP is now a [hosted link](https://docs.syraa.fun/docs/build/connect-ai) that an AI app connects to and signs in, mainly to look at balances and positions and to trade. The npm packages this post first described are no longer maintained. Paid research needs a wallet that can sign USDC payments. Some endpoints, such as a token safety scan, are free.",
         ],
       },
       {
@@ -114,6 +275,7 @@ export const posts: BlogPost[] = [
     date: "2026-08-09",
     displayDate: "Aug 9, 2026",
     label: "Thesis",
+    updated: "2026-12-28",
     summary:
       "Why I run a company as one human with agents as the workforce, and how Syra AI and S3Labs fit that model.",
     sections: [
@@ -126,8 +288,8 @@ export const posts: BlogPost[] = [
       {
         heading: "What this looks like in practice",
         paragraphs: [
-          "Syra AI is machine money on Solana: Earn, Treasury, Invest, Spend, Grow. It gives autonomous agents the rails to hold and move capital with x402 pay-per-call APIs, MCP, and a typed SDK. That is the financial layer of an agent-native company.",
-          "S3Labs is the AI-powered Web3 ecosystem. Products, opportunities, community, and tools so builders can discover, ship, and earn faster with AI agents. That is the distribution and product layer.",
+          "Syra AI is machine money for agents on Solana. An agent can pay for research per call over x402, trade, and provide liquidity within the limits its owner sets. That is the financial layer of an agent-native company.",
+          "S3Labs is the Web3 studio I run with Destriani Rahayu, its CEO. It helps Indonesian Solana builders ship a product, reach first revenue, and get ready for global investors and grants.",
         ],
       },
       {
@@ -151,8 +313,9 @@ export const posts: BlogPost[] = [
     title: "Machine money for agents",
     date: "2026-07-22",
     displayDate: "Jul 22, 2026",
+    updated: "2026-12-28",
     summary:
-      "What Syra AI is building: Earn, Treasury, Invest, Spend, and Grow as financial infrastructure for autonomous agents on Solana.",
+      "What Syra AI is building for autonomous agents on Solana, and which parts are live today.",
     sections: [
       {
         paragraphs: [
@@ -161,10 +324,10 @@ export const posts: BlogPost[] = [
         ],
       },
       {
-        heading: "Five pillars, one stack",
+        heading: "What is live, and what is not",
         paragraphs: [
-          "Earn covers monetization for prompts, skills, and campaigns. Treasury covers wallets, caps, and allocation. Invest covers policy-gated participation in DeFi. Spend covers x402 pay-per-call access to intelligence and tools. Grow covers portfolio and yield analysis.",
-          "Wealth is the narrative. x402 is one module inside Spend, not the whole product. The point is a complete operating system for agent capital.",
+          "When I first wrote this, I presented Syra as five equal pillars. It is not there. As of 28 December 2026, [Syra lists](https://api.syraa.fun/pillars) Spend as live, Earn and Invest as beta, Treasury as infrastructure, and Grow as roadmap.",
+          "Spend is the part to judge today: an agent pays in USDC for each call over x402, with no API key and no monthly plan.",
         ],
       },
       {
@@ -181,6 +344,7 @@ export const posts: BlogPost[] = [
     title: "x402 and paid agent APIs",
     date: "2026-06-18",
     displayDate: "Jun 18, 2026",
+    updated: "2026-12-28",
     summary:
       "How pay-per-call crypto APIs change agent economics, and why x402 fits Solana-native products like Syra.",
     sections: [
@@ -194,7 +358,7 @@ export const posts: BlogPost[] = [
         heading: "What changes for builders",
         paragraphs: [
           "You can price intelligence per call. You can open endpoints to any agent with a funded wallet. You can measure real demand instead of guessing seat counts.",
-          "On Solana, settlement is fast enough for this loop to feel native. That is why Syra ships spend flows with x402, MCP, and a typed SDK as first-class surfaces.",
+          "On Solana, settlement is fast enough for this loop to feel native. That is why Syra charges for research this way: the price comes back with the request, and the agent pays for that one call.",
         ],
       },
       {
@@ -211,6 +375,7 @@ export const posts: BlogPost[] = [
     title: "Why Solana for the agent economy",
     date: "2026-05-12",
     displayDate: "May 12, 2026",
+    updated: "2026-12-28",
     summary:
       "Latency, fees, and composability: the practical reasons I build agent financial infrastructure on Solana.",
     sections: [
@@ -224,7 +389,7 @@ export const posts: BlogPost[] = [
         heading: "What I optimize for",
         paragraphs: [
           "Speed for closed-loop decisions. Low fees for micro-payments. Shared liquidity and routing for invest and spend flows. An ecosystem where agents can plug into existing markets instead of inventing parallel ones.",
-          "That combination is why Syra is Solana-native, and why S3Labs focuses on Web3 products that can actually ship in this environment.",
+          "That combination is why Syra is Solana-native, and why Solana is the main focus at S3Labs.",
         ],
       },
       {
@@ -232,36 +397,6 @@ export const posts: BlogPost[] = [
         paragraphs: [
           "Chain choice is not branding. It is product constraint. If your agent needs to settle USDC, buy outcomes, or rebalance treasury often, the infrastructure has to keep up.",
           "Build where the loop can close. For me, that is Solana.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "s3labs-and-the-builder-ecosystem",
-    title: "S3Labs and the builder ecosystem",
-    date: "2026-04-08",
-    displayDate: "Apr 8, 2026",
-    summary:
-      "How S3Labs connects AI products, opportunities, and community so Web3 builders can discover, ship, and earn faster.",
-    sections: [
-      {
-        paragraphs: [
-          "Builders do not fail only on code. They fail on distribution, timing, and access to the right opportunities. S3Labs is my answer to that gap: an AI-powered Web3 ecosystem, not a single app.",
-          "The goal is simple. Help people discover what to build, launch faster, and find ways to earn inside the ecosystem.",
-        ],
-      },
-      {
-        heading: "What the ecosystem holds",
-        paragraphs: [
-          "AI products and agents for research and execution. Opportunity surfaces for jobs, grants, hackathons, and campaigns. Community and tools that keep momentum after the first ship.",
-          "As CTO, I focus on the technical path from idea to revenue: architecture that can monetize, agent leverage that reduces headcount, and systems that survive after the launch week.",
-        ],
-      },
-      {
-        heading: "Why ecosystems beat isolated tools",
-        paragraphs: [
-          "A lone dashboard does not create a career or a company. A connected stack does. When products, agents, and opportunities share context, builders waste less time switching worlds.",
-          "S3Labs is that connective tissue for Web3 with AI at the center.",
         ],
       },
     ],
@@ -301,12 +436,13 @@ export const posts: BlogPost[] = [
     title: "From fintech frontends to agent infrastructure",
     date: "2026-02-11",
     displayDate: "Feb 11, 2026",
+    updated: "2026-12-28",
     summary:
       "How shipping DeFi and fintech interfaces led me to build Syra AI and operate through agents instead of teams.",
     sections: [
       {
         paragraphs: [
-          "I started by building interfaces for money: crowdfunding dApps, trading surfaces, SME tools, fintech product flows. That work taught me how fragile financial UX becomes when systems are slow, unclear, or dependent on manual ops.",
+          "I started by building interfaces for money: DeFi apps and fintech product flows. That work taught me how fragile financial UX becomes when systems are slow, unclear, or dependent on manual ops.",
           "The next step was obvious. If interfaces can guide humans through complex finance, agents should eventually operate those flows directly.",
         ],
       },
@@ -320,7 +456,7 @@ export const posts: BlogPost[] = [
       {
         heading: "Where I am now",
         paragraphs: [
-          "Syra AI is the infrastructure bet. S3Labs is the ecosystem bet. The portfolio is the public record of that shift: from frontend craft to agent-native company building.",
+          "Syra AI is the infrastructure bet. S3Labs is the studio where I help other Indonesian builders ship on Solana. The portfolio is the public record of that shift: from frontend craft to agent-native company building.",
           "Same domain: money and software. Different leverage: agents instead of headcount.",
         ],
       },
@@ -328,12 +464,19 @@ export const posts: BlogPost[] = [
   },
 ];
 
+export const updatedLabel = (updated: string) =>
+  `Updated ${new Date(updated).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })}`;
+
 export function getPost(slug: string) {
   return posts.find((post) => post.slug === slug);
 }
 
 export function getAllPosts() {
   return [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 }

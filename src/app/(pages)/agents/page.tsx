@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Figures from "@/components/Figures";
 import PageLinks from "@/components/PageLinks";
 import Workforce from "@/components/Workforce";
 import {
@@ -10,8 +11,11 @@ import {
   type AgentOrg,
 } from "@/data/agents";
 import { SITE_URL, profile } from "@/data/profile";
+import { figures } from "@/data/proof";
 
 const totals = getWorkforceTotals();
+const syraCounts = figures.syra.slice(0, 2);
+const syraNote = `Reported by Syra, as of ${syraCounts[0].asOf}`;
 const mainOrgs = getMainOrgs();
 const otherOrgs = getOtherOrgs();
 
@@ -38,7 +42,7 @@ const agents = [...mainOrgs, ...otherOrgs].flatMap((org) => [
 
 export const metadata: Metadata = {
   title: "Agents",
-  description: `${totals.agents} agents · ${totals.humans} human. Main orgs: Helix (Syra), COO (S3Labs), Atlas (Up Only Fund) — plus other projects.`,
+  description: `The ${totals.agents} agents behind my own work. Helix runs Syra AI, COO runs S3Labs, and smaller orgs cover the rest.`,
   alternates: { canonical: `${SITE_URL}/agents` },
   openGraph: {
     title: "Agents",
@@ -49,7 +53,10 @@ export const metadata: Metadata = {
 
 function OrgSection({ org }: { org: AgentOrg }) {
   return (
-    <section id={org.id} className="split scroll-mt-0 !mt-0 pt-[clamp(4.5rem,9vw,9rem)]">
+    <section
+      id={org.id}
+      className="split scroll-mt-0 !mt-0 pt-[clamp(4.5rem,9vw,9rem)]"
+    >
       <div>
         <h3 className="display title-lg">{org.name}</h3>
         <p className="mt-2 text-soft">{countOrgAgents(org)} agents</p>
@@ -109,11 +116,23 @@ const AgentsPage = () => (
           {totals.agents} agents, {totals.humans} human, {totals.status}
         </p>
         <p className="mt-4 max-w-[46ch] text-soft">
-          {profile.thesis}. Main agent orgs run Syra, S3Labs, and Up Only Fund.
-          Everything else, founder OS and anonymous desks, sits under other
-          projects.
+          {profile.thesis}. Helix works on Syra AI and COO works on S3Labs.
+          Smaller orgs cover Up Only Fund and everything else.
         </p>
       </Workforce>
+
+      <section className="split">
+        <h2>Not in this count</h2>
+        <div>
+          <p className="lede max-w-[46ch]">
+            These {totals.agents} are my own workforce. The agents that people
+            set up with Syra AI are theirs, and Syra counts them separately.
+          </p>
+          <div className="mt-10">
+            <Figures figures={syraCounts} note={syraNote} />
+          </div>
+        </div>
+      </section>
 
       <h2 className="sr-only">Main</h2>
       {mainOrgs.map((org) => (

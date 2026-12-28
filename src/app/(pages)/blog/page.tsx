@@ -4,19 +4,19 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Fins from "@/components/Fins";
 import Still from "@/components/Still";
-import { getAllPosts } from "@/data/blog";
+import { getAllPosts, updatedLabel } from "@/data/blog";
 import { SITE_URL } from "@/data/profile";
 import { sentenceLengths, readingMinutes } from "@/lib/reading";
 
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Notes on agents, building, and running a company without a traditional org chart.",
+    "Notes on Syra AI, S3Labs, agents that pay per call, and teaching Solana in Indonesia.",
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: "Blog",
     description:
-      "Notes on agents, building, and running a company without a traditional org chart.",
+      "Notes on Syra AI, S3Labs, agents that pay per call, and teaching Solana in Indonesia.",
     url: `${SITE_URL}/blog`,
   },
 };
@@ -29,8 +29,8 @@ const BlogPage = () => (
       art={<Still name="blog" alt="" width={1500} height={1000} priority />}
     >
       <p className="lede mt-6 max-w-[40ch]">
-        Agents, machine money, Solana, and running a company without a
-        traditional org chart.
+        Syra AI, S3Labs, agents that pay per call, and teaching Solana in
+        Indonesia.
       </p>
     </PageHead>
 
@@ -49,7 +49,9 @@ const BlogPage = () => (
                 <span className="mt-5 block max-w-[56ch]">{post.summary}</span>
                 <span className="mt-3 block text-soft">
                   {post.label ? `${post.label}, ` : null}
-                  {post.displayDate}, {readingMinutes(post)} min
+                  {post.displayDate},{" "}
+                  {post.updated ? `${updatedLabel(post.updated)}, ` : null}
+                  {readingMinutes(post)} min
                 </span>
               </span>
               <Fins values={sentenceLengths(post)} className="h-20 md:h-32" />

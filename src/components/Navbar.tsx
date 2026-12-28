@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 
-const links = ["About", "Influence", "Blog", "Agents", "Now", "Assets"] as const;
+const links = ["About", "Influence", "Blog", "Agents", "Now"] as const;
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -33,10 +33,7 @@ const Navbar = () => {
               const active =
                 pathname === href || pathname.startsWith(`${href}/`);
               return (
-                <li
-                  key={item}
-                  className={item === "Now" ? "max-[379px]:hidden" : undefined}
-                >
+                <li key={item}>
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}

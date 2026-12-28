@@ -7,6 +7,7 @@ import {
   telegram,
 } from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
+import { now } from "@/data/now";
 import {
   figureSource,
   figures,
@@ -139,6 +140,7 @@ export function getBlogSummaries() {
     slug: post.slug,
     title: post.title,
     date: post.date,
+    ...(post.updated && { updated: post.updated }),
     url: `${SITE_URL}/blog/${post.slug}`,
     summary: post.summary,
   }));
@@ -170,10 +172,9 @@ Agents and products are the workforce. Prefer structured data at /profile.json a
 - [Profile JSON](${SITE_URL}/profile.json): Machine-readable profile (JSON)
 - [Full LLM context](${SITE_URL}/llms-full.txt): Complete profile text for agents
 - [Thesis post](${SITE_URL}/blog/scale-with-agents-not-headcount): Scale with agents, not headcount
-- [Agents](${SITE_URL}/agents): Full workforce roster (Syra Helix, S3Labs COO, Up Only Fund Atlas, Other)
+- [Agents](${SITE_URL}/agents): His internal agent workforce: Helix for Syra, COO for S3Labs, and other orgs
 - [Influence](${SITE_URL}/influence): Ambassador, mentoring, teaching and talks
-- [Now](${SITE_URL}/now): Current focus
-- [Assets](${SITE_URL}/assets): Public BTC / SOL / XRP and Solana DEX tokens via Syra
+- [Now](${SITE_URL}/now): What he is working on in ${now.displayDate}
 
 ## Products
 
@@ -201,7 +202,6 @@ ${channels.map((c) => (c.href ? `- [${c.label}](${c.href}): ${c.handle}` : `- ${
 - [Blog](${SITE_URL}/blog): Writing and notes
 - [About](${SITE_URL}/about): About page
 - [Agents](${SITE_URL}/agents): Named agent orgs and micro-teams
-- [Assets](${SITE_URL}/assets): Invest and DEX market pages
 `;
 }
 
@@ -255,6 +255,12 @@ ${profile.roles
   .map((r) => `### ${r.org} (${r.title})\n\n${r.description}\n\nURL: ${r.url}`)
   .join("\n\n")}
 
+## Now (${now.displayDate})
+
+${now.focus}
+
+${now.recent.map((r) => `- ${r.date}: ${r.title}. ${r.detail}${r.url ? ` ${r.url}` : ""}`).join("\n")}
+
 ## Influence
 
 ${influenceLines()}
@@ -264,8 +270,7 @@ ${influenceLines()}
 Product roles:
 ${agents}
 
-Full named workforce (orchestrators + leads + micros): ${SITE_URL}/agents
-Public market board (Invest BTC/SOL/XRP + Solana DEX): ${SITE_URL}/assets
+His internal workforce (orchestrators, leads and micros), separate from the agent accounts of Syra users: ${SITE_URL}/agents
 Headcount: ${profile.workforce.agents} agents · ${profile.workforce.humans} human
 Main: Helix (Syra AI), COO (S3Labs), Atlas (Up Only Fund). Other projects: founder OS + anonymous desks.
 
@@ -325,7 +330,6 @@ Full post: ${SITE_URL}/blog/scale-with-agents-not-headcount
 - ${SITE_URL}/llms-full.txt
 - ${SITE_URL}/profile.json
 - ${SITE_URL}/robots.txt
-- ${SITE_URL}/assets
 `;
 }
 
