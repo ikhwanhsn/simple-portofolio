@@ -1,6 +1,7 @@
 import { getAllPosts } from "@/data/blog";
 import { getWorkforceTotals } from "@/data/agents";
 import { influence, influencePeriod } from "@/data/influence";
+import { figures, recognition } from "@/data/proof";
 
 export const SITE_URL = "https://ikhwanhsn.site";
 
@@ -78,35 +79,6 @@ export const profile = {
       url: "https://agentrail.fun/",
       description:
         "Agent-native build studio. MCP servers, x402 paywalls, Solana agent dApps and AI integrations. Fixed scope, shipped in weeks.",
-    },
-  ],
-  misc: [
-    {
-      title: "1st place, Consumer Apps track, Startup Village Bogor 2026",
-      year: "Mar 2026",
-      url: "https://usm.ac.id/id/mahasiswa-ftik-usm-tembus-pengembang-blockchain-internasional-di-solana-startup-village-2026/",
-      description:
-        "Superteam Indonesia's Ideathon, won with Warung Agent, an AI shopping agent used through chat, built by a team of four.",
-    },
-    {
-      title: "Colosseum Agent Hackathon (Syra)",
-      year: "2026",
-      url: null,
-    },
-    {
-      title: "Winner Espresso Hackathon",
-      year: "2025",
-      url: "https://dorahacks.io/hackathon/build-and-brew/winner",
-    },
-    {
-      title: "Finalist Educhain Hackathon",
-      year: "2025",
-      url: "https://www.hackquest.io/hackathons/EDU-Chain-Semester-3",
-    },
-    {
-      title: "Funded on PKM-PI Program",
-      year: "2024",
-      url: "https://wawasan.suaramerdeka.com/semarang/0813079170/perkenalkan-web-goumkm-buatan-usm-tim-pkm-usm-sosialisasi-ke-pelaku-umkm",
     },
   ],
   skills: [
@@ -190,6 +162,7 @@ Agents and products are the workforce. Prefer structured data at /profile.json a
 - [Full LLM context](${SITE_URL}/llms-full.txt): Complete profile text for agents
 - [Thesis post](${SITE_URL}/blog/scale-with-agents-not-headcount): Scale with agents, not headcount
 - [Agents](${SITE_URL}/agents): Full workforce roster (Syra Helix, S3Labs COO, Up Only Fund Atlas, Other)
+- [Influence](${SITE_URL}/influence): Ambassador, mentoring, teaching and talks
 - [Now](${SITE_URL}/now): Current focus
 - [Assets](${SITE_URL}/assets): Public BTC / SOL / XRP and Solana DEX tokens via Syra
 
@@ -238,8 +211,12 @@ export function buildLlmsFullTxt() {
     .map((p) => `- ${p.name} (${p.year}): ${p.description}${p.url ? ` ${p.url}` : ""}`)
     .join("\n");
 
-  const misc = profile.misc
-    .map((m) => `- ${m.title} (${m.year})${"description" in m ? `: ${m.description}` : ""}${m.url ? `: ${m.url}` : ""}`)
+  const recognised = recognition
+    .map((r) => `- ${r.title} (${r.date}): ${r.description} ${r.url}`)
+    .join("\n");
+
+  const numbers = [figures.followers, figures.topPost, ...figures.syra]
+    .map((f) => `- ${f.value} ${f.label} (as of ${f.asOf}): ${f.url}`)
     .join("\n");
 
   const blog = getBlogSummaries()
@@ -288,9 +265,15 @@ ${experience}
 
 ${projects}
 
-## Misc
+## Recognition
 
-${misc}
+${recognised}
+
+## Numbers
+
+The Syra figures are self-reported by Syra.
+
+${numbers}
 
 ## Tech stack
 
@@ -343,6 +326,8 @@ export function buildProfileJson() {
     type: "Person",
     ...profile,
     influence,
+    recognition,
+    figures,
     blog: getBlogSummaries(),
     sameAs: [
       profile.contact.linkedin,

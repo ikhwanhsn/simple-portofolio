@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import Figures from "@/components/Figures";
 import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
 import { influence, influencePeriod } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
+import { figures, recognition } from "@/data/proof";
 
 export const metadata: Metadata = {
   title: "About",
@@ -143,6 +145,27 @@ const AboutPage = () => {
         </section>
 
         <section className="split">
+          <h2>Recognition</h2>
+          <ul className="rows">
+            {recognition.map((item) => (
+              <Row
+                key={item.title}
+                name={item.title}
+                note={item.date}
+                href={item.url}
+              >
+                {item.description}
+              </Row>
+            ))}
+          </ul>
+        </section>
+
+        <section className="split">
+          <h2>Syra in numbers</h2>
+          <Figures figures={figures.syra} note="Reported by Syra" />
+        </section>
+
+        <section className="split">
           <h2>Influence</h2>
           <div>
             <p className="lede max-w-[46ch]">
@@ -150,17 +173,25 @@ const AboutPage = () => {
               who build.
             </p>
             <ul className="rows mt-10">
-              {influence.map((role) => (
-                <Row
-                  key={role.org}
-                  name={role.org}
-                  note={role.title}
-                  href={role.url}
-                >
-                  {influencePeriod(role)}. {role.description}
-                </Row>
-              ))}
+              {influence
+                .filter((role) => role.home)
+                .map((role) => (
+                  <Row
+                    key={role.org}
+                    name={`${role.org} ${role.title}`}
+                    note={influencePeriod(role)}
+                    href={role.url}
+                  >
+                    {role.description}
+                  </Row>
+                ))}
             </ul>
+            <Link
+              href="/influence"
+              className="mt-6 inline-block py-1.5 font-medium"
+            >
+              <span className="link">All influence work</span>
+            </Link>
           </div>
         </section>
 
@@ -232,6 +263,7 @@ const AboutPage = () => {
 
         <PageLinks
           links={[
+            { href: "/influence", label: "Influence" },
             { href: "/agents", label: "Agents" },
             { href: "/blog", label: "Blog" },
           ]}

@@ -1,65 +1,10 @@
-import Row from "@/components/Row";
+import Link from "next/link";
+import InfluenceEntries from "@/components/InfluenceEntries";
 import Still from "@/components/Still";
-import {
-  influence,
-  influencePeriod,
-  type InfluenceEntry,
-} from "@/data/influence";
+import { influence, influenceGroups } from "@/data/influence";
+import { figures } from "@/data/proof";
 
-const current = influence.filter((entry) => entry.current);
-const helped = influence.filter((entry) => !entry.current);
-
-const Feature = ({ entry }: { entry: InfluenceEntry }) => {
-  const name = `${entry.org} ${entry.title}`;
-  return (
-    <div>
-      <h4 className="display title-lg">
-        {entry.url ? (
-          <a
-            href={entry.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover-hot"
-          >
-            {name}
-          </a>
-        ) : (
-          name
-        )}
-      </h4>
-      <p className="mt-4 text-soft">{influencePeriod(entry)}</p>
-      <p className="lede mt-5 max-w-[46ch]">{entry.description}</p>
-    </div>
-  );
-};
-
-const Entries = ({ entries }: { entries: InfluenceEntry[] }) => {
-  const rows = entries.filter((entry) => !entry.featured);
-  return (
-    <div className="space-y-14">
-      {entries
-        .filter((entry) => entry.featured)
-        .map((entry) => (
-          <Feature key={entry.org} entry={entry} />
-        ))}
-      {rows.length > 0 ? (
-        <ul className="rows">
-          {rows.map((entry) => (
-            <Row
-              key={entry.org}
-              name={`${entry.org} ${entry.title}`}
-              note={influencePeriod(entry)}
-              href={entry.url}
-              image={entry.image}
-            >
-              {entry.description}
-            </Row>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-};
+const { followers } = figures;
 
 const Influence = () => (
   <section id="influence" aria-labelledby="influence-title">
@@ -73,17 +18,33 @@ const Influence = () => (
           The other half of my work is public: speaking for tools I use, and
           mentoring people who build.
         </p>
+        <p className="mt-4 text-soft">
+          {followers.value} {followers.label}, as of {followers.asOf}
+        </p>
       </div>
     </div>
 
     <div className="shell">
-      <div className="split !mt-[clamp(2.5rem,5vw,5rem)]">
-        <h3>Now</h3>
-        <Entries entries={current} />
-      </div>
-      <div className="split">
-        <h3>Projects I&rsquo;ve helped</h3>
-        <Entries entries={helped} />
+      {influenceGroups.map((group, i) => (
+        <section
+          key={group.id}
+          className={`split ${i === 0 ? "!mt-[clamp(2.5rem,5vw,5rem)]" : ""}`}
+        >
+          <h2>{group.label}</h2>
+          <InfluenceEntries
+            entries={influence.filter(
+              (entry) => entry.home && entry.group === group.id,
+            )}
+          />
+        </section>
+      ))}
+      <div className="split !mt-6">
+        <Link
+          href="/influence"
+          className="inline-block justify-self-start py-1.5 font-medium md:col-start-2"
+        >
+          <span className="link">All influence work</span>
+        </Link>
       </div>
     </div>
   </section>

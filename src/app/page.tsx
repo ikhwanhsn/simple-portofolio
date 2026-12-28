@@ -8,6 +8,7 @@ import s from "@/components/home/home.module.css";
 import { getWorkforceTotals } from "@/data/agents";
 import { getAllPosts } from "@/data/blog";
 import { SITE_URL, profile } from "@/data/profile";
+import { recognition } from "@/data/proof";
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
@@ -79,8 +80,7 @@ export default function Home() {
           <div className={s.sub}>
             <p>
               I&rsquo;m {profile.name}, founder of Syra AI and founder &amp; CTO
-              of S3Labs.
-              I&rsquo;m also an{" "}
+              of S3Labs. I&rsquo;m also an{" "}
               <a href="#influence" className="link">
                 influencer
               </a>
@@ -104,7 +104,7 @@ export default function Home() {
           <p className="lede mb-10 mt-4 max-w-[34ch] md:mb-0">
             Two companies, and a first-place team win at{" "}
             <a
-              href={profile.misc[0].url}
+              href={recognition[0].url}
               target="_blank"
               rel="noopener noreferrer"
               className="link"
@@ -132,18 +132,20 @@ export default function Home() {
             </ul>
           </div>
           <div className="split">
-            <h3>Milestones</h3>
+            <h3>Recognition</h3>
             <ul className="rows">
-              {profile.misc.map((item) => (
-                <Row
-                  key={item.title}
-                  name={item.title}
-                  note={item.year}
-                  href={item.url}
-                >
-                  {"description" in item ? item.description : null}
-                </Row>
-              ))}
+              {recognition
+                .filter((item) => item.home)
+                .map((item) => (
+                  <Row
+                    key={item.title}
+                    name={item.title}
+                    note={item.date}
+                    href={item.url}
+                  >
+                    {item.description}
+                  </Row>
+                ))}
             </ul>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { SITE_URL, profile } from "@/data/profile";
+import { recognition } from "@/data/proof";
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
@@ -84,7 +85,7 @@ const jsonLd = {
   ],
   description,
   memberOf: { "@type": "Organization", name: "Superteam Indonesia" },
-  award: profile.misc[0].title,
+  award: recognition[0].title,
   email: profile.contact.email,
   address: {
     "@type": "PostalAddress",

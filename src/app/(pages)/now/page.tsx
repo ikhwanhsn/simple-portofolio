@@ -66,7 +66,7 @@ const NowPage = () => (
         <h2>Influence</h2>
         <ul className="rows">
           {influence
-            .filter((role) => role.current)
+            .filter((role) => role.group === "now")
             .map((role) => (
               <Row
                 key={role.org}
