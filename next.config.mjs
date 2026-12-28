@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/assets/:path*", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {

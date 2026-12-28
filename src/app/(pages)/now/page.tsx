@@ -3,7 +3,7 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
-import { influence, influencePeriod } from "@/data/influence";
+import { telegram } from "@/data/contact";
 import { now } from "@/data/now";
 import { SITE_URL, profile } from "@/data/profile";
 
@@ -38,7 +38,7 @@ const NowPage = () => (
 
       <section className="split">
         <h2>Building</h2>
-        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
           {now.building.map((item) => (
             <li key={item.title}>
               <a href={item.url} target="_blank" rel="noopener noreferrer">
@@ -63,40 +63,40 @@ const NowPage = () => (
       </section>
 
       <section className="split">
-        <h2>Influence</h2>
+        <h2>Recently</h2>
         <ul className="rows">
-          {influence
-            .filter((role) => role.group === "now")
-            .map((role) => (
-              <Row
-                key={role.org}
-                name={`${role.org} ${role.title}`}
-                note={influencePeriod(role)}
-                href={role.url}
-              >
-                {role.description}
-              </Row>
-            ))}
-        </ul>
-      </section>
-
-      <section className="split">
-        <h2>Thinking about</h2>
-        <ul className="rows">
-          {now.reading.map((item) => (
-            <Row key={item} name={item} note="" />
+          {now.recent.map((item) => (
+            <Row
+              key={item.title}
+              name={item.title}
+              note={item.date}
+              href={item.url}
+            >
+              {item.detail}
+            </Row>
           ))}
         </ul>
       </section>
 
       <section className="split">
         <h2>Collaboration</h2>
-        <p className="lede max-w-[46ch]">{now.openTo}</p>
+        <div>
+          <p className="lede max-w-[46ch]">{now.openTo}</p>
+          <a
+            href={telegram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block py-1.5 font-medium"
+          >
+            <span className="link">Message me on Telegram</span>
+          </a>
+        </div>
       </section>
 
       <PageLinks
         links={[
-          { href: "/about", label: "About" },
+          { href: "/influence", label: "Influence" },
+          { href: "/blog", label: "Blog" },
           { href: "/agents", label: "Agents" },
         ]}
       />

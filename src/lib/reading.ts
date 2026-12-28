@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/data/blog";
+import { plainText } from "@/lib/rich-text";
 
-const countWords = (text: string) => text.split(/\s+/).length;
+const countWords = (text: string) => plainText(text).split(/\s+/).length;
 
 export const paragraphLengths = (post: BlogPost) =>
   post.sections.flatMap((section) => section.paragraphs.map(countWords));
@@ -8,7 +9,9 @@ export const paragraphLengths = (post: BlogPost) =>
 export const sentenceLengths = (post: BlogPost) =>
   post.sections.flatMap((section) =>
     section.paragraphs.flatMap((paragraph) =>
-      paragraph.split(/(?<=[.!?])\s+/).map(countWords),
+      plainText(paragraph)
+        .split(/(?<=[.!?])\s+/)
+        .map(countWords),
     ),
   );
 

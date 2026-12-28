@@ -32,6 +32,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       description: post.summary,
       url,
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
     },
     twitter: {
       card: "summary_large_image",
