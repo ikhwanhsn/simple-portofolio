@@ -373,6 +373,10 @@ body:has(#open) > header::before {
   }
 }
 
+[data-film-f] footer > .shell > [data-m="light"] {
+  --lit: var(--text);
+}
+
 /* The ring in the film takes the place of the photograph. */
 [data-film-f] .foot-ring {
   visibility: hidden;

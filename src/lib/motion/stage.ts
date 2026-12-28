@@ -20,7 +20,7 @@ type Scene = {
   fade?: [number, number];
   /** Keeps the last frame up until the next scene takes over. */
   hold?: boolean;
-  /** Brightness left on phones at the end, where text runs over the film. */
+  /** Brightness left on phones at the end; text runs over this whole scene. */
   dim?: number;
 };
 const SCENES: Scene[] = [
@@ -324,7 +324,7 @@ export const startStage = (backdrop: HTMLElement) => {
       if (fadeIn) shown *= clamp((y - current.y0) / (fadeIn * height));
       if (fadeOut) shown *= clamp((current.y1 - y) / (fadeOut * height));
       if (raw > 1 && !current.hold && current.id !== "F") shown = 0;
-      if (tall && current.dim) shown *= 1 - (1 - current.dim) * smooth((raw - 0.9) / 0.5);
+      if (tall && current.dim) shown *= 0.62 - (0.62 - current.dim) * smooth((raw - 0.9) / 0.5);
       film.load(current.id);
       if (next && film.ready(current.id) && next.y0 - y < height * 4) film.load(next.id);
       if (shown > 0) {
