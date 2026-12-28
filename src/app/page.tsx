@@ -101,8 +101,8 @@ export default function Home() {
           <h2 id="founder" className="font-medium text-soft">
             Founder
           </h2>
-          <p className="lede mt-4 max-w-[34ch]">
-            Two companies, and a team win at{" "}
+          <p className="lede mb-10 mt-4 max-w-[34ch] md:mb-0">
+            Two companies, and a first-place team win at{" "}
             <a
               href={profile.misc[0].url}
               target="_blank"
