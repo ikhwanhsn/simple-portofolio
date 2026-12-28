@@ -8,6 +8,11 @@ export const FinSteel = () => (
         <stop offset="0.5" stopColor="#3f3d3a" />
         <stop offset="1" stopColor="#0c0c0b" />
       </linearGradient>
+      <linearGradient id="fin-hot" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#ff9a66" />
+        <stop offset="0.2" stopColor="#e8420f" />
+        <stop offset="1" stopColor="#4a1303" />
+      </linearGradient>
     </defs>
   </svg>
 );
@@ -23,16 +28,21 @@ export const finHeights = (values: number[], floor = 14) => {
 const Fins = ({
   values,
   last,
+  motion,
   className = "",
 }: {
   values: number[];
   last?: boolean;
+  /** The light strikes the blades one after another; see lib/motion. */
+  motion?: boolean;
   className?: string;
 }) => (
   <svg
     viewBox={`0 0 ${values.length} 100`}
     preserveAspectRatio="none"
     aria-hidden
+    data-m={motion ? "fins" : undefined}
+    data-span={motion ? "0.5" : undefined}
     className={`fins ${className}`}
   >
     {finHeights(values).map((height, i) => (

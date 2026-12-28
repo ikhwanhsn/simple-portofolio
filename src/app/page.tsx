@@ -68,6 +68,9 @@ export default function Home() {
   return (
     <main className={s.main}>
       <Backdrop
+        page="home"
+        still="open"
+        loop="loop"
         alt={`A machined metal ring of ${agents} blades with a single light travelling from one blade to the next`}
       />
       <section id="open" className={s.open} aria-labelledby="founder">

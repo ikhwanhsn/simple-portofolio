@@ -1,7 +1,7 @@
 import { createFilm, type SceneId } from "./film";
 import { builders, type Piece } from "./pieces";
 
-const COUNTS: Record<SceneId, number> = { A: 96, B: 40, C: 36, D: 36, E: 72, F: 44 };
+const COUNTS: Record<SceneId, number> = { A: 96, B: 40, C: 36, D: 36, E: 72, F: 44, one: 48, voice: 40, deck: 40, dial: 48 };
 
 /**
  * Where each scene plays. from and to are [fraction of the element, fraction of
@@ -23,7 +23,7 @@ type Scene = {
   /** Brightness left on phones at the end; text runs over this whole scene. */
   dim?: number;
 };
-const SCENES: Scene[] = [
+const HOME: Scene[] = [
   { id: "A", at: "#open", from: [0, 0], to: [1, 1], beats: [[0, 0], [0.34, 0.4], [1, 0.95]] },
   { id: "B", at: "#syra", from: [0, 0.95], to: [0, -0.3], fade: [0.25, 0], hold: true },
   { id: "C", at: "#s3labs", from: [0, 0.9], to: [0, -0.3], hold: true },
@@ -39,6 +39,32 @@ const SCENES: Scene[] = [
   },
   { id: "F", at: "#contact", from: [0, 0.62], to: [1, 1], toTall: [0, 0.02], beats: [[0, 0], [0.8, 0.97], [1, 1]], fade: [0.3, 0], dim: 0.32 },
 ];
+/** On the inner pages the film plays while the title leaves and the text arrives. */
+const opening = (id: SceneId, beats?: [number, number][]): Scene[] => [
+  { id, at: "#opening", from: [0, 0], to: [1, 0.42], beats, fade: [0, 0.42] },
+];
+const PAGES: Record<string, Scene[]> = {
+  home: HOME,
+  about: [
+    { id: "one", at: "#one", from: [0, 0.55], to: [1, 0.55], beats: [[0, 0], [0.16, 0.02], [0.8, 0.94], [1, 1]], fade: [0.35, 0.45] },
+  ],
+  influence: opening("voice"),
+  blog: opening("deck"),
+  now: opening("dial"),
+};
+
+/**
+ * When a piece of the first screen starts to leave, and for how long, in
+ * screens. Further down a line stays whole until it is nearly at the header.
+ */
+const LEAVE: Record<string, [number, number]> = {
+  shear: [0.52, 0.5],
+  part: [0.45, 0.22],
+  blinds: [-0.06, 0.8],
+  echo: [0.24, 0.3],
+  wave: [0.24, 0.3],
+  riffle: [0.2, 0.3],
+};
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
@@ -70,7 +96,9 @@ const pinned = (node: HTMLElement) => {
   return 0;
 };
 
-export const startStage = (backdrop: HTMLElement) => {
+export const startStage = () => {
+  const backdrop = document.querySelector<HTMLElement>(".backdrop");
+  const SCENES = PAGES[backdrop?.dataset.page ?? ""] ?? [];
   const life = new AbortController();
   const { signal } = life;
   const root = document.documentElement;
@@ -78,24 +106,24 @@ export const startStage = (backdrop: HTMLElement) => {
     Array.from(from.querySelectorAll<T>(query));
 
   const tall = innerWidth / innerHeight < 0.95;
-  const object = backdrop.firstElementChild as HTMLElement;
-  const canvas = backdrop.querySelector("canvas") as HTMLCanvasElement;
-  const loop = backdrop.querySelector("video") as HTMLVideoElement;
+  const object = backdrop?.firstElementChild as HTMLElement | undefined;
+  const canvas = backdrop?.querySelector("canvas");
+  const loop = backdrop?.querySelector("video");
   const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-  const film = createFilm(canvas, tall, COUNTS);
+  const film = canvas ? createFilm(canvas, tall, COUNTS) : undefined;
 
   let height = innerHeight;
   let width = innerWidth;
   let scenes: (Scene & { y0: number; y1: number })[] = [];
 
   /* ---------- Pieces ---------- */
-  type Track = { node: HTMLElement; piece?: Piece; top: number; leave: number; start: number; end: number; span: number; delay: number; kind: string; p: number; q: number };
+  type Track = { node: HTMLElement; piece?: Piece; top: number; leave: number; start: number; end: number; span: number; delay: number; kind: string; first: boolean; p: number; q: number };
   const tracks: Track[] = [];
   find("[data-m]").forEach((node) => {
     const kind = node.dataset.m as string;
     if (!builders[kind]) return;
     tracks.push({
-      node, kind, top: 0, leave: 0, start: 0, end: 1, p: -1, q: -1,
+      node, kind, first: false, top: 0, leave: 0, start: 0, end: 1, p: -1, q: -1,
       span: Number(node.dataset.span) || 0.3,
       delay: Number(node.dataset.delay) || 0,
     });
@@ -116,22 +144,29 @@ export const startStage = (backdrop: HTMLElement) => {
     const number = box("#influence");
     const after = box("[data-thread=after]");
     const handle = box("[data-thread=end]");
-    if (!start || !number || !after || !handle) return;
+    if (!after || !handle) return;
     const edge = parseFloat(getComputedStyle(handle.closest(".shell") as Element).paddingLeft);
     const margin = Math.max(5, (width - Math.min(width, 1920)) / 2 + edge * 0.45);
+    const end = pageTop(handle) + handle.offsetHeight;
+    const foot = [
+      { y: pageTop(after) + 40, x: margin, on: 1 },
+      { y: end - 60, x: margin, on: 1 },
+      { y: end, x: margin + edge * 0.55, on: 1 },
+    ];
+    if (!start || !number) {
+      route = [{ y: pageTop(after) - height * 0.25, x: margin, on: 0 }, ...foot];
+      return;
+    }
     const left = start.offsetHeight + pageTop(start);
     const numberTop = pageTop(number);
     const numberEnd = numberTop + number.offsetHeight;
-    const end = pageTop(handle) + handle.offsetHeight;
     route = [
       { y: left - height * 0.3, x: width * (tall ? 0.5 : 0.26), on: 0 },
       { y: left + height * 0.12, x: margin, on: 1 },
       { y: numberTop - height * 0.12, x: margin, on: 1 },
       { y: numberTop + height * 0.3, x: tall ? margin : width * 0.44, on: 0 },
       { y: numberEnd - height * 0.25, x: tall ? margin : width * 0.44, on: 0 },
-      { y: pageTop(after) + 40, x: margin, on: 1 },
-      { y: end - 60, x: margin, on: 1 },
-      { y: end, x: margin + edge * 0.55, on: 1 },
+      ...foot,
     ];
   };
   const along = (y: number) => {
@@ -185,6 +220,24 @@ export const startStage = (backdrop: HTMLElement) => {
     }
   };
 
+  /* ---------- An article's chart: one blade per sentence, lit as it is read ---------- */
+  const chart = document.querySelector<HTMLElement>("[data-reader]");
+  const sentences = chart ? find<HTMLElement>("rect", chart) : [];
+  const paragraphs = chart ? find("[data-paragraph]") : [];
+  let lines: number[] = [];
+  let lit = -1;
+  const read = (at: number) => {
+    if (!chart) return;
+    let next = lines.findIndex((line) => line > at);
+    if (next < 0) next = lines.length;
+    if (next === lit) return;
+    sentences.forEach((blade, i) => {
+      const state = i === next - 1 ? "now" : i < next ? "read" : "";
+      if (blade.dataset.state !== state) blade.dataset.state = state;
+    });
+    lit = next;
+  };
+
   /* ---------- Layout ---------- */
   const measure = () => {
     /* The address bar on phones changes innerHeight on every scroll. */
@@ -209,9 +262,18 @@ export const startStage = (backdrop: HTMLElement) => {
         track.top - height * (0.99 - track.delay - track.span),
         root.scrollHeight - height - 8,
       );
+      /* What the page opens with is already in place. */
+      track.first = track.top < height * 0.97;
+      if (track.first) track.end = Math.min(track.end, -1);
       track.start = Math.min(track.top - height * (0.99 - track.delay), track.end - height * 0.12);
       track.p = track.q = -1;
     });
+    lines = paragraphs.flatMap((node) => {
+      const n = Number(node.dataset.sentences);
+      const top = pageTop(node);
+      return Array.from({ length: n }, (_, i) => top + ((i + 0.6) / n) * node.offsetHeight);
+    });
+    lit = -1;
     plan();
     wake();
   };
@@ -295,10 +357,10 @@ export const startStage = (backdrop: HTMLElement) => {
   };
 
   const playLoop = (on: boolean) => {
-    if (on === looping || saver) return;
+    if (!loop || on === looping || saver) return;
     looping = on;
     if (on) {
-      if (!loop.src) loop.src = tall ? "/film/loop-t.mp4" : "/film/loop-w.mp4";
+      if (!loop.src) loop.src = `/film/${loop.dataset.loop}-${tall ? "t" : "w"}.mp4`;
       void loop.play().catch(() => undefined);
     } else loop.pause();
   };
@@ -317,7 +379,12 @@ export const startStage = (backdrop: HTMLElement) => {
     /* Film */
     let current = scenes[0];
     for (const scene of scenes) if (y >= scene.y0) current = scene;
-    if (current && !saver && !film.failed) {
+    if (backdrop && loop && !scenes.length) {
+      const near = y < height * 0.9;
+      playLoop(near && !document.hidden);
+      if (loop.dataset.live !== undefined) loop.style.opacity = "1";
+    }
+    if (current && backdrop && canvas && film && !saver && !film.failed) {
       const raw = (y - current.y0) / (current.y1 - current.y0);
       const next = scenes[scenes.indexOf(current) + 1];
       const [fadeIn, fadeOut] = current.fade ?? [0, 0];
@@ -326,7 +393,7 @@ export const startStage = (backdrop: HTMLElement) => {
       if (fadeOut) shown *= clamp((current.y1 - y) / (fadeOut * height));
       if (raw > 1 && !current.hold && current.id !== "F") shown = 0;
       if (tall && current.dim) shown *= 0.62 - (0.62 - current.dim) * smooth((raw - 0.9) / 0.5);
-      film.load(current.id);
+      if (y > current.y0 - height * 2.5) film.load(current.id);
       if (next && film.ready(current.id) && next.y0 - y < height * 4) film.load(next.id);
       if (shown > 0) {
         /* At rest the metal keeps breathing, a frame or two either way. */
@@ -347,11 +414,10 @@ export const startStage = (backdrop: HTMLElement) => {
       }
       const inHero = current.id === "A" && raw < 0.06;
       playLoop(inHero && !document.hidden);
-      loop.style.opacity = inHero ? String(1 - smooth(raw / 0.05)) : "0";
+      if (loop) loop.style.opacity = inHero ? String(1 - smooth(raw / 0.05)) : "0";
       const nextOpacity = shown.toFixed(3);
       if (nextOpacity !== opacity) canvas.style.opacity = opacity = nextOpacity;
-      if (current.id !== "A" && backdrop.dataset.past === undefined) backdrop.dataset.past = "";
-      if (current.id === "A" && backdrop.dataset.past !== undefined) delete backdrop.dataset.past;
+      backdrop.toggleAttribute("data-past", y > scenes[0].y1);
 
       counters.forEach(({ node, to }, i) => {
         const scene = scenes[i + 1];
@@ -362,17 +428,17 @@ export const startStage = (backdrop: HTMLElement) => {
     }
     px += (tx - px) * (1 - Math.exp(-dt * 5));
     py += (ty - py) * (1 - Math.exp(-dt * 5));
-    object.style.transform = `perspective(1400px) rotateX(${(-py * 3.4).toFixed(3)}deg) rotateY(${(px * 4.6).toFixed(3)}deg) translate3d(${(-px * 22).toFixed(2)}px, ${(-py * 14).toFixed(2)}px, 0) scale(1.03)`;
+    if (object) object.style.transform = `perspective(1400px) rotateX(${(-py * 3.4).toFixed(3)}deg) rotateY(${(px * 4.6).toFixed(3)}deg) translate3d(${(-px * 22).toFixed(2)}px, ${(-py * 14).toFixed(2)}px, 0) scale(1.03)`;
 
     /* Pieces */
     for (const track of tracks) {
       const p = clamp((y - track.start) / (track.end - track.start));
-      const out = track.kind === "shear" ? 0.52 : track.kind === "part" ? 0.45 : 0.1;
-      const q = clamp((y + height * out - track.leave) / (height * (track.kind === "shear" ? 0.5 : 0.22)));
+      const [out, over] = (track.first && (track.kind !== "part" || SCENES === HOME) && LEAVE[track.kind]) || [0.1, 0.22];
+      const q = clamp((y - Math.max(track.leave - height * out, height * 0.05)) / (height * over));
       if (p === track.p && q === track.q) continue;
       /* Built only when the page gets near, so starting up stays cheap. */
       if (!track.piece) {
-        if (y < track.start - height * 0.6) continue;
+        if (y < track.start - height * (0.6 + track.delay)) continue;
         track.piece = builders[track.kind](track.node);
       }
       track.p = p;
@@ -396,6 +462,7 @@ export const startStage = (backdrop: HTMLElement) => {
     }
 
     drawThread(y, target - y);
+    read(y + height * 0.62);
 
     root.toggleAttribute("data-bar", target > height * 0.2);
     if (Math.abs(target - header) > 6) {
@@ -411,34 +478,36 @@ export const startStage = (backdrop: HTMLElement) => {
   addEventListener("scroll", wake, { signal, passive: true });
   addEventListener("resize", measure, { signal, passive: true });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) loop.pause();
+    if (document.hidden) loop?.pause();
     else {
       looping = false;
       wake();
     }
   }, { signal });
-  loop.addEventListener("playing", () => (loop.dataset.live = ""), { signal, once: true });
+  loop?.addEventListener("playing", () => { loop.dataset.live = ""; wake(); }, { signal, once: true });
   const layout = new ResizeObserver(measure);
   layout.observe(document.body);
   measure();
   root.dataset.live = "";
-  if (!saver) film.load("A");
+  if (film && !saver && !film.failed) root.dataset.screen = "";
 
   return () => {
     life.abort();
     cancelAnimationFrame(handle);
     layout.disconnect();
-    film.stop();
+    film?.stop();
     thread.remove();
-    loop.pause();
-    loop.removeAttribute("src");
+    loop?.pause();
+    loop?.removeAttribute("src");
     tracks.forEach(({ piece }) => piece?.undo());
     counters.forEach(({ node, text }) => (node.textContent = text));
     lists.forEach(({ rows }) => rows.forEach((row) => row.style.removeProperty("--lean")));
-    object.style.transform = "";
+    sentences.forEach((blade) => delete blade.dataset.state);
+    if (object) object.style.transform = "";
     delete root.dataset.live;
+    delete root.dataset.screen;
     SCENES.forEach(({ id }) => delete root.dataset[`film${id}`]);
-    delete backdrop.dataset.film;
+    delete backdrop?.dataset.film;
     delete root.dataset.nav;
     root.removeAttribute("data-bar");
   };

@@ -4,7 +4,7 @@
  * Each scene is one file: a table of byte offsets, then every frame as an AVIF,
  * coarse to fine, so a half-loaded scene already plays end to end.
  */
-export type SceneId = "A" | "B" | "C" | "D" | "E" | "F";
+export type SceneId = "A" | "B" | "C" | "D" | "E" | "F" | "one" | "voice" | "deck" | "dial";
 
 type Scene = { blobs: (Blob | undefined)[]; loading: boolean };
 
