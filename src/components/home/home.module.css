@@ -198,6 +198,7 @@
     content: "";
     position: absolute;
     inset: -60svh 0 0;
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(90deg, transparent 40%, rgb(0 0 0 / 0.78) 60%);
     mask-image: linear-gradient(transparent, #000 60svh);
@@ -248,10 +249,16 @@
     }
     .screen {
       margin-block: 0 22svh;
-      background: #000;
       position: relative;
-      box-shadow: 100vmax 0 #000, -100vmax 0 #000;
+      isolation: isolate;
       clip-path: inset(0 -100vmax -20svh);
+    }
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 0 -100vmax;
+      z-index: -1;
+      background: #000;
     }
     .screen::after {
       content: "";
