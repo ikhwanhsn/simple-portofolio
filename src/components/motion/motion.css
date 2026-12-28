@@ -349,7 +349,8 @@ a.piece {
 body:has(#open) > header {
   position: fixed;
 }
-body:has(#open) > header::before {
+body:has(#open) > header::before,
+body:has(#open) > header::after {
   content: "";
   position: absolute;
   inset: 0 0 -1.5rem;
@@ -357,7 +358,24 @@ body:has(#open) > header::before {
   background: linear-gradient(rgb(0 0 0 / 0.86) 30%, transparent);
   pointer-events: none;
 }
+/* Text scrolls under the header and has to vanish there. */
+body:has(#open) > header::after {
+  background: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.45s var(--out);
+}
+[data-bar] body:has(#open) > header::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#open) > header::after {
+    opacity: 1;
+  }
+}
 @media (max-width: 639px) {
+  [data-nav="away"] body:has(#open) > header:not(:focus-within)::after {
+    transform: translate3d(0, -2.5rem, 0);
+  }
   body:has(#open) > header nav {
     transition: opacity 0.25s, visibility 0.25s, transform 0.45s var(--out);
   }

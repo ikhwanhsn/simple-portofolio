@@ -32,9 +32,10 @@ const SCENES: Scene[] = [
     id: "E",
     at: "#influence",
     from: [0, 0.72],
-    to: [1, 0.15],
-    beats: [[0, 0], [0.46, 0.67], [0.74, 0.79], [1, 1]],
-    fade: [0.2, 0.25],
+    /* Gone before the heading scrolls up through the number. */
+    to: [1, 0.88],
+    beats: [[0, 0], [0.5, 0.67], [0.72, 0.79], [1, 1]],
+    fade: [0.2, 0.36],
   },
   { id: "F", at: "#contact", from: [0, 0.62], to: [1, 1], toTall: [0, 0.02], beats: [[0, 0], [0.8, 0.97], [1, 1]], fade: [0.3, 0], dim: 0.32 },
 ];
@@ -396,6 +397,7 @@ export const startStage = (backdrop: HTMLElement) => {
 
     drawThread(y, target - y);
 
+    root.toggleAttribute("data-bar", target > height * 0.2);
     if (Math.abs(target - header) > 6) {
       root.dataset.nav = target > 80 && target > header ? "away" : "here";
       header = target;
@@ -438,5 +440,6 @@ export const startStage = (backdrop: HTMLElement) => {
     SCENES.forEach(({ id }) => delete root.dataset[`film${id}`]);
     delete backdrop.dataset.film;
     delete root.dataset.nav;
+    root.removeAttribute("data-bar");
   };
 };
