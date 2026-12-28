@@ -1,15 +1,5 @@
 type StillProps = {
-  name:
-    | "about"
-    | "blog"
-    | "hero"
-    | "lost"
-    | "now"
-    | "other"
-    | "s3labs"
-    | "steel"
-    | "syra"
-    | "uof";
+  name: "about" | "steel";
   alt: string;
   width: number;
   height: number;

@@ -8,7 +8,9 @@ const Figures = ({ figures, note }: { figures: Figure[]; note: string }) => (
         const body = (
           <>
             <span
-              className={`display title-lg block tabular-nums ${url ? "hover-hot" : ""}`}
+              className={`display title-lg block w-fit tabular-nums ${url ? "hover-hot" : ""}`}
+              data-m="roll"
+              data-span="0.5"
             >
               {value}
             </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import PageHead from "@/components/PageHead";
 import Still from "@/components/Still";
 
@@ -10,8 +11,13 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    window.dispatchEvent(new Event("restage"));
+    return () => void window.dispatchEvent(new Event("restage"));
+  }, []);
+
   return (
-    <main>
+    <main className="jammed">
       <PageHead
         title="Agent hit an unexpected error."
         art={<Still name="steel" alt="" width={1100} height={957} priority />}

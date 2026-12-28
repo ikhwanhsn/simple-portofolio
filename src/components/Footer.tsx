@@ -14,7 +14,7 @@ const Footer = () => (
       className="foot-ring"
     />
     <div className="shell pb-8">
-      <p className="lede text-soft">
+      <p className="lede text-soft" data-m="light">
         {collaboration}
       </p>
       <h2 className="display mt-5 text-[clamp(2.75rem,8.2vw,10rem)] !leading-[0.92]">
@@ -24,7 +24,9 @@ const Footer = () => (
             rel="noopener noreferrer"
             className="hover-hot"
           >
-          Build something with me.
+          <span className="block" data-m="drop" data-span="0.36">
+            Build something with me.
+          </span>
         </a>
       </h2>
       <Contact className="mt-[clamp(3rem,6vw,6rem)]" />

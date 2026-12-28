@@ -5,7 +5,7 @@ const Feature = ({ entry }: { entry: InfluenceEntry }) => {
   const name = `${entry.org} ${entry.title}`;
   return (
     <div>
-      <h3 className="display title-lg">
+      <h3 className="display title-lg" data-m="guillotine" data-span="0.42">
         {entry.url ? (
           <a
             href={entry.url}
@@ -19,8 +19,8 @@ const Feature = ({ entry }: { entry: InfluenceEntry }) => {
           name
         )}
       </h3>
-      <p className="mt-4 text-soft">{influencePeriod(entry)}</p>
-      <p className="lede mt-5 max-w-[46ch]">{entry.description}</p>
+      <p className="mt-4 text-soft" data-m="roll">{influencePeriod(entry)}</p>
+      <p className="lede mt-5 max-w-[46ch]" data-m="light" data-span="0.45">{entry.description}</p>
       {entry.more ? (
         <a
           href={entry.more.url}
@@ -28,7 +28,7 @@ const Feature = ({ entry }: { entry: InfluenceEntry }) => {
           rel="noopener noreferrer"
           className="mt-4 inline-block py-1.5 font-medium"
         >
-          <span className="link">{entry.more.label}</span>
+          <span className="link" data-t={entry.more.label}>{entry.more.label}</span>
         </a>
       ) : null}
     </div>
@@ -52,6 +52,7 @@ const InfluenceEntries = ({ entries }: { entries: InfluenceEntry[] }) => {
               note={influencePeriod(entry)}
               href={entry.url}
               image={entry.image}
+              motion="hinge"
             >
               {entry.description}
             </Row>

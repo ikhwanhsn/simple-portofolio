@@ -7,12 +7,18 @@ const Row = ({
   note,
   href,
   image,
+  motion,
+  rollNote,
   children,
 }: {
   name: string;
   note: string;
   href?: string | null;
   image?: string;
+  /** How the row arrives as the page scrolls; see lib/motion. */
+  motion?: "scribe" | "hinge";
+  /** Rolls the date into place like a counter. */
+  rollNote?: boolean;
   children?: ReactNode;
 }) => {
   const body = (
@@ -39,13 +45,24 @@ const Row = ({
           </span>
         ) : null}
       </span>
-      <span className="whitespace-nowrap tabular-nums text-soft">{note}</span>
+      <span
+        className="whitespace-nowrap tabular-nums text-soft"
+        data-m={rollNote ? "roll" : undefined}
+        data-span={rollNote ? "0.4" : undefined}
+      >
+        {note}
+      </span>
     </>
   );
   const box = "flex items-baseline justify-between gap-6 py-[1.05rem]";
-  if (!href) return <li className={box}>{body}</li>;
+  if (!href) 
+    return (
+      <li data-m={motion}>
+        <div className={box}>{body}</div>
+      </li>
+    );
   return (
-    <li>
+    <li data-m={motion}>
       {href.startsWith("/") ? (
         <Link href={href} className={box}>
           {body}

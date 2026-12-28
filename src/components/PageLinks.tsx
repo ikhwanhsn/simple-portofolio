@@ -7,7 +7,7 @@ const PageLinks = ({ links }: { links: { href: string; label: string }[] }) => (
   >
     {links.map(({ href, label }) => (
       <Link key={href} href={href} className="inline-block py-1.5">
-        <span className="link">{label}</span>
+        <span className="link" data-t={label}>{label}</span>
       </Link>
     ))}
   </nav>

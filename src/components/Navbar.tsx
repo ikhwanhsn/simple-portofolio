@@ -24,7 +24,7 @@ const Navbar = () => {
           href="#contact"
           className="hover-hot py-2 font-medium sm:order-last sm:pl-2"
         >
-          Contact
+          <span data-t="Contact">Contact</span>
         </a>
         <nav aria-label="Main" className="w-full sm:ml-auto sm:w-auto">
           <ul className="flex justify-between sm:gap-8">
@@ -39,7 +39,7 @@ const Navbar = () => {
                     aria-current={active ? "page" : undefined}
                     className={`hover-hot inline-block py-2 font-medium ${active ? "text-hot" : ""}`}
                   >
-                    {item}
+                    <span data-t={item}>{item}</span>
                   </Link>
                 </li>
               );

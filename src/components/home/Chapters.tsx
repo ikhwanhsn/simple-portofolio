@@ -1,10 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import Still from "@/components/Still";
 import s from "./home.module.css";
 
 type Chapter = {
+  id: "syra" | "s3labs";
   org: string;
   title: string;
   url: string;
@@ -12,81 +9,86 @@ type Chapter = {
   since: string;
   agents: number;
   shot: string;
-  ring: "syra" | "s3labs";
 };
 
+/** The two companies. Behind them the ring stands up and lights their share. */
 const Chapters = ({
   chapters,
   total,
 }: {
   chapters: Chapter[];
   total: number;
-}) => {
-  const [active, setActive] = useState(0);
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const seen = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(Number((entry.target as HTMLElement).dataset.i));
-          }
-        }),
-      { rootMargin: "-55% 0px -44% 0px" },
-    );
-    root.current
-      ?.querySelectorAll("[data-i]")
-      .forEach((node) => seen.observe(node));
-    return () => seen.disconnect();
-  }, []);
-
-  return (
-    <div ref={root} className={s.chapters}>
-      <div className={s.stage} aria-hidden>
-        <div className={s.stack}>
-          {chapters.map((chapter, i) => (
-            <div key={chapter.org} data-on={i === active}>
-              <Still name={chapter.ring} alt="" width={1100} height={957} />
+}) => (
+  <div className={s.after}>
+    {chapters.map((chapter) => (
+      <article key={chapter.org} id={chapter.id} className={s.chapter}>
+        <div className={`shell ${s.pin}`}>
+          <picture className={s.key}>
+            <source
+              media="(max-aspect-ratio: 19/20)"
+              type="image/avif"
+              srcSet={`/film/${chapter.id}-t.avif`}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/film/${chapter.id}-w.avif`}
+              alt=""
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div className={s.panel}>
+            <div className={s.words}>
+              <div className={s.hold}>
+                <p className={s.count}>
+                  <b data-count={chapter.agents}>{chapter.agents}</b> of {total}{" "}
+                  agents
+                </p>
+                <h3
+                  className="display title-xl"
+                  data-m="slats"
+                  data-span="0.42"
+                >
+                  {chapter.org}
+                </h3>
+                <p className={s.role} data-m="roll" data-span="0.36">
+                  {chapter.title}, since {chapter.since}
+                </p>
+                <p className={s.about} data-m="light" data-span="0.5">
+                  {chapter.description}
+                </p>
+              </div>
             </div>
-          ))}
-        </div>
-        <p className={s.count}>
-          {chapters[active].agents} of {total} agents
-        </p>
-      </div>
-      <div className={s.panels}>
-        {chapters.map((chapter, i) => (
-          <article key={chapter.org} data-i={i} className={s.panel}>
-            <h3 className="display title-xl">{chapter.org}</h3>
-            <p className={s.role}>
-              {chapter.title}, since {chapter.since}
-            </p>
-            <p className={s.about}>{chapter.description}</p>
             <a
               href={chapter.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={s.screen}
+              className={`tilt ${s.screen}`}
+              data-m="louvre"
+              data-span="0.5"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={chapter.shot}
-                alt={`${chapter.org} website`}
-                width={1400}
-                height={777}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="hover-hot mt-3.5 inline-block font-medium">
-                Visit {chapter.org}
+              <span className="face">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={chapter.shot}
+                  alt={`${chapter.org} website`}
+                  width={1400}
+                  height={777}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="mt-3.5 inline-block font-medium">
+                <span data-t={`Visit ${chapter.org}`}>Visit {chapter.org}</span>
               </span>
             </a>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-};
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+);
 
 export default Chapters;

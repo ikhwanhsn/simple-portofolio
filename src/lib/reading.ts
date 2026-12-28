@@ -6,12 +6,13 @@ const countWords = (text: string) => plainText(text).split(/\s+/).length;
 export const paragraphLengths = (post: BlogPost) =>
   post.sections.flatMap((section) => section.paragraphs.map(countWords));
 
+export const sentences = (paragraph: string) =>
+  plainText(paragraph).split(/(?<=[.!?])\s+/);
+
 export const sentenceLengths = (post: BlogPost) =>
   post.sections.flatMap((section) =>
     section.paragraphs.flatMap((paragraph) =>
-      plainText(paragraph)
-        .split(/(?<=[.!?])\s+/)
-        .map(countWords),
+      sentences(paragraph).map(countWords),
     ),
   );
 

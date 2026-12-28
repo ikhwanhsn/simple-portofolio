@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHead from "@/components/PageHead";
+import Opening from "@/components/motion/Opening";
 import PageLinks from "@/components/PageLinks";
 import Fins from "@/components/Fins";
-import Still from "@/components/Still";
 import { getAllPosts, updatedLabel } from "@/data/blog";
 import { SITE_URL } from "@/data/profile";
 import { sentenceLengths, readingMinutes } from "@/lib/reading";
@@ -23,19 +22,15 @@ export const metadata: Metadata = {
 
 const BlogPage = () => (
   <main>
-    <PageHead
-      title="Notes from the build"
-      fit="macro"
-      art={<Still name="blog" alt="" width={1500} height={1000} priority />}
-    >
-      <p className="lede mt-6 max-w-[40ch]">
+    <Opening page="blog" still="deck" title="Notes from the build" move="riffle">
+      <p className="lede mt-6 max-w-[40ch]" data-m="part">
         Syra AI, S3Labs, agents that pay per call, and teaching Solana in
         Indonesia.
       </p>
-    </PageHead>
+    </Opening>
 
-    <div className="shell">
-      <ul className="rows mt-16 md:mt-24">
+    <div className="page-body shell">
+      <ul className="rows mt-16 md:mt-24" data-thread="after">
         {getAllPosts().map((post) => (
           <li key={post.slug}>
             <Link
@@ -44,7 +39,9 @@ const BlogPage = () => (
             >
               <span className="block">
                 <h2 className="display title-lg !leading-none">
-                  <span className="hover-hot">{post.title}</span>
+                  <span className="hover-hot block" data-m="riffle" data-span="0.36">
+                    {post.title}
+                  </span>
                 </h2>
                 <span className="mt-5 block max-w-[56ch]">{post.summary}</span>
                 <span className="mt-3 block text-soft">
@@ -54,7 +51,7 @@ const BlogPage = () => (
                   {readingMinutes(post)} min
                 </span>
               </span>
-              <Fins values={sentenceLengths(post)} className="h-20 md:h-32" />
+              <Fins values={sentenceLengths(post)} motion className="h-20 md:h-32" />
             </Link>
           </li>
         ))}

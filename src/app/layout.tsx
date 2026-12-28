@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
+import "@/components/motion/motion.css";
 import { sans } from "@/app/fonts";
 import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
+import Motion from "@/components/motion/Motion";
 import Navbar from "@/components/Navbar";
 import { email, profileLinks, telegram } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
@@ -149,6 +151,7 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
+        <Motion />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>

@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import Still from "@/components/Still";
+import { useRing } from "@/components/useRing";
+import { RING } from "@/lib/ring";
 
 type Org = {
   id: string;
@@ -15,49 +17,10 @@ type Org = {
   product: string;
   count: number;
   href: string;
+  /** First and one past the last blade. */
+  blades: [number, number];
 };
 type Agent = { name: string; role: string; org: string };
-
-const WIDTH = 1100;
-const HEIGHT = 957;
-const PICTURES = {
-  helix: "syra",
-  coo: "s3labs",
-  uof: "uof",
-  "other-group": "other",
-} as const;
-
-type Blades = {
-  ids: Uint8ClampedArray;
-  light: Uint8ClampedArray;
-  pixels: number[][];
-};
-
-const readPixels = async (src: string) => {
-  const image = new Image();
-  image.src = src;
-  await image.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) throw new Error("no 2d context");
-  context.drawImage(image, 0, 0, WIDTH, HEIGHT);
-  return context.getImageData(0, 0, WIDTH, HEIGHT).data;
-};
-
-/** blades.webp holds the blade number in red, and 255 in green where one is. */
-const loadBlades = async (): Promise<Blades> => {
-  const [ids, light] = await Promise.all([
-    readPixels("/ring/blades.webp"),
-    readPixels("/ring/steel.webp"),
-  ]);
-  const pixels: number[][] = Array.from({ length: 256 }, () => []);
-  for (let i = 0; i < ids.length; i += 4) {
-    if (ids[i + 1] > 128) pixels[ids[i]].push(i);
-  }
-  return { ids, light, pixels };
-};
 
 /** The ring as the staff list: every blade is one named agent. */
 const Workforce = ({
@@ -69,59 +32,45 @@ const Workforce = ({
   agents: Agent[];
   children: ReactNode;
 }) => {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const blades = useRef<Blades | null>(null);
-  const loading = useRef(false);
+  const { canvas, ring, arm } = useRing();
   const last = useRef<{ x: number; y: number } | null>(null);
-  const [armed, setArmed] = useState(false);
+  const greeted = useRef(false);
   const [org, setOrg] = useState<string | null>(null);
   const [blade, setBlade] = useState<number | null>(null);
 
   const pick = ({ x, y }: { x: number; y: number }) => {
     last.current = { x, y };
-    const ids = blades.current?.ids;
-    if (!ids) return;
-    const i = (Math.floor(y * HEIGHT) * WIDTH + Math.floor(x * WIDTH)) * 4;
-    setBlade(ids[i + 1] > 128 ? ids[i] : null);
-  };
-
-  const arm = () => {
-    setArmed(true);
-    if (loading.current) return;
-    loading.current = true;
-    loadBlades()
-      .then((loaded) => {
-        blades.current = loaded;
-        if (last.current) pick(last.current);
-      })
-      .catch(() => {
-        loading.current = false;
-      });
+    if (ring) setBlade(ring.at(x, y));
   };
 
   useEffect(() => {
-    const context = canvas.current?.getContext("2d");
-    if (!context) return;
-    context.clearRect(0, 0, WIDTH, HEIGHT);
-    if (blade == null || !blades.current) return;
-    const { light, pixels } = blades.current;
-    const frame = context.createImageData(WIDTH, HEIGHT);
-    for (const i of pixels[blade]) {
-      const level = 0.55 + (light[i] / 255) * 0.9;
-      frame.data[i] = 255 * Math.min(1, level);
-      frame.data[i + 1] = 74 * level;
-      frame.data[i + 2] = 18 * level;
-      frame.data[i + 3] = 255;
+    if (!ring) return;
+    if (!greeted.current) {
+      /* Roll call: the light goes once round the whole workforce. */
+      greeted.current = true;
+      ring.set(() => 1, 0, 0.006);
+      const rest = window.setTimeout(() => ring.set(() => 0, 0, 0.006), 380);
+      if (last.current) setBlade(ring.at(last.current.x, last.current.y));
+      return () => window.clearTimeout(rest);
     }
-    context.putImageData(frame, 0, 0);
-  }, [blade]);
+    const group = orgs.find((item) => item.id === org);
+    if (blade != null) {
+      ring.set((i) => {
+        const away = Math.min(Math.abs(i - blade), RING.blades - Math.abs(i - blade));
+        return away === 0 ? 1 : Math.exp(-away / 2.2) * 0.5;
+      });
+    } else if (group) {
+      const [from, to] = group.blades;
+      ring.set((i) => (i >= from && i < to ? 1 : 0), from, 0.004);
+    } else ring.set(() => 0);
+  }, [ring, blade, org, orgs]);
 
   const find = (event: PointerEvent<HTMLElement>) => {
     arm();
     const box = event.currentTarget.getBoundingClientRect();
     pick({
-      x: (event.clientX - box.left) / box.width,
-      y: (event.clientY - box.top) / box.height,
+      x: Math.min(0.999, Math.max(0, (event.clientX - box.left) / box.width)),
+      y: Math.min(0.999, Math.max(0, (event.clientY - box.top) / box.height)),
     });
   };
 
@@ -152,7 +101,7 @@ const Workforce = ({
                   </span>
                   <span className="ml-3 text-soft">{item.product}</span>
                 </span>
-                <span className="display title-md tabular-nums">
+                <span className="display title-md tabular-nums" data-m="roll">
                   {item.count}
                 </span>
               </a>
@@ -174,32 +123,13 @@ const Workforce = ({
           <Still
             name="steel"
             alt={`A ring of ${agents.length} metal blades, one for each agent`}
-            width={WIDTH}
-            height={HEIGHT}
+            width={RING.width}
+            height={RING.height}
             priority
             className="absolute inset-0"
           />
-          {armed
-            ? orgs.map((item) => (
-                <div
-                  key={item.id}
-                  className="absolute inset-0 transition-opacity duration-500"
-                  style={{ opacity: org === item.id ? 1 : 0 }}
-                >
-                  <Still
-                    name={PICTURES[item.id as keyof typeof PICTURES]}
-                    alt=""
-                    width={WIDTH}
-                    height={HEIGHT}
-                    priority
-                  />
-                </div>
-              ))
-            : null}
           <canvas
             ref={canvas}
-            width={WIDTH}
-            height={HEIGHT}
             aria-hidden
             className="absolute inset-0 size-full"
           />

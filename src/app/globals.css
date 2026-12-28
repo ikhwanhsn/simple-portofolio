@@ -21,6 +21,7 @@
     background: #000;
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -253,11 +254,6 @@
       animation-name: approach;
     }
 
-    .band img {
-      animation: pan linear both;
-      animation-timeline: view();
-    }
-
     .foot-ring {
       animation: rise linear both;
       animation-timeline: view();
@@ -283,16 +279,6 @@
 @keyframes approach {
   to {
     transform: scale(1.16);
-  }
-}
-
-@keyframes pan {
-  from {
-    object-position: 50% 0;
-  }
-
-  to {
-    object-position: 50% 100%;
   }
 }
 
@@ -340,16 +326,56 @@
   }
 }
 
-/* ---------- Full-width photograph inside a page ---------- */
+/* ---------- First screen of an inner page, over its film ---------- */
 
-.band {
+.opening {
   position: relative;
-  margin-top: clamp(4.5rem, 9vw, 9rem);
-  height: clamp(24rem, 78svh, 54rem);
-  overflow: clip;
+  z-index: 1;
 }
 
-.band img {
+.opening-body {
+  display: flex;
+  min-height: max(38rem, 100svh);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: 9rem clamp(1.75rem, 3.4vw, 3rem);
+  text-shadow: 0 0 1.5rem rgb(0 0 0 / 0.7);
+}
+
+.opening-body > * {
+  position: relative;
+}
+
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: max(38rem, 100svh);
+  background: linear-gradient(transparent 45%, rgb(0 0 0 / 0.7) 82%, #000);
+}
+
+.page-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- One blade becomes 256 ---------- */
+
+.one {
+  position: relative;
+  margin-top: clamp(4.5rem, 9vw, 9rem);
+}
+
+.one-pin {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: flex-end;
+  padding-bottom: clamp(1.75rem, 3.4vw, 3rem);
+}
+
+.one-pin picture,
+.one-pin img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -357,17 +383,92 @@
   object-fit: cover;
 }
 
-.band::after {
-  content: "";
+.one-words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-shadow: 0 0 1.5rem #000;
+}
+
+/* ---------- The ring beside the staff list ---------- */
+
+.roster-ring {
+  position: relative;
+  overflow: clip;
+}
+
+.roster-disc {
+  position: relative;
+  aspect-ratio: 1100 / 957;
+}
+
+.roster-disc img,
+.roster-disc canvas {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    #000,
-    transparent 22%,
-    transparent 45%,
-    rgb(0 0 0 / 0.75) 80%,
-    #000
-  );
+  width: 100%;
+  height: 100%;
+}
+
+.crew {
+  padding-top: clamp(4.5rem, 9vw, 9rem);
+}
+
+.crew-row {
+  transition: color 0.3s;
+}
+
+.crew-row[data-lit] .title-md {
+  color: rgb(var(--hot));
+}
+
+@media (max-width: 767px) {
+  .roster-ring {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-inline: calc(var(--edge) * -1);
+    padding-top: 3.25rem;
+    background: linear-gradient(#000 90%, transparent);
+  }
+
+  .roster-disc {
+    height: 25svh;
+    margin: 0 auto 1.75rem;
+  }
+
+  .crew {
+    scroll-margin-top: 22svh;
+  }
+}
+
+@media (min-width: 768px) {
+  .roster {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2rem, 5vw, 6rem);
+  }
+
+  .roster-ring {
+    position: sticky;
+    top: 0;
+    display: grid;
+    height: 100svh;
+    margin-left: calc(var(--edge) * -1);
+    place-items: center;
+    overflow: visible;
+  }
+
+  .roster-disc {
+    width: 100%;
+  }
+}
+
+/* ---------- An article read along its own chart ---------- */
+
+.reader {
+  --chart: clamp(7rem, 20vw, 19rem);
 }
 
 /* ---------- The blade as a chart ---------- */
