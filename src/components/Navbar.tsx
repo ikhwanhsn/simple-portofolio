@@ -22,7 +22,7 @@ const Navbar = () => {
         </Link>
         <a
           href="#contact"
-          className="hover-hot py-2 font-medium sm:order-last sm:-ml-6 sm:pl-2"
+          className="hover-hot py-2 font-medium sm:order-last sm:pl-2"
         >
           Contact
         </a>

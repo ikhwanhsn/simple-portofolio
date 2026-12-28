@@ -1,6 +1,11 @@
 import { getAllPosts } from "@/data/blog";
 import { getWorkforceTotals } from "@/data/agents";
-import { channels, collaboration, profileLinks } from "@/data/contact";
+import {
+  channels,
+  collaboration,
+  profileLinks,
+  telegram,
+} from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
 import { figures, recognition } from "@/data/proof";
 
@@ -174,9 +179,9 @@ ${influenceLines()}
 
 ## Contact
 
-${collaboration}
+${collaboration} Telegram is the best way to reach him.
 
-${channels.map((c) => `- [${c.label}](${c.href}): ${c.handle}`).join("\n")}
+${channels.map((c) => (c.href ? `- [${c.label}](${c.href}): ${c.handle}` : `- ${c.label}: ${c.handle}`)).join("\n")}
 
 ## Optional
 
@@ -201,7 +206,10 @@ export function buildLlmsFullTxt() {
     .join("\n");
 
   const projects = profile.projects
-    .map((p) => `- ${p.name} (${p.year}): ${p.description}${p.url ? ` ${p.url}` : ""}`)
+    .map(
+      (p) =>
+        `- ${p.name} (${p.year}): ${p.description}${p.url ? ` ${p.url}` : ""}`,
+    )
     .join("\n");
 
   const recognised = recognition
@@ -274,9 +282,9 @@ ${skills}
 
 ## Contact
 
-${collaboration}
+${collaboration} Telegram is the best way to reach him.
 
-${channels.map((c) => `- ${c.label}: ${c.handle} (${c.href})`).join("\n")}
+${channels.map((c) => `- ${c.label}: ${c.handle}${c.href ? ` (${c.href})` : ""}`).join("\n")}
 
 ## Products
 
@@ -321,8 +329,12 @@ export function buildProfileJson() {
     figures,
     blog: getBlogSummaries(),
     contact: Object.fromEntries(
-      channels.map((c) => [c.id, c.href.replace(/^mailto:/, "")]),
+      channels.map((c) => [
+        c.id,
+        c.href?.startsWith("https:") ? c.href : c.handle,
+      ]),
     ),
+    preferredContact: telegram.id,
     sameAs: profileLinks,
     url: SITE_URL,
     machineReadable: {

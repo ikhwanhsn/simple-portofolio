@@ -2,11 +2,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import FooterStatus from "@/components/FooterStatus";
 import Still from "@/components/Still";
-import { collaboration, email } from "@/data/contact";
-
-const collabMailto = `mailto:${email}?subject=${encodeURIComponent(
-  "Let's build together",
-)}&body=${encodeURIComponent("Hi Ikhwan,\n\nI'd like to collaborate on...")}`;
+import { collaboration, telegram } from "@/data/contact";
 
 const Footer = () => (
   <footer id="contact" className="relative isolate overflow-clip pt-[clamp(7rem,15vw,15rem)]">
@@ -22,7 +18,12 @@ const Footer = () => (
         {collaboration}
       </p>
       <h2 className="display mt-5 text-[clamp(2.75rem,8.2vw,10rem)] !leading-[0.92]">
-        <a href={collabMailto} className="hover-hot">
+        <a
+            href={telegram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover-hot"
+          >
           Build something with me.
         </a>
       </h2>

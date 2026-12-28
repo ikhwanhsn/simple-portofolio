@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
-import { collaboration } from "@/data/contact";
+import { collaboration, telegram } from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
 import { figures, recognition } from "@/data/proof";
@@ -258,8 +258,13 @@ const AboutPage = () => {
             {collaboration} If you have an idea, a product or an event, tell me
             about it.
           </p>
-          <a href="#contact" className="mt-6 inline-block py-1.5 font-medium">
-            <span className="link">Get in touch</span>
+          <a
+            href={telegram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block py-1.5 font-medium"
+          >
+            <span className="link">Message me on Telegram</span>
           </a>
         </section>
 

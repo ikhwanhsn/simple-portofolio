@@ -5,7 +5,7 @@ import { sans } from "@/app/fonts";
 import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { email, profileLinks } from "@/data/contact";
+import { email, profileLinks, telegram } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
 import { recognition } from "@/data/proof";
 
@@ -91,6 +91,12 @@ const jsonLd = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "ID",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Collaboration",
+    url: telegram.href,
+    email,
   },
   sameAs: profileLinks,
   knowsAbout: ["AI Agents", "Solana", "x402", "Web3", "Syra AI", "S3Labs"],

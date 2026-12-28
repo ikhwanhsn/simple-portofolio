@@ -7,7 +7,7 @@ import Ring from "@/components/home/Ring";
 import s from "@/components/home/home.module.css";
 import { getWorkforceTotals } from "@/data/agents";
 import { getAllPosts } from "@/data/blog";
-import { collaboration } from "@/data/contact";
+import { collaboration, telegram } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
 import { recognition } from "@/data/proof";
 
@@ -91,8 +91,13 @@ export default function Home() {
             <p>
               {collaboration}
               <br />
-              <a href="#contact" className="link font-medium">
-                Get in touch
+              <a
+                href={telegram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link font-medium"
+              >
+                Message me on Telegram
               </a>
             </p>
           </div>
