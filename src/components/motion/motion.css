@@ -1,0 +1,393 @@
+/* ---------- Pieces: copies of the text laid over the real text ---------- */
+
+.piece {
+  position: relative;
+}
+span.piece,
+a.piece {
+  display: inline-block;
+}
+.piece-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+}
+.piece-layer > span {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.piece[data-piece="cut"] {
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.piece[data-piece="cut"] > .piece-layer {
+  visibility: visible;
+  -webkit-text-fill-color: currentcolor;
+}
+.piece-cut {
+  position: absolute;
+  left: 50%;
+  top: -30%;
+  height: 160%;
+  width: 3px;
+  margin-left: -1px;
+  opacity: 0;
+  background: linear-gradient(transparent, rgb(var(--hot)) 25% 75%, transparent);
+  rotate: var(--cut, 28deg);
+}
+.piece-roll {
+  display: flex;
+  white-space: nowrap;
+}
+.piece-roll > span {
+  position: relative;
+  inset: auto;
+  display: block;
+  height: 1lh;
+  overflow: hidden;
+}
+.piece-roll > span > span {
+  display: block;
+  will-change: transform;
+}
+.piece-roll b {
+  display: block;
+  height: 1lh;
+  font-weight: inherit;
+}
+
+/* ---------- Pictures closed from blades ---------- */
+
+.tilt {
+  perspective: 60rem;
+}
+.tilt .face {
+  position: relative;
+  display: block;
+}
+.louvre {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+[data-piece="cut"] .louvre {
+  visibility: visible;
+}
+[data-piece="cut"] .face > img {
+  opacity: 0;
+}
+.louvre > i {
+  position: absolute;
+  inset-block: 0;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .tilt .face {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--out);
+  }
+  .tilt .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: linear-gradient(
+      105deg,
+      transparent calc(var(--sheen, 50%) - 14%),
+      rgb(255 236 220 / 0.2) var(--sheen, 50%),
+      transparent calc(var(--sheen, 50%) + 5%)
+    );
+  }
+  .tilt:hover .face::after {
+    opacity: 1;
+  }
+
+  /* ---------- Links are cut, then slide back into register ---------- */
+
+  [data-t] {
+    position: relative;
+    display: inline-block;
+  }
+  [data-t]::before,
+  [data-t]::after {
+    content: attr(data-t) / "";
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    color: rgb(var(--hot));
+    visibility: hidden;
+  }
+  [data-t]::before {
+    clip-path: polygon(-10% -10%, 110% -10%, 110% 38%, -10% 62%);
+  }
+  [data-t]::after {
+    clip-path: polygon(-10% 62%, 110% 38%, 110% 110%, -10% 110%);
+  }
+  @media (hover: hover) {
+    :is(a, button):hover [data-t] {
+      -webkit-text-fill-color: transparent;
+    }
+    :is(a, button):hover [data-t]::before,
+    :is(a, button):hover [data-t]::after {
+      visibility: visible;
+      -webkit-text-fill-color: currentcolor;
+      animation: register 0.45s var(--out) both;
+    }
+    :is(a, button):hover [data-t]::after {
+      --from: -0.55em;
+    }
+  }
+  :is(a, button):active {
+    opacity: 0.72;
+  }
+}
+
+@keyframes register {
+  from {
+    transform: translate3d(var(--from, 0.55em), 0, 0);
+  }
+}
+
+/* ---------- Pieces driven by --p, only once the page is running ---------- */
+
+[data-live] [data-m="light"] {
+  --at: calc(var(--p, 0) * 130%);
+  color: transparent;
+  background: linear-gradient(
+      100deg,
+      rgb(var(--lit, var(--text))) calc(var(--at) - 22%),
+      rgb(var(--hot)) calc(var(--at) - 6%),
+      rgb(var(--text) / 0.34) var(--at)
+    )
+    text;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-live] [data-m="light"][data-piece="rest"] {
+  color: rgb(var(--lit, var(--text)));
+  background: none;
+}
+[data-m="light"].text-soft {
+  --lit: var(--soft);
+}
+
+[data-live] [data-m="part"] {
+  transform: translate3d(calc(var(--q, 0) * -30vw), 0, 0);
+}
+[data-live] [data-m="part"] ~ [data-m="part"] {
+  transform: translate3d(calc(var(--q, 0) * 30vw), 0, 0);
+}
+
+[data-live] [data-m="depth"] {
+  transform: scale(calc(0.12 + 0.88 * var(--p, 0)));
+  opacity: calc(var(--p, 0) * 1.2 - 0.1);
+}
+
+/* A hot tip scribes the rule and uncovers the row behind it. */
+[data-live] .rows > li:not([data-m="hinge"]) {
+  overflow-x: clip;
+}
+[data-live] .rows > * {
+  position: relative;
+  border-top-color: transparent;
+}
+[data-live] .rows > ::before,
+[data-live] .rows > ::after {
+  pointer-events: none;
+}
+[data-live] .rows > *::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+[data-live] [data-m="scribe"]::before {
+  transform: scaleX(var(--p, 0));
+}
+[data-live] [data-m="scribe"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 82%, rgb(var(--hot)) 99%, #ffd9c4);
+  transform: translate3d(calc((var(--p, 0) - 1) * 100%), 0, 0);
+}
+[data-live] [data-m="scribe"][data-piece="rest"]::after {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+[data-live] [data-m="scribe"] > * {
+  clip-path: inset(-10% calc((1 - var(--p, 0)) * 100%) -10% -5%);
+}
+[data-live] [data-m="scribe"][data-piece="rest"] > * {
+  clip-path: none;
+}
+
+/* Rows swing down from their rule. */
+[data-live] [data-m="hinge"] {
+  transform-origin: 50% 0;
+  transform: perspective(70rem) rotateX(calc((1 - var(--p, 0)) * -86deg));
+  opacity: calc(var(--p, 0) * 2);
+}
+[data-live] [data-m="hinge"][data-piece="rest"] {
+  transform: none;
+}
+
+/* A closed stack that fans open. */
+[data-live] [data-m="fan"] > * {
+  transform-origin: 50% 0;
+  transform: perspective(70rem)
+    translate3d(0, calc((1 - var(--p, 0)) * var(--i, 0) * -88%), calc((1 - var(--p, 0)) * var(--i, 0) * -3rem))
+    rotateX(calc((1 - var(--p, 0)) * 38deg));
+  opacity: calc(1 - (1 - var(--p, 0)) * var(--i, 0) * 0.32);
+}
+[data-live] [data-m="fan"][data-piece="rest"] > * {
+  transform: none;
+}
+.rows > :nth-child(2) { --i: 1; }
+.rows > :nth-child(3) { --i: 2; }
+.rows > :nth-child(4) { --i: 3; }
+.rows > :nth-child(5) { --i: 4; }
+
+/* Bolts sliding home from alternate sides. */
+[data-live] [data-m="bolt"] {
+  overflow-x: clip;
+}
+[data-live] [data-m="bolt"] dd > * {
+  transform: translate3d(calc((1 - var(--p, 0)) * var(--side, 1) * (3rem + var(--n, 0) * 9rem)), 0, 0);
+}
+[data-live] [data-m="bolt"]:nth-child(even) {
+  --side: -1;
+}
+[data-m="bolt"] dd > :nth-child(1) { --n: 1; }
+[data-m="bolt"] dd > :nth-child(2) { --n: 2; }
+[data-m="bolt"] dd > :nth-child(3) { --n: 3; }
+[data-m="bolt"] dd > :nth-child(4) { --n: 4; }
+
+/* The rack: rows make room for the pointer. */
+[data-live] .rows > * > * {
+  transform: translate3d(var(--lean, 0), 0, 0);
+}
+[data-live] .rows > *::before {
+  transition: background 0.35s;
+}
+@media (hover: hover) {
+  [data-live] .rows > *:hover::before {
+    background: rgb(var(--hot));
+  }
+}
+
+/* A gauge under each label: how far through the section you are. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-m="tick"] > :is(h2, h3) {
+    align-self: start;
+  }
+  [data-m="tick"] > :is(h2, h3)::after {
+    content: "";
+    display: block;
+    width: min(100%, 7rem);
+    height: 2px;
+    margin-top: 0.7rem;
+    background: rgb(var(--hot));
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+  @media (min-width: 761px) {
+    [data-m="tick"] > :is(h2, h3) {
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+}
+
+/* The light stops here. */
+[data-live] [data-m="underline"] {
+  position: relative;
+}
+[data-live] [data-m="underline"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.12em;
+  height: 0.05em;
+  min-height: 3px;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, rgb(var(--hot)) 40%, #ffe1d0 50%, rgb(var(--hot)) 60%) 100% 0 / 300% 100%;
+  box-shadow: 0 0 1.4rem rgb(var(--hot) / 0.55);
+}
+[data-live] [data-m="underline"][data-piece="rest"]::after {
+  animation: pulse 3.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  55%,
+  to {
+    background-position: 0 0;
+  }
+}
+
+.thread {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ---------- Links stay in reach on the long home page ---------- */
+
+body:has(#open) > header {
+  position: fixed;
+}
+body:has(#open) > header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 0.86) 30%, transparent);
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  body:has(#open) > header nav {
+    transition: opacity 0.25s, visibility 0.25s, transform 0.45s var(--out);
+  }
+  [data-nav="away"] body:has(#open) > header nav {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.75rem);
+  }
+  [data-nav="away"] body:has(#open) > header nav:focus-within {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* The ring in the film takes the place of the photograph. */
+[data-film-f] .foot-ring {
+  visibility: hidden;
+}
+body:has(#open) > footer {
+  z-index: 1;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  body:has(#open) > footer {
+    scroll-margin-top: max(-13vw, -11rem);
+  }
+}
+[data-film-f] body:has(#open) > footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 25%, rgb(0 0 0 / 0.8) 85%);
+}

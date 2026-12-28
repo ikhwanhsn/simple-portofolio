@@ -1,40 +1,24 @@
+.main {
+  position: relative;
+}
+.open,
+.after {
+  position: relative;
+  z-index: 1;
+}
+
 .hero {
   position: relative;
   height: max(40rem, 100svh);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-.ring {
-  position: absolute;
-  aspect-ratio: 1440 / 1254;
-  height: 116%;
-  top: -7%;
-  right: max(-12vw, -14rem);
-}
-.ring img,
-.ring video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.ring video {
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-.ring video[data-live] {
-  opacity: 1;
 }
 .hero::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 55% 0 -30%;
   pointer-events: none;
-  background:
-    linear-gradient(rgb(0 0 0 / 0.75), transparent 13%),
-    linear-gradient(transparent 62%, rgb(0 0 0 / 0.82) 97%);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 55%, transparent);
 }
 .claim {
   text-shadow: 0 0 2.5rem rgb(0 0 0 / 0.55);
@@ -51,63 +35,71 @@
   max-width: 44ch;
 }
 
-.companies {
-  padding-top: clamp(6rem, 12vw, 12rem);
+.introText {
+  text-align: center;
+  padding-block: 6rem;
 }
-.chapters {
+.introText > p {
+  max-width: 15em;
+  margin-inline: auto;
+  font-size: clamp(1.7rem, 3.9vw, 4.4rem);
+  line-height: 1.04;
+  text-shadow: 0 0 2rem #000;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Companies ---------- */
+
+.chapter {
+  position: relative;
+  min-height: 100svh;
+}
+.pin {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   gap: clamp(2rem, 5vw, 6rem);
 }
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.stack {
-  position: relative;
-  aspect-ratio: 1100 / 957;
-  width: 118%;
-  margin-left: -20%;
-}
-.stack img {
-  width: 100%;
-  height: 100%;
-}
-.stack picture {
+.key {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s ease;
+  z-index: -1;
 }
-.stack div[data-on="true"] picture {
-  opacity: 1;
+.key img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel {
+  grid-column: 2;
+  padding-block: 5.5rem 3rem;
 }
 .count {
+  position: absolute;
+  left: var(--edge);
+  bottom: 2.25rem;
   color: rgb(var(--soft));
   font-variant-numeric: tabular-nums;
 }
-.panel {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 4rem;
+.count b {
+  color: rgb(var(--hot));
+  font-weight: 560;
 }
 .role {
   margin-top: 1rem;
   color: rgb(var(--soft));
 }
 .about {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   max-width: 46ch;
 }
 .screen {
   display: block;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
+  width: min(100%, 84svh);
 }
 .screen img {
   width: 100%;
@@ -120,51 +112,157 @@
   outline-color: rgb(var(--hot));
 }
 
-@media (max-width: 760px) {
-  .ring {
-    height: auto;
-    width: 148vw;
-    top: 5.5rem;
-    right: -30vw;
-  }
-  .sub {
+/* ---------- 17.7M ---------- */
+
+.number {
+  position: relative;
+  margin-top: clamp(4.5rem, 9vw, 9rem);
+}
+.numberPin {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(1.75rem, 3.4vw, 3rem);
+}
+.value {
+  position: absolute;
+  inset: 21% 0 auto;
+  text-align: center;
+  font-size: 21vw;
+}
+.value i {
+  font-style: normal;
+  color: rgb(var(--hot));
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  .sub,
+  .caption {
     flex-direction: column;
     align-items: start;
     gap: 1rem;
   }
-  .chapters {
+  .pin {
     display: block;
-  }
-  .stage {
-    height: auto;
-    margin-inline: calc(var(--edge) * -1);
-    background: #000;
-    z-index: 1;
-    padding-bottom: 0.75rem;
-  }
-  .stage::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: 2.5rem;
-    background: linear-gradient(#000, transparent);
-  }
-  .stack {
-    width: 92vw;
-    margin-inline: auto;
-    max-height: 38svh;
-  }
-  .stack img {
-    object-fit: contain;
-  }
-  .count {
-    padding-inline: var(--edge);
-    font-size: 0.9375rem;
+    padding-top: 50svh;
   }
   .panel {
-    min-height: 0;
-    padding-block: 3.5rem 7rem;
+    padding-block: 0 2rem;
   }
+  .count {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+  .role {
+    margin-top: 0.6rem;
+  }
+  .about {
+    margin-top: 0.9rem;
+  }
+  .screen {
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+  .value {
+    top: 34%;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .open {
+    height: calc(max(40rem, 100svh) + 200svh);
+  }
+  .intro {
+    position: absolute;
+    inset: 125svh 0 0;
+  }
+  .introPin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+  }
+  .chapter {
+    height: 200svh;
+  }
+  .chapter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 42%, rgb(0 0 0 / 0.78) 60%);
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .number {
+    height: 260svh;
+    margin-top: 40svh;
+    scroll-margin-top: -100svh;
+  }
+  .numberPin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .after {
+    margin-top: 32svh;
+  }
+
+  @media (max-width: 760px), (max-aspect-ratio: 19/20) {
+    .chapter {
+      height: auto;
+    }
+    .chapter::before {
+      content: none;
+    }
+    .pin {
+      position: relative;
+      height: auto;
+      padding-top: 0;
+    }
+    .words {
+      position: relative;
+      height: 165svh;
+    }
+    .hold {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-top: 52svh;
+      margin-inline: calc(var(--edge) * -1);
+      padding-inline: var(--edge);
+      background: linear-gradient(transparent 38%, #000 58%);
+    }
+    .screen {
+      margin-block: 0 22svh;
+      background: #000;
+      position: relative;
+      box-shadow: 100vmax 0 #000, -100vmax 0 #000;
+      clip-path: inset(0 -100vmax -20svh);
+    }
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 100% -100vmax auto;
+      height: 20svh;
+      background: linear-gradient(#000, transparent);
+    }
+  }
+}
+
+:global([data-film-b]) .chapter:first-child .key,
+:global([data-film-c]) .chapter + .chapter .key,
+:global([data-film-e]) .value {
+  visibility: hidden;
 }

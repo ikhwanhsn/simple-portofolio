@@ -9,8 +9,14 @@ const Contact = ({ className = "" }: { className?: string }) => (
       target="_blank"
       rel="noopener noreferrer"
       className="title-lg display hover-hot mt-2 inline-block"
+      data-thread="end"
+      data-m="underline"
+      data-span="0.4"
+      data-delay="0.22"
     >
-      {telegram.handle}
+      <span data-m="slats" data-span="0.4">
+        {telegram.handle}
+      </span>
     </a>
     <ul
       className="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
@@ -31,7 +37,9 @@ const Contact = ({ className = "" }: { className?: string }) => (
                     rel={external ? "noopener noreferrer" : undefined}
                     className="inline-block py-1.5 font-medium"
                   >
-                    <span className="link">{handle}</span>
+                    <span className="link" data-m="roll" data-span="0.14">
+                      {handle}
+                    </span>
                     <span className="sr-only"> on {label}</span>
                   </a>
                   {id === "email" ? (
