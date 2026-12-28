@@ -275,7 +275,8 @@ a.piece {
 [data-m="bolt"] dd > :nth-child(4) { --n: 4; }
 
 /* The rack: rows make room for the pointer. */
-[data-live] .rows > * > * {
+[data-live] .rows > li > * > :not(:last-child),
+[data-live] .rows > div > dd {
   transform: translate3d(var(--lean, 0), 0, 0);
 }
 [data-live] .rows > *::before {

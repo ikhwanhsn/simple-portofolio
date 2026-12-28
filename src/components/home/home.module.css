@@ -197,8 +197,10 @@
   .chapter::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 42%, rgb(0 0 0 / 0.78) 60%);
+    inset: -60svh 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 40%, rgb(0 0 0 / 0.78) 60%);
+    mask-image: linear-gradient(transparent, #000 60svh);
   }
   .pin {
     position: sticky;
@@ -216,7 +218,7 @@
     height: 100svh;
   }
   .after {
-    margin-top: 32svh;
+    margin-top: 44svh;
   }
 
   @media (max-width: 760px), (max-aspect-ratio: 19/20) {

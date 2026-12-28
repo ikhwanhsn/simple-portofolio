@@ -27,7 +27,7 @@ const SCENES: Scene[] = [
   { id: "A", at: "#open", from: [0, 0], to: [1, 1], beats: [[0, 0], [0.34, 0.4], [1, 0.95]] },
   { id: "B", at: "#syra", from: [0, 0.95], to: [0, -0.3], fade: [0.25, 0], hold: true },
   { id: "C", at: "#s3labs", from: [0, 0.9], to: [0, -0.3], hold: true },
-  { id: "D", at: "#s3labs", from: [1, 1.05], to: [1, 0.05], fade: [0, 0.4] },
+  { id: "D", at: "#s3labs", from: [1, 1.05], to: [1, 0.05], fade: [0, 0.6] },
   {
     id: "E",
     at: "#influence",
@@ -335,7 +335,8 @@ export const startStage = (backdrop: HTMLElement) => {
         const at = current.id === "A" && raw < 0.04 ? u : u - breath * clamp(raw * 8);
         if (film.draw(current.id, at, direction)) {
           backdrop.dataset.film = "";
-          root.dataset[`film${current.id}`] = "";
+          for (const scene of scenes)
+            if (scene.y0 <= y) root.dataset[`film${scene.id}`] = "";
         } else if (shownScene !== current.id) shown = 0;
         else shown = Math.min(shown, 1);
         if (shown) shownScene = current.id;
