@@ -1,9 +1,65 @@
 import Row from "@/components/Row";
 import Still from "@/components/Still";
-import { influence } from "@/data/influence";
+import {
+  influence,
+  influencePeriod,
+  type InfluenceEntry,
+} from "@/data/influence";
 
-const current = influence.roles.filter((role) => role.current);
-const past = influence.roles.filter((role) => !role.current);
+const current = influence.filter((entry) => entry.current);
+const helped = influence.filter((entry) => !entry.current);
+
+const Feature = ({ entry }: { entry: InfluenceEntry }) => {
+  const name = `${entry.org} ${entry.title}`;
+  return (
+    <div>
+      <h4 className="display title-lg">
+        {entry.url ? (
+          <a
+            href={entry.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover-hot"
+          >
+            {name}
+          </a>
+        ) : (
+          name
+        )}
+      </h4>
+      <p className="mt-4 text-soft">{influencePeriod(entry)}</p>
+      <p className="lede mt-5 max-w-[46ch]">{entry.description}</p>
+    </div>
+  );
+};
+
+const Entries = ({ entries }: { entries: InfluenceEntry[] }) => {
+  const rows = entries.filter((entry) => !entry.featured);
+  return (
+    <div className="space-y-14">
+      {entries
+        .filter((entry) => entry.featured)
+        .map((entry) => (
+          <Feature key={entry.org} entry={entry} />
+        ))}
+      {rows.length > 0 ? (
+        <ul className="rows">
+          {rows.map((entry) => (
+            <Row
+              key={entry.org}
+              name={`${entry.org} ${entry.title}`}
+              note={influencePeriod(entry)}
+              href={entry.url}
+              image={entry.image}
+            >
+              {entry.description}
+            </Row>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+};
 
 const Influence = () => (
   <section id="influence" aria-labelledby="influence-title">
@@ -23,60 +79,12 @@ const Influence = () => (
     <div className="shell">
       <div className="split !mt-[clamp(2.5rem,5vw,5rem)]">
         <h3>Now</h3>
-        <div className="space-y-12">
-          {current.map((role) => (
-            <div key={role.org}>
-              <h4 className="display title-lg">
-                <a
-                  href={role.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover-hot"
-                >
-                  {role.org} {role.title}
-                </a>
-              </h4>
-              <p className="mt-4 text-soft">Since {role.period}</p>
-              <p className="lede mt-5 max-w-[46ch]">{role.description}</p>
-            </div>
-          ))}
-        </div>
+        <Entries entries={current} />
       </div>
-
       <div className="split">
-        <h3>Before</h3>
-        <ul className="rows">
-          {past.map((role) => (
-            <Row
-              key={role.org}
-              name={`${role.title}, ${role.org}`}
-              note={role.period}
-              href={role.url}
-            >
-              {role.description}
-            </Row>
-          ))}
-        </ul>
+        <h3>Projects I&rsquo;ve helped</h3>
+        <Entries entries={helped} />
       </div>
-
-      {influence.projects.length > 0 ? (
-        <div className="split">
-          <h3>Projects I&rsquo;ve helped</h3>
-          <ul className="rows">
-            {influence.projects.map((project) => (
-              <Row
-                key={project.name}
-                name={project.name}
-                note={project.year}
-                href={project.url}
-                image={project.image}
-              >
-                {project.contribution}
-              </Row>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </div>
   </section>
 );

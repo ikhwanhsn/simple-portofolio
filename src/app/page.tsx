@@ -41,10 +41,6 @@ const featured = companies
 
 const others = companies.filter((company) => !company.featured);
 
-const earlier = profile.projects.filter(
-  (project) => !profile.roles.some((role) => role.org === project.name),
-);
-
 const skillLinks: Record<string, string> = {
   "Next.js": "https://nextjs.org/",
   React: "https://react.dev/",
@@ -82,12 +78,14 @@ export default function Home() {
           </h1>
           <div className={s.sub}>
             <p>
-              I&rsquo;m {profile.name}, founder of Syra AI and CTO of S3Labs.
+              I&rsquo;m {profile.name}, founder of Syra AI and founder &amp; CTO
+              of S3Labs.
               I&rsquo;m also an{" "}
               <a href="#influence" className="link">
                 influencer
               </a>
-              : Capy AI Ambassador today, mentor to web3 builders before that.
+              : Capy AI Ambassador today, mentor and judge for web3 builders
+              before that.
             </p>
             <p>
               {agents} blades, one for each agent.
@@ -103,6 +101,18 @@ export default function Home() {
           <h2 id="founder" className="font-medium text-soft">
             Founder
           </h2>
+          <p className="lede mt-4 max-w-[34ch]">
+            Two companies, and a team win at{" "}
+            <a
+              href={profile.misc[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              Startup Village Bogor
+            </a>{" "}
+            in March 2026.
+          </p>
           <Chapters chapters={featured} total={agents} />
         </div>
         <div className="shell">
@@ -117,6 +127,21 @@ export default function Home() {
                   href={company.url}
                 >
                   {company.description}
+                </Row>
+              ))}
+            </ul>
+          </div>
+          <div className="split">
+            <h3>Milestones</h3>
+            <ul className="rows">
+              {profile.misc.map((item) => (
+                <Row
+                  key={item.title}
+                  name={item.title}
+                  note={item.year}
+                  href={item.url}
+                >
+                  {"description" in item ? item.description : null}
                 </Row>
               ))}
             </ul>
@@ -147,36 +172,6 @@ export default function Home() {
             </Link>
           </div>
         </section>
-        <section className="split">
-          <h2>Earlier work</h2>
-          <ul className="rows">
-            {earlier.map((project) => (
-              <Row
-                key={project.name}
-                name={project.name}
-                note={project.year}
-                href={project.url}
-              >
-                {project.description}
-              </Row>
-            ))}
-          </ul>
-        </section>
-
-        <section className="split">
-          <h2>Milestones</h2>
-          <ul className="rows">
-            {profile.misc.map((item) => (
-              <Row
-                key={item.title}
-                name={item.title}
-                note={item.year}
-                href={item.url}
-              />
-            ))}
-          </ul>
-        </section>
-
         <section className="split">
           <h2>Before agents</h2>
           <ul className="rows">

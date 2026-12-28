@@ -1,6 +1,6 @@
 import { getAllPosts } from "@/data/blog";
 import { getWorkforceTotals } from "@/data/agents";
-import { influence } from "@/data/influence";
+import { influence, influencePeriod } from "@/data/influence";
 
 export const SITE_URL = "https://ikhwanhsn.site";
 
@@ -9,7 +9,7 @@ const workforceTotals = getWorkforceTotals();
 export const profile = {
   name: "Ikhwanul Husna",
   tagline: "Founder and influencer in web3 and AI",
-  positions: "Founder of Syra AI. CTO of S3Labs. Capy AI Ambassador.",
+  positions: "Founder of Syra AI. Founder & CTO of S3Labs. Capy AI Ambassador.",
   thesis: "Scale with agents, not headcount",
   location: "Indonesia",
   workforce: {
@@ -27,7 +27,7 @@ export const profile = {
         "Machine money for agents on Solana. Agents pay per call in USDC over x402, and the Syra terminal covers trades, liquidity and token research within your limits.",
     },
     {
-      title: "CTO",
+      title: "Founder & CTO",
       org: "S3Labs",
       url: "https://s3labs.xyz/",
       featured: true,
@@ -45,16 +45,15 @@ export const profile = {
   ],
   summary: [
     "I build companies in web3 and AI: Syra AI, machine money for agents on Solana, and S3Labs, a Web3 studio for Indonesian Solana builders.",
-    "The other half of my work is public. I am a Capy AI Ambassador, and I have mentored at Dev3pack Indonesia and Jateng Menyala x Pintu.",
+    "The other half of my work is public. I am a Capy AI Ambassador, a member of Superteam Indonesia, and I have been a mentor and judge for Dev3pack and a mentor at Jateng Menyala x Pintu.",
   ],
   agents: [
     { name: "Syra AI", role: "Founder", url: "https://www.syraa.fun/" },
-    { name: "S3Labs", role: "CTO", url: "https://s3labs.xyz/" },
+    { name: "S3Labs", role: "Founder & CTO", url: "https://s3labs.xyz/" },
     { name: "Agentrail", role: "Founder", url: "https://agentrail.fun/" },
   ],
   experience: [
     { name: "Wecash", year: "2025", url: "https://wecash.ai/" },
-    { name: "Tabriiz", year: "2025", url: null },
     { name: "Nova Capital", year: "2024", url: null },
     { name: "Dry Code", year: "2023", url: null },
   ],
@@ -80,29 +79,15 @@ export const profile = {
       description:
         "Agent-native build studio. MCP servers, x402 paywalls, Solana agent dApps and AI integrations. Fixed scope, shipped in weeks.",
     },
-    {
-      name: "Tabriiz Crowdfunding",
-      year: "2025",
-      url: null,
-      description:
-        "Web3 crowdfunding dApp with Next.js, Express, and Ethereum smart contracts. Top 30 of 2,000 at a global hackathon.",
-    },
-    {
-      name: "Nation Trading",
-      year: "2025",
-      url: null,
-      description:
-        "On-chain trading dApp for nation-style markets. DeFi UX built for live execution.",
-    },
-    {
-      name: "GoUMKM",
-      year: "2024",
-      url: null,
-      description:
-        "Digital marketplace for local SMEs, funded under Indonesia's PKM-PI program.",
-    },
   ],
   misc: [
+    {
+      title: "1st place, Consumer Apps track, Startup Village Bogor 2026",
+      year: "Mar 2026",
+      url: "https://usm.ac.id/id/mahasiswa-ftik-usm-tembus-pengembang-blockchain-internasional-di-solana-startup-village-2026/",
+      description:
+        "Superteam Indonesia's Ideathon, won with Warung Agent, an AI shopping agent used through chat, built by a team of four.",
+    },
     {
       title: "Colosseum Agent Hackathon (Syra)",
       year: "2026",
@@ -182,16 +167,12 @@ export function getBlogSummaries() {
 }
 
 const influenceLines = () =>
-  [
-    ...influence.roles.map(
-      (role) =>
-        `- ${role.org} ${role.title} (${role.current ? "current, since " : ""}${role.period}): ${role.description} ${role.url}`,
-    ),
-    ...influence.projects.map(
-      (project) =>
-        `- Helped ${project.name} (${project.year}): ${project.contribution}${project.url ? ` ${project.url}` : ""}`,
-    ),
-  ].join("\n");
+  influence
+    .map(
+      (entry) =>
+        `- ${entry.org} ${entry.title} (${influencePeriod(entry)}): ${entry.description}${entry.url ? ` ${entry.url}` : ""}`,
+    )
+    .join("\n");
 
 export function buildLlmsTxt() {
   return `# ${profile.name}
@@ -258,7 +239,7 @@ export function buildLlmsFullTxt() {
     .join("\n");
 
   const misc = profile.misc
-    .map((m) => `- ${m.title} (${m.year})${m.url ? `: ${m.url}` : ""}`)
+    .map((m) => `- ${m.title} (${m.year})${"description" in m ? `: ${m.description}` : ""}${m.url ? `: ${m.url}` : ""}`)
     .join("\n");
 
   const blog = getBlogSummaries()
@@ -275,7 +256,7 @@ export function buildLlmsFullTxt() {
 - Location: ${profile.location}
 - Tagline: ${profile.tagline}
 - Thesis: ${profile.thesis}
-- Roles: Founder of Syra AI; CTO of S3Labs; Capy AI Ambassador; Founder of Agentrail
+- Roles: Founder of Syra AI; Founder & CTO of S3Labs; Capy AI Ambassador; Founder of Agentrail
 
 ## Summary
 
@@ -361,10 +342,7 @@ export function buildProfileJson() {
     id: `${SITE_URL}/profile.json`,
     type: "Person",
     ...profile,
-    influence: {
-      roles: influence.roles,
-      ...(influence.projects.length > 0 && { projects: influence.projects }),
-    },
+    influence,
     blog: getBlogSummaries(),
     sameAs: [
       profile.contact.linkedin,

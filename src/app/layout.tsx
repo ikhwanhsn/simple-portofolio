@@ -78,11 +78,13 @@ const jsonLd = {
   image: `${SITE_URL}/og.png`,
   jobTitle: [
     "Founder of Syra AI",
-    "CTO of S3Labs",
+    "Founder & CTO of S3Labs",
     "Capy AI Ambassador",
     "Founder of Agentrail",
   ],
   description,
+  memberOf: { "@type": "Organization", name: "Superteam Indonesia" },
+  award: profile.misc[0].title,
   email: profile.contact.email,
   address: {
     "@type": "PostalAddress",

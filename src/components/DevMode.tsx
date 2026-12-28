@@ -45,7 +45,7 @@ const HELP = [
 
 const whoami = [
   "name:     Ikhwanul Husna",
-  "roles:    Founder @ Syra AI · CTO @ S3Labs · Ambassador @ Capy AI",
+  "roles:    Founder @ Syra AI · Founder & CTO @ S3Labs · Ambassador @ Capy AI",
   "mode:     one human, agent-native ops",
   "stack:    solana · agents · x402 · web3",
 ];

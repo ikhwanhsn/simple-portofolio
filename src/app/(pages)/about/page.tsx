@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
-import { influence } from "@/data/influence";
+import { influence, influencePeriod } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 
 const experienceNotes: Record<string, string> = {
   Wecash: "Sharpened how I ship money products under real user pressure",
-  Tabriiz: "Taught me Web3 fundraising UX and hackathon-speed execution",
   "Nova Capital":
     "Pushed me deeper into capital, markets, and operator judgment",
   "Dry Code": "Where I learned to ship software as a craft, not a demo",
@@ -151,15 +150,14 @@ const AboutPage = () => {
               who build.
             </p>
             <ul className="rows mt-10">
-              {influence.roles.map((role) => (
+              {influence.map((role) => (
                 <Row
                   key={role.org}
                   name={role.org}
                   note={role.title}
                   href={role.url}
                 >
-                  {role.current ? "Since " : ""}
-                  {role.period}. {role.description}
+                  {influencePeriod(role)}. {role.description}
                 </Row>
               ))}
             </ul>

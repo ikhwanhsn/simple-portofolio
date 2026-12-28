@@ -3,7 +3,7 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
-import { influence } from "@/data/influence";
+import { influence, influencePeriod } from "@/data/influence";
 import { now } from "@/data/now";
 import { SITE_URL, profile } from "@/data/profile";
 
@@ -65,13 +65,13 @@ const NowPage = () => (
       <section className="split">
         <h2>Influence</h2>
         <ul className="rows">
-          {influence.roles
+          {influence
             .filter((role) => role.current)
             .map((role) => (
               <Row
                 key={role.org}
                 name={`${role.org} ${role.title}`}
-                note={`Since ${role.period}`}
+                note={influencePeriod(role)}
                 href={role.url}
               >
                 {role.description}
