@@ -162,7 +162,7 @@ const AboutPage = () => {
 
         <section className="split">
           <h2>Syra in numbers</h2>
-          <Figures figures={figures.syra} note="Reported by Syra" />
+          <Figures figures={figures.syra} note={`Reported by Syra, as of ${figures.syra[0].asOf}`} />
         </section>
 
         <section className="split">

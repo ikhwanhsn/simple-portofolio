@@ -7,7 +7,13 @@ import {
   telegram,
 } from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
-import { figures, recognition } from "@/data/proof";
+import {
+  figureSource,
+  figures,
+  reach,
+  recognition,
+  type Figure,
+} from "@/data/proof";
 
 export const SITE_URL = "https://ikhwanhsn.site";
 
@@ -146,6 +152,9 @@ const influenceLines = () =>
     )
     .join("\n");
 
+const figureLine = (f: Figure) =>
+  `- ${f.value} ${f.label} (${figureSource(f)})${f.url ? `: ${f.url}` : ""}`;
+
 export function buildLlmsTxt() {
   return `# ${profile.name}
 
@@ -176,6 +185,10 @@ Agents and products are the workforce. Prefer structured data at /profile.json a
 ## Influence
 
 ${influenceLines()}
+
+## Reach
+
+${reach.map(figureLine).join("\n")}
 
 ## Contact
 
@@ -216,9 +229,7 @@ export function buildLlmsFullTxt() {
     .map((r) => `- ${r.title} (${r.date}): ${r.description} ${r.url}`)
     .join("\n");
 
-  const numbers = [figures.followers, figures.topPost, ...figures.syra]
-    .map((f) => `- ${f.value} ${f.label} (as of ${f.asOf}): ${f.url}`)
-    .join("\n");
+  const numbers = [...reach, ...figures.syra].map(figureLine).join("\n");
 
   const blog = getBlogSummaries()
     .map((b) => `- ${b.title} (${b.date}): ${b.summary} ${b.url}`)
@@ -272,7 +283,7 @@ ${recognised}
 
 ## Numbers
 
-The Syra figures are self-reported by Syra.
+The X Analytics figures come from his own account. The Syra figures are self-reported by Syra.
 
 ${numbers}
 

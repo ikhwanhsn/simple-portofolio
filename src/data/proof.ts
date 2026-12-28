@@ -11,7 +11,9 @@ export type Figure = {
   label: string;
   /** The day the number was read or published. Update it with the value. */
   asOf: string;
-  url: string;
+  /** Named when the number has no public page to link to. */
+  source?: string;
+  url: string | null;
 };
 
 export const recognition: Recognition[] = [
@@ -41,21 +43,30 @@ export const recognition: Recognition[] = [
 
 /** Every number on the site that moves. */
 export const figures: {
+  impressions: Figure;
+  engagements: Figure;
   followers: Figure;
-  topPost: Figure;
   syra: Figure[];
 } = {
+  impressions: {
+    value: "17.7M",
+    label: "impressions on X",
+    asOf: "28 Dec 2026",
+    source: "X Analytics, last 12 months",
+    url: null,
+  },
+  engagements: {
+    value: "503.3K",
+    label: "engagements on X",
+    asOf: "28 Dec 2026",
+    source: "X Analytics, last 12 months",
+    url: null,
+  },
   followers: {
     value: "9,525",
     label: "followers on X",
     asOf: "28 Dec 2026",
     url: "https://x.com/Ikhwanhsn",
-  },
-  topPost: {
-    value: "840K",
-    label: "views on one post, a list of remote job resources",
-    asOf: "28 Dec 2026",
-    url: "https://x.com/Ikhwanhsn/status/2129486493920231807",
   },
   syra: [
     ["3,044", "LP agent accounts"],
@@ -68,3 +79,12 @@ export const figures: {
     url: "https://x.com/syra_agent/status/2134672974532026560",
   })),
 };
+
+export const reach = [
+  figures.impressions,
+  figures.engagements,
+  figures.followers,
+];
+
+export const figureSource = ({ source, asOf }: Figure) =>
+  source ? `${source}, as of ${asOf}` : `As of ${asOf}`;

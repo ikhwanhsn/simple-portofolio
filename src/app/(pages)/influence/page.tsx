@@ -6,7 +6,7 @@ import PageLinks from "@/components/PageLinks";
 import Still from "@/components/Still";
 import { influence, influenceGroups } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
-import { figures } from "@/data/proof";
+import { figureSource, figures, reach } from "@/data/proof";
 
 const description = `Where ${profile.name} speaks, mentors and teaches in web3 and AI: Capy AI Ambassador, Dev3pack mentor and judge, and more.`;
 
@@ -35,7 +35,10 @@ const InfluencePage = () => (
     <div className="shell">
       <section className="split">
         <h2>Reach</h2>
-        <Figures figures={[figures.followers, figures.topPost]} />
+        <Figures
+          figures={reach}
+          note={`${figureSource(figures.impressions)}. Followers counted on ${figures.followers.asOf}.`}
+        />
       </section>
 
       {influenceGroups.map((group) => (

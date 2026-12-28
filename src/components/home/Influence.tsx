@@ -2,9 +2,9 @@ import Link from "next/link";
 import InfluenceEntries from "@/components/InfluenceEntries";
 import Still from "@/components/Still";
 import { influence, influenceGroups } from "@/data/influence";
-import { figures } from "@/data/proof";
+import { figureSource, figures } from "@/data/proof";
 
-const { followers } = figures;
+const { impressions } = figures;
 
 const Influence = () => (
   <section id="influence" aria-labelledby="influence-title">
@@ -18,8 +18,12 @@ const Influence = () => (
           The other half of my work is public: speaking for tools I use, and
           mentoring people who build.
         </p>
-        <p className="mt-4 text-soft">
-          {followers.value} {followers.label}, as of {followers.asOf}
+        <p className="mt-8">
+          <span className="display title-lg block tabular-nums">
+            {impressions.value}
+          </span>
+          <span className="mt-2 block">{impressions.label}</span>
+          <span className="block text-soft">{figureSource(impressions)}</span>
         </p>
       </div>
     </div>
