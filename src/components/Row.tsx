@@ -6,16 +6,30 @@ const Row = ({
   name,
   note,
   href,
+  image,
   children,
 }: {
   name: string;
   note: string;
   href?: string | null;
+  image?: string;
   children?: ReactNode;
 }) => {
   const body = (
     <>
-      <span>
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={image}
+          alt=""
+          width={56}
+          height={56}
+          loading="lazy"
+          decoding="async"
+          className="size-14 shrink-0 self-start object-cover"
+        />
+      ) : null}
+      <span className={image ? "grow" : undefined}>
         <span className={`title-md font-medium ${href ? "hover-hot" : ""}`}>
           {name}
         </span>

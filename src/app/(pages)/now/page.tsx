@@ -3,6 +3,7 @@ import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
+import { influence, influencePeriod } from "@/data/influence";
 import { now } from "@/data/now";
 import { SITE_URL, profile } from "@/data/profile";
 
@@ -62,6 +63,24 @@ const NowPage = () => (
       </section>
 
       <section className="split">
+        <h2>Influence</h2>
+        <ul className="rows">
+          {influence
+            .filter((role) => role.group === "now")
+            .map((role) => (
+              <Row
+                key={role.org}
+                name={`${role.org} ${role.title}`}
+                note={influencePeriod(role)}
+                href={role.url}
+              >
+                {role.description}
+              </Row>
+            ))}
+        </ul>
+      </section>
+
+      <section className="split">
         <h2>Thinking about</h2>
         <ul className="rows">
           {now.reading.map((item) => (
@@ -71,7 +90,7 @@ const NowPage = () => (
       </section>
 
       <section className="split">
-        <h2>Open to</h2>
+        <h2>Collaboration</h2>
         <p className="lede max-w-[46ch]">{now.openTo}</p>
       </section>
 

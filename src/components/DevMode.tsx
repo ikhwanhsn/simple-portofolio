@@ -45,7 +45,7 @@ const HELP = [
 
 const whoami = [
   "name:     Ikhwanul Husna",
-  "roles:    Founder @ Syra AI · Agentrail · CTO @ S3Labs",
+  "roles:    Founder @ Syra AI · Founder & CTO @ S3Labs · Ambassador @ Capy AI",
   "mode:     one human, agent-native ops",
   "stack:    solana · agents · x402 · web3",
 ];
@@ -59,9 +59,9 @@ const agentLines = [
 ];
 
 const syra = [
-  "Syra AI: agent-native company OS.",
+  "Syra AI: machine money for agents on Solana.",
+  "S3Labs: Web3 studio for Indonesian Solana builders.",
   "Agentrail: build studio for MCP / x402 / Solana.",
-  "S3Labs: builder ecosystem + infra.",
   "Thesis: scale with agents, not headcount.",
 ];
 

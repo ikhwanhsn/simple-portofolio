@@ -5,13 +5,14 @@ import { sans } from "@/app/fonts";
 import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { email, profileLinks, telegram } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
+import { recognition } from "@/data/proof";
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
-const title = "Ikhwanul Husna | Founder of Syra AI · Agentrail · CTO of S3Labs";
-const description =
-  "Building AI products end to end, from idea to launch. Founder of Syra AI and Agentrail. CTO of S3Labs. Scale with agents, not headcount.";
+const title = `${profile.name} | ${profile.tagline}`;
+const description = `${profile.name} is a founder and influencer in web3 and AI. ${profile.positions}`;
 const ogImageAlt = `${profile.name} · ${profile.tagline}`;
 const ogImage = {
   url: "/og.png",
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
     "Ikhwanul Husna",
     "Syra AI",
     "S3Labs",
+    "Capy AI Ambassador",
+    "web3 influencer",
+    "AI influencer",
     "AI agents",
     "Solana",
     "x402",
@@ -74,19 +78,27 @@ const jsonLd = {
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}/og.png`,
-  jobTitle: ["Founder of Syra AI", "Founder of Agentrail", "CTO of S3Labs"],
-  description: profile.tagline,
-  email: profile.contact.email,
+  jobTitle: [
+    "Founder of Syra AI",
+    "Founder & CTO of S3Labs",
+    "Capy AI Ambassador",
+    "Founder of Agentrail",
+  ],
+  description,
+  memberOf: { "@type": "Organization", name: "Superteam Indonesia" },
+  award: recognition[0].title,
+  email,
   address: {
     "@type": "PostalAddress",
     addressCountry: "ID",
   },
-  sameAs: [
-    profile.contact.linkedin,
-    profile.contact.x,
-    profile.contact.telegram,
-    profile.contact.instagram,
-  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Collaboration",
+    url: telegram.href,
+    email,
+  },
+  sameAs: profileLinks,
   knowsAbout: ["AI Agents", "Solana", "x402", "Web3", "Syra AI", "S3Labs"],
 };
 

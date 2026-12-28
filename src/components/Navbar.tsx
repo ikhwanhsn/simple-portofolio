@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 
-const links = ["About", "Blog", "Agents", "Now", "Assets"] as const;
+const links = ["About", "Influence", "Blog", "Agents", "Now", "Assets"] as const;
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -20,14 +20,23 @@ const Navbar = () => {
           <BrandMark className="size-8" title="" />
           Ikhwanul Husna
         </Link>
-        <nav aria-label="Main" className="w-full sm:w-auto">
+        <a
+          href="#contact"
+          className="hover-hot py-2 font-medium sm:order-last sm:pl-2"
+        >
+          Contact
+        </a>
+        <nav aria-label="Main" className="w-full sm:ml-auto sm:w-auto">
           <ul className="flex justify-between sm:gap-8">
             {links.map((item) => {
               const href = `/${item.toLowerCase()}`;
               const active =
                 pathname === href || pathname.startsWith(`${href}/`);
               return (
-                <li key={item}>
+                <li
+                  key={item}
+                  className={item === "Now" ? "max-[379px]:hidden" : undefined}
+                >
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}

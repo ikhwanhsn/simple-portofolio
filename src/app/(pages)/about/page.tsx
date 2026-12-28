@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Contact from "@/components/Contact";
+import Figures from "@/components/Figures";
 import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
+import { collaboration, telegram } from "@/data/contact";
+import { influence, influencePeriod } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
+import { figures, recognition } from "@/data/proof";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${profile.tagline}. Founder of Syra AI and Agentrail. CTO of S3Labs. ${profile.thesis}.`,
+  description: `${profile.tagline}. ${profile.positions} ${profile.thesis}.`,
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     title: "About",
-    description: `${profile.tagline}. Founder of Syra AI and Agentrail. CTO of S3Labs. ${profile.thesis}.`,
+    description: `${profile.tagline}. ${profile.positions} ${profile.thesis}.`,
     url: `${SITE_URL}/about`,
   },
 };
 
 const experienceNotes: Record<string, string> = {
   Wecash: "Sharpened how I ship money products under real user pressure",
-  Tabriiz: "Taught me Web3 fundraising UX and hackathon-speed execution",
   "Nova Capital":
     "Pushed me deeper into capital, markets, and operator judgment",
   "Dry Code": "Where I learned to ship software as a craft, not a demo",
@@ -35,8 +37,8 @@ const AboutPage = () => {
         art={<Still name="about" alt="" width={1500} height={1000} priority />}
       >
         <p className="lede mt-6 max-w-[40ch]">
-          A builder from {profile.location}. One human. A company of agents. I
-          direct the work. They research, ship, earn, and execute.
+          A founder and influencer from {profile.location}, working in web3 and
+          AI. I build Syra AI and S3Labs, and I help other people build.
         </p>
       </PageHead>
 
@@ -93,13 +95,13 @@ const AboutPage = () => {
           <h2>Mission</h2>
           <div className="lede max-w-[46ch] space-y-6">
             <p>
-              My mission is to build the rails and the ecosystem that make that
-              model real. Through {profile.products.syra.name}, I am building
-              machine money for agents on Solana. Through{" "}
-              {profile.products.agentrail.name}, I ship agent-native products
-              for clients. Through {profile.products.s3labs.name}, I am building
-              the AI-powered Web3 ecosystem where products, opportunities, and
-              communities help builders move faster.
+              My mission is to build the rails for that model and bring more
+              builders onto them. Through {profile.products.syra.name}, I am
+              building machine money for agents on Solana. Through{" "}
+              {profile.products.s3labs.name}, I help Indonesian builders ship on
+              Solana, reach first revenue, and get ready for global investors
+              and grants. Through {profile.products.agentrail.name}, I ship
+              agent-native products for clients.
             </p>
             <p>
               Every week I ask the same question: what can an agent own end to
@@ -122,10 +124,10 @@ const AboutPage = () => {
 
       <div className="shell">
         <section className="split">
-          <h2>My agents</h2>
+          <h2>What I build</h2>
           <div>
             <p className="lede max-w-[46ch]">
-              These are not side projects. They are how I run the company.
+              Syra AI and S3Labs come first. Agentrail is the studio beside them.
             </p>
             <ul className="rows mt-10">
               {profile.roles.map((role) => (
@@ -139,6 +141,57 @@ const AboutPage = () => {
                 </Row>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="split">
+          <h2>Recognition</h2>
+          <ul className="rows">
+            {recognition.map((item) => (
+              <Row
+                key={item.title}
+                name={item.title}
+                note={item.date}
+                href={item.url}
+              >
+                {item.description}
+              </Row>
+            ))}
+          </ul>
+        </section>
+
+        <section className="split">
+          <h2>Syra in numbers</h2>
+          <Figures figures={figures.syra} note={`Reported by Syra, as of ${figures.syra[0].asOf}`} />
+        </section>
+
+        <section className="split">
+          <h2>Influence</h2>
+          <div>
+            <p className="lede max-w-[46ch]">
+              The public half: speaking for tools I use, and mentoring people
+              who build.
+            </p>
+            <ul className="rows mt-10">
+              {influence
+                .filter((role) => role.home)
+                .map((role) => (
+                  <Row
+                    key={role.org}
+                    name={`${role.org} ${role.title}`}
+                    note={influencePeriod(role)}
+                    href={role.url}
+                  >
+                    {role.description}
+                  </Row>
+                ))}
+            </ul>
+            <Link
+              href="/influence"
+              className="mt-6 inline-block py-1.5 font-medium"
+            >
+              <span className="link">All influence work</span>
+            </Link>
           </div>
         </section>
 
@@ -183,8 +236,8 @@ const AboutPage = () => {
           <ol className="rows">
             <Row name="Running the company" note="Now">
               Through {profile.products.syra.name},{" "}
-              {profile.products.agentrail.name}, and{" "}
-              {profile.products.s3labs.name}
+              {profile.products.s3labs.name}, and{" "}
+              {profile.products.agentrail.name}
             </Row>
             {profile.experience.map((item) => (
               <Row
@@ -200,16 +253,24 @@ const AboutPage = () => {
         </section>
 
         <section className="mt-[clamp(5rem,10vw,10rem)]">
-          <h2 className="display title-lg">If this resonates, talk to me.</h2>
+          <h2 className="display title-lg">Let&rsquo;s work together.</h2>
           <p className="lede mt-5 max-w-[50ch]">
-            I am always open to builders, partners, and people thinking about
-            agent-native companies.
+            {collaboration} If you have an idea, a product or an event, tell me
+            about it.
           </p>
-          <Contact className="mt-6 font-medium" />
+          <a
+            href={telegram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block py-1.5 font-medium"
+          >
+            <span className="link">Message me on Telegram</span>
+          </a>
         </section>
 
         <PageLinks
           links={[
+            { href: "/influence", label: "Influence" },
             { href: "/agents", label: "Agents" },
             { href: "/blog", label: "Blog" },
           ]}

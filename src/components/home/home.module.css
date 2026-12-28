@@ -132,9 +132,6 @@
     align-items: start;
     gap: 1rem;
   }
-  .sub p:last-child {
-    color: rgb(var(--soft));
-  }
   .chapters {
     display: block;
   }
