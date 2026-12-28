@@ -333,13 +333,16 @@ export const startStage = (backdrop: HTMLElement) => {
         const last = COUNTS[current.id] - 1;
         const u = bend(clamp(raw), current.beats) * last;
         const at = current.id === "A" && raw < 0.04 ? u : u - breath * clamp(raw * 8);
-        if (film.draw(current.id, at, direction)) {
+        if (film.draw(current.id, at, direction, raw > 0.6 ? next?.id : undefined)) {
+          shownScene = current.id;
           backdrop.dataset.film = "";
           for (const scene of scenes)
             if (scene.y0 <= y) root.dataset[`film${scene.id}`] = "";
-        } else if (shownScene !== current.id) shown = 0;
-        else shown = Math.min(shown, 1);
-        if (shown) shownScene = current.id;
+        } else {
+          /* Not decoded yet: the frame that was up stays, if it led here. */
+          const before = scenes[scenes.indexOf(current) - 1];
+          if (shownScene !== current.id && !(before?.hold && shownScene === before.id)) shown = 0;
+        }
       }
       const inHero = current.id === "A" && raw < 0.06;
       playLoop(inHero && !document.hidden);

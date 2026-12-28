@@ -124,7 +124,7 @@ export const createFilm = (
   };
 
   /** Draws the scene at a fractional frame. False when nothing is ready yet. */
-  const draw = (id: SceneId, at: number, direction: number) => {
+  const draw = (id: SceneId, at: number, direction: number, next?: SceneId) => {
     if (failed || !context) return false;
     const top = counts[id] - 1;
     const position = Math.min(top, Math.max(0, at));
@@ -146,6 +146,8 @@ export const createFilm = (
       want(coarse);
       want(coarse + 8 * direction);
     }
+    /* The opening of the next scene is ready before the page gets there. */
+    if (next) [0, 1, 2].forEach((i) => list.push([next, i]));
     wanted = list;
     decode();
 
