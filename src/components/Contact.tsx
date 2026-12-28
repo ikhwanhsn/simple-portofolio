@@ -1,30 +1,28 @@
-import { profile } from "@/data/profile";
-
-const channels = [
-  { label: "Email", href: `mailto:${profile.contact.email}` },
-  { label: "Telegram", href: profile.contact.telegram },
-  { label: "X", href: profile.contact.x },
-  { label: "Instagram", href: profile.contact.instagram },
-  { label: "LinkedIn", href: profile.contact.linkedin },
-];
+import CopyEmail from "@/components/CopyEmail";
+import { channels } from "@/data/contact";
 
 const Contact = ({ className = "" }: { className?: string }) => (
   <ul
-    className={`flex flex-wrap gap-x-[1.15rem] gap-y-1 sm:gap-x-6 ${className}`}
+    className={`grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     aria-label="Contact"
   >
-    {channels.map(({ label, href }) => {
+    {channels.map(({ id, label, handle, href }) => {
       const external = href.startsWith("http");
       return (
-        <li key={label}>
-          <a
-            href={href}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noopener noreferrer" : undefined}
-            className="inline-block py-1.5"
-          >
-            <span className="link">{label}</span>
-          </a>
+        <li key={id}>
+          <span className="block text-soft">{label}</span>
+          <span className="flex flex-wrap items-baseline gap-x-4">
+            <a
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              aria-label={`${label}: ${handle}`}
+              className="inline-block py-1.5 font-medium"
+            >
+              <span className="link">{handle}</span>
+            </a>
+            {id === "email" ? <CopyEmail email={handle} /> : null}
+          </span>
         </li>
       );
     })}

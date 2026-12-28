@@ -90,7 +90,7 @@ const NowPage = () => (
       </section>
 
       <section className="split">
-        <h2>Open to</h2>
+        <h2>Collaboration</h2>
         <p className="lede max-w-[46ch]">{now.openTo}</p>
       </section>
 

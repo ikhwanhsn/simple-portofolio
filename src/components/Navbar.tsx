@@ -20,7 +20,13 @@ const Navbar = () => {
           <BrandMark className="size-8" title="" />
           Ikhwanul Husna
         </Link>
-        <nav aria-label="Main" className="w-full sm:w-auto">
+        <a
+          href="#contact"
+          className="hover-hot py-2 font-medium sm:order-last sm:-ml-6 sm:pl-2"
+        >
+          Contact
+        </a>
+        <nav aria-label="Main" className="w-full sm:ml-auto sm:w-auto">
           <ul className="flex justify-between sm:gap-8">
             {links.map((item) => {
               const href = `/${item.toLowerCase()}`;

@@ -1,3 +1,5 @@
+import { collaboration } from "@/data/contact";
+
 export const now = {
   updated: "2026-12-28",
   displayDate: "Dec 2026",
@@ -27,6 +29,5 @@ export const now = {
     "Agent payment rails and machine-native commerce",
     "How small founding teams compound with software labor",
   ],
-  openTo:
-    "Builders, partners, and people serious about agent-native companies.",
+  openTo: collaboration,
 };

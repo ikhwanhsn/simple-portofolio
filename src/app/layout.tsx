@@ -5,6 +5,7 @@ import { sans } from "@/app/fonts";
 import { FinSteel } from "@/components/Fins";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { email, profileLinks } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
 import { recognition } from "@/data/proof";
 
@@ -86,17 +87,12 @@ const jsonLd = {
   description,
   memberOf: { "@type": "Organization", name: "Superteam Indonesia" },
   award: recognition[0].title,
-  email: profile.contact.email,
+  email,
   address: {
     "@type": "PostalAddress",
     addressCountry: "ID",
   },
-  sameAs: [
-    profile.contact.linkedin,
-    profile.contact.x,
-    profile.contact.telegram,
-    profile.contact.instagram,
-  ],
+  sameAs: profileLinks,
   knowsAbout: ["AI Agents", "Solana", "x402", "Web3", "Syra AI", "S3Labs"],
 };
 

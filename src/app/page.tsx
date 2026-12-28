@@ -7,6 +7,7 @@ import Ring from "@/components/home/Ring";
 import s from "@/components/home/home.module.css";
 import { getWorkforceTotals } from "@/data/agents";
 import { getAllPosts } from "@/data/blog";
+import { collaboration } from "@/data/contact";
 import { SITE_URL, profile } from "@/data/profile";
 import { recognition } from "@/data/proof";
 
@@ -88,9 +89,11 @@ export default function Home() {
               before that.
             </p>
             <p>
-              {agents} blades, one for each agent.
+              {collaboration}
               <br />
-              One human directing them.
+              <a href="#contact" className="link font-medium">
+                Get in touch
+              </a>
             </p>
           </div>
         </div>

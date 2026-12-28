@@ -1,5 +1,6 @@
 import { getAllPosts } from "@/data/blog";
 import { getWorkforceTotals } from "@/data/agents";
+import { channels, collaboration, profileLinks } from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
 import { figures, recognition } from "@/data/proof";
 
@@ -103,13 +104,7 @@ export const profile = {
       items: ["Node.js", "Express", "MongoDB"],
     },
   ],
-  contact: {
-    email: "ikhwanulhusna111@gmail.com",
-    telegram: "https://t.me/ikhwanhsn",
-    x: "https://x.com/Ikhwanhsn",
-    instagram: "https://www.instagram.com/ikhwanhsn_/",
-    linkedin: "https://www.linkedin.com/in/ikhwanhsn/",
-  },
+  collaboration,
   products: {
     syra: {
       name: "Syra AI",
@@ -179,11 +174,9 @@ ${influenceLines()}
 
 ## Contact
 
-- [Email](mailto:${profile.contact.email}): Direct email
-- [Telegram](${profile.contact.telegram}): @ikhwanhsn
-- [X](${profile.contact.x}): @Ikhwanhsn
-- [LinkedIn](${profile.contact.linkedin}): Professional profile
-- [Instagram](${profile.contact.instagram}): @ikhwanhsn_
+${collaboration}
+
+${channels.map((c) => `- [${c.label}](${c.href}): ${c.handle}`).join("\n")}
 
 ## Optional
 
@@ -281,11 +274,9 @@ ${skills}
 
 ## Contact
 
-- Email: ${profile.contact.email}
-- Telegram: ${profile.contact.telegram}
-- X: ${profile.contact.x}
-- Instagram: ${profile.contact.instagram}
-- LinkedIn: ${profile.contact.linkedin}
+${collaboration}
+
+${channels.map((c) => `- ${c.label}: ${c.handle} (${c.href})`).join("\n")}
 
 ## Products
 
@@ -329,12 +320,10 @@ export function buildProfileJson() {
     recognition,
     figures,
     blog: getBlogSummaries(),
-    sameAs: [
-      profile.contact.linkedin,
-      profile.contact.x,
-      profile.contact.telegram,
-      profile.contact.instagram,
-    ],
+    contact: Object.fromEntries(
+      channels.map((c) => [c.id, c.href.replace(/^mailto:/, "")]),
+    ),
+    sameAs: profileLinks,
     url: SITE_URL,
     machineReadable: {
       llmsTxt: `${SITE_URL}/llms.txt`,

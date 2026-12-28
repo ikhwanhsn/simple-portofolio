@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Contact from "@/components/Contact";
 import Figures from "@/components/Figures";
 import PageHead from "@/components/PageHead";
 import PageLinks from "@/components/PageLinks";
 import Row from "@/components/Row";
 import Still from "@/components/Still";
+import { collaboration } from "@/data/contact";
 import { influence, influencePeriod } from "@/data/influence";
 import { SITE_URL, profile } from "@/data/profile";
 import { figures, recognition } from "@/data/proof";
@@ -253,12 +253,14 @@ const AboutPage = () => {
         </section>
 
         <section className="mt-[clamp(5rem,10vw,10rem)]">
-          <h2 className="display title-lg">If this resonates, talk to me.</h2>
+          <h2 className="display title-lg">Let&rsquo;s work together.</h2>
           <p className="lede mt-5 max-w-[50ch]">
-            I am always open to builders, partners, and people thinking about
-            agent-native companies.
+            {collaboration} If you have an idea, a product or an event, tell me
+            about it.
           </p>
-          <Contact className="mt-6 font-medium" />
+          <a href="#contact" className="mt-6 inline-block py-1.5 font-medium">
+            <span className="link">Get in touch</span>
+          </a>
         </section>
 
         <PageLinks
