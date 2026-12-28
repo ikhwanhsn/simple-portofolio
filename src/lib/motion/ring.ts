@@ -24,8 +24,10 @@ export type Heat = (blade: number) => number;
 
 export const lightRing = async (canvas: HTMLCanvasElement, still: boolean) => {
   const [ids, steel] = await Promise.all([picture("/ring/blades.webp"), picture("/ring/steel.webp")]);
-  canvas.width = RING.width;
-  canvas.height = RING.height;
+  /* No sharper than it is shown: every frame fills the whole picture. */
+  const sharp = Math.min(1, (canvas.clientWidth * Math.min(devicePixelRatio, 2)) / RING.width) || 1;
+  canvas.width = Math.round(RING.width * sharp);
+  canvas.height = Math.round(RING.height * sharp);
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
   if (!gl) return null;
   const program = gl.createProgram() as WebGLProgram;
@@ -45,6 +47,7 @@ export const lightRing = async (canvas: HTMLCanvasElement, still: boolean) => {
   gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.viewport(0, 0, canvas.width, canvas.height);
   const texture = (unit: number, name: string, filter: number) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());

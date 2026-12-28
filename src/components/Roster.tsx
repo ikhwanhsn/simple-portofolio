@@ -51,20 +51,23 @@ const Roster = ({ children }: { children: ReactNode }) => {
         0.012,
       );
     };
+    /* Measured once per size, so scrolling never asks for layout. */
+    let boxes: { team: HTMLElement; top: number; bottom: number }[] = [];
+    const measure = () => {
+      boxes = teams.map((team) => {
+        const { top, bottom } = team.getBoundingClientRect();
+        return { team, top: top + scrollY, bottom: bottom + scrollY };
+      });
+      later();
+    };
     const look = () => {
       handle = 0;
       if (held) return show(held);
-      const line = innerHeight * (innerWidth < 768 ? 0.6 : 0.5);
+      const line = scrollY + innerHeight * (innerWidth < 768 ? 0.6 : 0.5);
       let best: HTMLElement | null = null;
       let gap = innerHeight * 0.45;
-      for (const team of teams) {
-        const box = team.getBoundingClientRect();
-        const away =
-          box.top > line
-            ? box.top - line
-            : box.bottom < line
-              ? line - box.bottom
-              : 0;
+      for (const { team, top, bottom } of boxes) {
+        const away = Math.max(0, top - line, line - bottom);
         if (away < gap) {
           gap = away;
           best = team;
@@ -92,12 +95,14 @@ const Roster = ({ children }: { children: ReactNode }) => {
       },
       { signal, passive: true },
     );
-    addEventListener("resize", later, { signal });
+    const resized = new ResizeObserver(measure);
+    resized.observe(document.body);
     node.addEventListener("pointerover", hold, { signal, passive: true });
     node.addEventListener("pointerleave", release, { signal, passive: true });
-    look();
+    measure();
     return () => {
       life.abort();
+      resized.disconnect();
       cancelAnimationFrame(handle);
       shown?.removeAttribute("data-lit");
     };
